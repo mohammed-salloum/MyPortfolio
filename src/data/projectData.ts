@@ -1,0 +1,77 @@
+
+export type ProjectId = 'dentflow' | 'theFund' | 'mobiPlayStore'
+
+export interface Project {
+  id: ProjectId
+  image: string
+  category: 'clinic' | 'platform' | 'ecommerce'
+  status: 'live'
+  technologies: string[]
+  highlightsCount: number
+  liveUrl: string
+  githubUrl: string
+}
+
+export const projects: Project[] = [
+  {
+    id: 'dentflow',
+    image: '/projects/dentflow.png',
+    category: 'clinic',
+    status: 'live',
+    technologies: [
+      'React',
+      'TypeScript',
+      'React Router',
+      'React Hook Form',
+      'Yup',
+      'i18next',
+      'Bootstrap 5',
+      'Context API',
+      'Firebase Hosting',
+    ],
+    highlightsCount: 5,
+    liveUrl: 'https://dent-flow-ae.web.app/',
+    githubUrl: 'https://github.com/mohammed-salloum/DentFlow',
+  },
+  {
+    id: 'theFund',
+    image: '/projects/thefund.png',
+    category: 'platform',
+    status: 'live',
+    technologies: [
+      'React',
+      'TypeScript',
+      'React Router',
+      'i18next',
+      'Bootstrap 5',
+      'Context API',
+      'CSS Variables',
+      'localStorage',
+      'Firebase Hosting',
+    ],
+    highlightsCount: 5,
+    liveUrl: 'https://the-fund-ae.web.app/',
+    githubUrl: 'https://github.com/mohammed-salloum/TheFund',
+  },
+  {
+    id: 'mobiPlayStore',
+    image: '/projects/mobiplaystore.png',
+    category: 'ecommerce',
+    status: 'live',
+    technologies: [
+      'React',
+      'TypeScript',
+      'Redux Toolkit',
+      'React Router',
+      'Node.js',
+      'Express.js',
+      'React Select',
+      'i18next',
+      'Bootstrap 5',
+      'Google Maps API',
+    ],
+    highlightsCount: 6,
+    liveUrl: 'https://mobiplaystore-syr.web.app/',
+    githubUrl: 'https://github.com/mohammed-salloum/MobiPlayStore',
+  },
+]

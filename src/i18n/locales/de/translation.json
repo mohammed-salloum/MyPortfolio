@@ -1,0 +1,378 @@
+
+{
+  "common": {
+    "brandName": "Mohammed Salloum",
+    "close": "Schließen",
+    "save": "Speichern",
+    "cancel": "Abbrechen",
+    "reset": "Auf Standard zurücksetzen",
+    "portfolio": "Persönliches Portfolio"
+  },
+  "settings": {
+    "open": "Einstellungen öffnen",
+    "title": "Einstellungen",
+    "description": "Passe dein Erlebnis an",
+    "appearance": "Darstellung",
+    "theme": "Design",
+    "themeDescription": "Wähle dein bevorzugtes Design",
+    "themeSelection": "Design auswählen",
+    "accentColor": "Akzentfarbe",
+    "accentColorDescription": "Wähle deine Hauptfarbe",
+    "accentColorSelection": "Akzentfarbe auswählen",
+    "typography": "Typografie",
+    "fontFamily": "Schriftart",
+    "fontFamilyDescription": "Wähle deine bevorzugte Schriftart",
+    "fontSize": "Schriftgröße",
+    "fontSizeDescription": "Passe die Textgröße der Website an",
+    "pixels": "Pixel",
+    "accessibility": "Barrierefreiheit",
+    "reducedMotion": "Bewegung reduzieren",
+    "reducedMotionDescription": "Animationen und Übergänge reduzieren",
+    "highContrast": "Hoher Kontrast",
+    "highContrastDescription": "Den visuellen Kontrast erhöhen"
+  },
+  "theme": {
+    "dark": "Dunkel",
+    "light": "Hell",
+    "system": "Automatisch"
+  },
+  "language": {
+    "title": "Sprache",
+    "select": "Sprache auswählen",
+    "english": "Englisch",
+    "arabic": "Arabisch",
+    "german": "Deutsch"
+  },
+  "font": {
+    "auto": "Automatisch",
+    "system": "Systemstandard"
+  },
+  "colors": {
+    "teal": "Türkis",
+    "blue": "Blau",
+    "violet": "Violett",
+    "rose": "Rosa",
+    "orange": "Orange"
+  },
+  "navigation": {
+    "main": "Hauptnavigation",
+    "mobile": "Mobile Navigation",
+    "open": "Navigation öffnen",
+    "close": "Navigation schließen",
+    "home": "Startseite",
+    "about": "Über mich",
+    "skills": "Fähigkeiten",
+    "services": "Dienstleistungen",
+    "projects": "Projekte",
+    "contact": "Kontakt"
+  },
+  "search": {
+    "open": "Suche öffnen",
+    "close": "Suche schließen",
+    "clear": "Suche leeren",
+    "title": "Suche",
+    "placeholder": "Seiten, Fähigkeiten und Projekte durchsuchen...",
+    "searching": "Suche läuft...",
+    "startTyping": "Beginne zu tippen, um das Portfolio zu durchsuchen.",
+    "minimumCharacters": "Gib mindestens 2 Zeichen ein.",
+    "noResults": "Keine Ergebnisse gefunden.",
+    "results": "Suchergebnisse",
+    "navigate": "Navigieren",
+    "select": "Auswählen",
+    "categories": {
+      "page": "Seite",
+      "section": "Abschnitt",
+      "skill": "Technische Fähigkeit",
+      "service": "Dienstleistung",
+      "project": "Projekt",
+      "experience": "Berufserfahrung",
+      "education": "Ausbildung",
+      "language": "Sprache",
+      "softSkill": "Soziale Kompetenz",
+      "contact": "Kontakt"
+    }
+  },
+  "home": {
+    "hero": {
+      "greeting": "Hallo, ich bin",
+      "name": "Mohammed Salloum",
+      "subtitle": "Front-End-Entwickler | React & TypeScript",
+      "availability": "Für neue Projekte verfügbar",
+      "description": "Ich entwickle moderne Weboberflächen, die hohe Leistung, durchdachtes Design und reibungslose Interaktionen vereinen. Dabei lege ich besonderen Wert auf zuverlässige Lösungen und eine herausragende Benutzererfahrung.",
+      "viewWork": "Meine Projekte ansehen",
+      "downloadCV": "Lebenslauf herunterladen",
+      "contact": "Kontakt aufnehmen",
+      "imageAlt": "Mohammed Salloum - Front-End-Entwickler"
+    },
+    "aboutPreview": {
+      "subtitle": "Über mich",
+      "title": "Ich gestalte digitale Erlebnisse",
+      "titleHighlight": " mit Mehrwert",
+      "description": "Ich bin überzeugt, dass wahrer Mehrwert darin liegt, Lösungen zu schaffen, die Erwartungen übertreffen und Ästhetik mit Funktionalität verbinden. Ich setze Ideen in die Realität um, um ihre Ziele zu erreichen und positive Wirkung zu erzielen.",
+      "button": "Mehr über mich",
+      "approachLabel": "Meine Entwicklungsphilosophie",
+      "cardTitle": "Mehr als nur Code",
+      "cardDescription": "Entwicklung bedeutet mehr als nur Code zu schreiben. Sie beginnt damit, Bedürfnisse zu verstehen, Ziele festzulegen und passende Ansätze für bestmögliche Ergebnisse zu wählen.",
+      "principles": {
+        "userFirst": {
+          "title": "Der Nutzer im Mittelpunkt",
+          "description": "Die Bedürfnisse der Nutzer verstehen und ein einfaches, reibungsloses Erlebnis bieten."
+        },
+        "cleanSimple": {
+          "title": "Einfachheit & Klarheit",
+          "description": "Übersichtliche Benutzeroberflächen schaffen, die den Zugang zu Informationen und die Interaktion erleichtern."
+        },
+        "builtToLast": {
+          "title": "Skalierbarkeit",
+          "description": "Flexible Strukturen schaffen, die das Hinzufügen neuer Funktionen und die Weiterentwicklung von Projekten erleichtern."
+        }
+      }
+    },
+    "skills": {
+      "label": "MEINE EXPERTISE",
+      "title": "Mein Tech-Stack",
+      "description": "Die Technologien und Werkzeuge, die ich zur Entwicklung von Webanwendungen verwende.",
+      "frontend": "Frontend-Entwicklung",
+      "programming": "Programmiersprachen",
+      "backend": "Backend-Entwicklung",
+      "databases": "Datenbanken",
+      "tools": "Tools & Design",
+      "concepts": "Konzepte & Praktiken"
+    },
+    "services": {
+      "label": "Meine Leistungen",
+      "title": "Was kann ich anbieten?",
+      "description": "Ich biete umfassende Lösungen – von der Webentwicklung und Gestaltung moderner Benutzeroberflächen bis hin zur Veröffentlichung von Websites, professionellen Portfolios und ATS-kompatiblen Lebensläufen.",
+      "items": {
+        "webDevelopment": {
+          "title": "Webentwicklung",
+          "description": "Entwicklung moderner Websites mit aktuellen Webtechnologien, wobei Codequalität, Performance und Wartbarkeit im Mittelpunkt stehen."
+        },
+        "responsiveDesign": {
+          "title": "Responsives Design",
+          "description": "Gestaltung von Benutzeroberflächen, die sich nahtlos an verschiedene Bildschirmgrößen anpassen und eine komfortable Nutzung auf Smartphones, Tablets und Desktop-Geräten ermöglichen."
+        },
+        "interactiveInterfaces": {
+          "title": "Interaktive Benutzeroberflächen",
+          "description": "Entwicklung interaktiver und benutzerfreundlicher Oberflächen mit wiederverwendbaren Komponenten und einer klaren Struktur für eine einfache Wartung und Erweiterung."
+        },
+        "websiteDeployment": {
+          "title": "Website-Veröffentlichung und Hosting",
+          "description": "Vorbereitung von Websites für die Veröffentlichung und Bereitstellung auf geeigneten Hosting-Plattformen, Einrichtung der Zugriffslinks und Überprüfung der Funktionsfähigkeit nach dem Deployment."
+        },
+        "portfolioDevelopment": {
+          "title": "Professionelles Portfolio-Design und -Entwicklung",
+          "description": "Gestaltung und Entwicklung eines professionellen Portfolios, das Fähigkeiten und Projekte modern und übersichtlich präsentiert und auf verschiedenen Geräten optimal funktioniert."
+        },
+        "atsCv": {
+          "title": "Professioneller ATS-kompatibler Lebenslauf",
+          "description": "Erstellung und Formatierung eines übersichtlichen, klar strukturierten Lebenslaufs, der auf die Kompatibilität mit Bewerbermanagementsystemen (ATS) ausgelegt ist und relevante Fähigkeiten, Erfahrungen und Qualifikationen hervorhebt."
+        }
+      }
+    },
+    "projects": {
+      "label": "Meine Arbeiten",
+      "title": "Ausgewählte",
+      "titleHighlight": "Projekte",
+      "description": "Eine Auswahl meiner entwickelten Projekte, die meine Fähigkeiten bei der Entwicklung moderner Webanwendungen und der Umsetzung praxisorientierter digitaler Lösungen zeigen.",
+      "liveDemo": "Live-Vorschau",
+      "liveDemoFor": "Live-Vorschau von {{project}}",
+      "github": "GitHub",
+      "githubFor": "GitHub-Repository von {{project}}",
+      "imageAlt": "Projektvorschau von {{project}}",
+      "details": "Projektdetails",
+      "detailsFor": "Details zu {{project}} anzeigen",
+      "modalLabel": "Detaillierter Projektüberblick",
+      "overview": "Projektübersicht",
+      "highlights": "Wichtigste Funktionen",
+      "technologies": "Verwendete Technologien",
+      "categories": {
+        "clinic": "Verwaltungssystem für Zahnarztpraxen",
+        "platform": "Digitale Plattform",
+        "ecommerce": "Online-Shop"
+      },
+      "statuses": {
+        "live": "Live-Demo verfügbar"
+      },
+      "items": {
+        "dentflow": {
+          "title": "DentFlow",
+          "description": "Ein umfassendes Verwaltungssystem für Zahnarztpraxen, das reale Praxisabläufe abbildet und die Verwaltung von Patientenakten, Terminen und Behandlungsverläufen über eine flexible und anpassbare Benutzeroberfläche vereinfacht.",
+          "highlights": [
+            "Verwaltung von Patientenakten und Nachverfolgung des Behandlungsverlaufs von der Registrierung bis zum Abschluss.",
+            "Organisation von Terminen und Arbeitsabläufen mit interaktiven Aktionen je nach Patientenstatus.",
+            "Unterstützung von Arabisch und Englisch mit automatischem Wechsel zwischen RTL- und LTR-Layout.",
+            "Anpassbares Erscheinungsbild mit hellem und dunklem Modus sowie Einstellungen für Schriftarten und Schriftgrößen.",
+            "Responsives Design für verschiedene Bildschirmgrößen mit Verbesserungen der Barrierefreiheit und Suchmaschinenoptimierung."
+          ]
+        },
+        "theFund": {
+          "title": "TheFund",
+          "description": "Eine zweisprachige digitale Plattform zur Präsentation strategischer Initiativen, Dienstleistungen und Beteiligungsmöglichkeiten, mit besonderem Fokus auf Benutzerfreundlichkeit, Barrierefreiheit und die Anpassung der Benutzeroberfläche.",
+          "highlights": [
+            "Präsentation strategischer Initiativen, Dienstleistungen und Beteiligungsmöglichkeiten.",
+            "Unterstützung von Arabisch und Englisch mit automatischem Wechsel zwischen RTL- und LTR-Layout.",
+            "Ein Multi-Theme-System mit verschiedenen Designoptionen und individuellen Einstellungen zur Barrierefreiheit.",
+            "Unterstützung von hellem und dunklem Modus mit anpassbaren Schriftarten und Schriftgrößen.",
+            "Eine auf React und TypeScript basierende Frontend-Architektur mit lokaler Speicherung der Benutzereinstellungen."
+          ]
+        },
+        "mobiPlayStore": {
+          "title": "MobiPlayStore",
+          "description": "Ein zweisprachiger Online-Shop für Guthaben- und Aufladekarten für mobile Spiele, der ein umfassendes Einkaufserlebnis mit Benutzerkonten, individuellen Warenkörben, Produktverwaltung und Bewertungen bietet.",
+          "highlights": [
+            "Durchstöbern von Produkten und Aufladekarten für mobile Spiele.",
+            "Individuelle Warenkörbe für jeden Benutzer mit Zustandsverwaltung durch Redux Toolkit.",
+            "Benutzeranmeldung, Registrierung und Verwaltung von Benutzerprofilen.",
+            "Ein System zur Produktbewertung und zum Verfassen von Rezensionen.",
+            "Mehrsprachigkeit und verschiedene Designs mit responsiver Darstellung auf unterschiedlichen Geräten.",
+            "Integration von Google Maps und einem Zahlungssystem."
+          ]
+        }
+      }
+    },
+    "contactCTA": {
+      "label": "KONTAKTIERE MICH",
+      "title": "Hast du ein Projekt im Kopf?",
+      "description": "Lass uns zusammenarbeiten und deine Ideen verwirklichen. Ich freue mich darauf, neue Projekte und Kooperationsmöglichkeiten zu besprechen.",
+      "button": "Kontakt aufnehmen"
+    }
+  },
+  "about": {
+    "pageLabel": "LERNEN SIE MICH KENNEN",
+    "title": "Über",
+    "titleHighlight": " mich",
+    "role": "Frontend-Entwickler",
+    "profileImageAlt": "Profilfoto von Mohammed Salloum",
+    "summary": "Ich habe Kenntnisse in React, TypeScript und JavaScript und eigene Webprojekte entwickelt, bei denen responsives Design, REST-API-Integration, Zustandsverwaltung und Deployment im Mittelpunkt standen. Außerdem bin ich mit Figma und grundlegenden UI/UX-Prinzipien vertraut und suche eine Möglichkeit, mich weiterzuentwickeln und ein professionelles Entwicklungsteam zu unterstützen.",
+    "education": {
+      "label": "AUSBILDUNG",
+      "title": "Akademischer Werdegang",
+      "degree": "Bachelorabschluss in Informationssystemtechnik (ISE)",
+      "university": "Syrian Virtual University (SVU), Damaskus, Syrien",
+      "period": "Juli 2020",
+      "specializationLabel": "Schwerpunkt",
+      "specialization": "Entwicklung von Softwareanwendungen (SAD)",
+      "visitUniversity": "Offizielle Universitätswebsite besuchen",
+      "certificatesTitle": "Abschlussdokumente",
+      "originalCertificate": "Originales Abschlusszeugnis",
+      "graduationDocument": "Abschlusszeugnis mit arabischer Fassung und Übersetzung",
+      "viewCertificate": "Dokument ansehen"
+    },
+    "experience": {
+      "label": "BERUFLICHER WERDEGANG",
+      "title": "Berufserfahrung",
+      "items": {
+        "freelance": {
+          "role": "Freiberuflicher Frontend-Entwickler",
+          "company": "Selbstständig | Safita, Tartus, Syrien",
+          "period": "Januar 2025 – heute",
+          "description": "Entwicklung responsiver Webanwendungen mit React, TypeScript und JavaScript. Umsetzung mehrsprachiger RTL/LTR-Layouts, Theme-Anpassungen, Routing und Zustandsverwaltung. Integration von REST-APIs und Backend-Diensten sowie Deployment von Webanwendungen."
+        },
+        "solar": {
+          "role": "Techniker für Solarenergie",
+          "company": "Privates Solarenergieprojekt | Safita, Tartus, Syrien",
+          "period": "Februar 2026 – Oktober 2026",
+          "description": "Messwerte erfasst, Berichte erstellt, Anlagen überprüft und Wartungsarbeiten durchgeführt."
+        },
+        "itSupport": {
+          "role": "IT-Support-Techniker",
+          "company": "Al-Saadi Company | Tartus, Syrien",
+          "period": "Januar 2024 – Juni 2024",
+          "description": "IT-Support geleistet, Software installiert, Computer formatiert und technische Probleme behoben."
+        },
+        "accountant": {
+          "role": "Buchhalter",
+          "company": "Supermarkt | Safita, Tartus, Syrien",
+          "period": "November 2022 – Oktober 2023",
+          "description": "Verkäufe erfasst, Zahlungen abgewickelt, Rechnungen gedruckt und Berichte mit der Al-Aman-Software erstellt."
+        },
+        "service": {
+          "role": "Obligatorischer Wehrdienst",
+          "company": "Militärische Wohnungsbaugesellschaft | Damaskus, Syrien",
+          "period": "November 2020 – Oktober 2022",
+          "description": "Tätigkeit in der Abteilung für Planung und internationale Zusammenarbeit."
+        }
+      }
+    },
+    "languages": {
+      "label": "KOMMUNIKATION",
+      "title": "Sprachen",
+      "items": {
+        "arabic": {
+          "name": "Arabisch",
+          "level": "Muttersprache"
+        },
+        "english": {
+          "name": "Englisch",
+          "level": "B2",
+          "note": "Ich verbessere derzeit meine Konversationsfähigkeiten."
+        },
+        "german": {
+          "name": "Deutsch",
+          "level": "B1",
+          "note": "Ich besuche derzeit einen Deutschkurs."
+        }
+      }
+    },
+    "softSkills": {
+      "label": "PERSÖNLICHE STÄRKEN",
+      "title": "Soft Skills",
+      "items": {
+        "problemSolving": "Problemlösung und analytisches Denken",
+        "teamwork": "Teamarbeit und Kommunikation",
+        "timeManagement": "Zeitmanagement und Priorisierung",
+        "adaptability": "Anpassungsfähigkeit und kontinuierliches Lernen",
+        "attentionToDetail": "Sorgfalt und Genauigkeit",
+        "initiative": "Eigeninitiative und selbstständiges Arbeiten"
+      }
+    }
+  },
+  "contact": {
+    "label": "Kontakt",
+    "title": "Ich freue mich auf Ihre Nachricht",
+    "description": "Ob Sie ein Projekt planen, eine Idee besprechen möchten oder an einer Zusammenarbeit interessiert sind – ich freue mich darauf, von Ihnen zu hören.",
+    "availability": {
+      "status": "Verfügbar für neue Projekte",
+      "title": "Offen für Job- und Kooperationsmöglichkeiten",
+      "description": "Verfügbar für die Arbeit vor Ort in Tartus, remote oder in einem hybriden Arbeitsmodell, in Vollzeit oder Teilzeit.",
+      "optionsLabel": "Verfügbare Arbeitsmodelle",
+      "workMode": "Arbeitsort",
+      "onsite": "Vor Ort · Tartus",
+      "remote": "Remote",
+      "hybrid": "Hybrid",
+      "workType": "Beschäftigungsart",
+      "fullTime": "Vollzeit",
+      "partTime": "Teilzeit"
+    },
+    "emailSectionLabel": "E-Mail",
+    "socialSectionLabel": "Soziale Medien",
+    "infoTitle": "Kontaktieren Sie mich per E-Mail",
+    "infoDescription": "Bei Fragen, zur Besprechung von Projekten oder für mögliche Kooperationen können Sie mich gerne direkt per E-Mail kontaktieren.",
+    "emailLabel": "Lassen Sie uns ins Gespräch kommen",
+    "emailAction": "E-Mail senden",
+    "closing": "Ich freue mich darauf, mit Ihnen in Kontakt zu treten, Ihre Ideen kennenzulernen und Möglichkeiten für eine Zusammenarbeit zu entdecken."
+  },
+  "footer": {
+    "description": "Ein leidenschaftlicher Frontend-Entwickler, der moderne, responsive und benutzerfreundliche digitale Erlebnisse gestaltet.",
+    "quickLinks": "Schnellzugriffe",
+    "navigationLabel": "Footer-Navigation",
+    "location": {
+      "title": "Mein Standort",
+      "address": "Safita, Gouvernement Tartus, Syrien",
+      "viewMap": "Auf der Karte anzeigen"
+    },
+    "letsConnect": "Lassen Sie uns in Kontakt treten",
+    "contactDescription": "Ich freue mich darauf, von Ihnen zu hören, Ihre Ideen kennenzulernen und Möglichkeiten zur Zusammenarbeit an spannenden Projekten zu besprechen.",
+    "social": {
+      "github": "GitHub",
+      "linkedin": "LinkedIn",
+      "whatsapp": "WhatsApp",
+      "telegram": "Telegram",
+      "facebook": "Facebook",
+      "email": "E-Mail"
+    },
+    "copyright": "© {{year}} Mohammed Salloum. Alle Rechte vorbehalten.",
+    "backToTop": "Zurück nach oben"
+  }
+}

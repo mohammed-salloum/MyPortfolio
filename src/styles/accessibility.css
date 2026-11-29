@@ -1,0 +1,64 @@
+
+/* =========================
+   High Contrast
+========================= */
+
+:root[data-high-contrast='true'] {
+  --text-secondary: var(--text-primary);
+  --border-color: var(--text-primary);
+}
+
+/* =========================
+   Improve Text Visibility
+========================= */
+
+:root[data-high-contrast='true'] body {
+  color: var(--text-primary);
+}
+
+/* =========================
+   Improve Interactive Elements
+========================= */
+
+:root[data-high-contrast='true'] button,
+:root[data-high-contrast='true'] input,
+:root[data-high-contrast='true'] select,
+:root[data-high-contrast='true'] textarea {
+  border-color: var(--text-primary);
+}
+
+/* =========================
+   Improve Link Visibility
+========================= */
+
+:root[data-high-contrast='true'] a {
+  color: var(--text-primary);
+}
+
+/* =========================
+   Improve Keyboard Focus Visibility
+========================= */
+
+:root[data-high-contrast='true'] :focus-visible {
+  outline: 3px solid var(--text-primary);
+  outline-offset: 3px;
+}
+
+/* =========================
+   Reduced Motion
+========================= */
+
+:root[data-reduced-motion='true'],
+:root[data-reduced-motion='true'] *,
+:root[data-reduced-motion='true'] *::before,
+:root[data-reduced-motion='true'] *::after {
+  scroll-behavior: auto !important;
+
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+
+  transition-duration: 0.01ms !important;
+  transition-delay: 0ms !important;
+
+  scroll-snap-type: none !important;
+}

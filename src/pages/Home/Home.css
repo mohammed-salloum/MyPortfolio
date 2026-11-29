@@ -1,0 +1,30 @@
+/* =========================
+   Home Layout
+========================= */
+
+.home {
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+  width: 100%;
+}
+
+/* =========================
+   Tablet
+========================= */
+
+@media (max-width: 768px) {
+  .home {
+    gap: 44px;
+  }
+}
+
+/* =========================
+   Mobile
+========================= */
+
+@media (max-width: 576px) {
+  .home {
+    gap: 36px;
+  }
+}

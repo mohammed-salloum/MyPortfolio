@@ -1,0 +1,40 @@
+
+/* =========================
+   Shared Button
+========================= */
+
+.ui-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: var(--button-gap, 8px);
+
+  box-sizing: border-box;
+
+  text-decoration: none;
+
+  cursor: pointer;
+}
+
+/* =========================
+   Icon
+========================= */
+
+.ui-button-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  line-height: 1;
+}
+
+/* =========================
+   Width
+========================= */
+
+.ui-button--full-width {
+  width: 100%;
+}

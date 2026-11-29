@@ -1,0 +1,693 @@
+
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- =================================
+         Primary SEO
+    ================================== -->
+
+    <title>Frontend Developer | Mohammed Salloum</title>
+
+    <meta
+      name="description"
+      content="I'm Mohammed Salloum, a Frontend Developer specializing in React, TypeScript, and building modern, responsive web applications."
+    />
+
+    <meta name="author" content="Mohammed Salloum" />
+
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+
+    <meta
+      name="googlebot"
+      content="index, follow, max-image-preview:large"
+    />
+
+    <meta name="application-name" content="Mohammed Salloum" />
+
+    <meta name="theme-color" content="#0b1120" />
+
+    <!-- Canonical URL -->
+
+    <link
+      id="canonical-link"
+      rel="canonical"
+      href="https://mohammedsalloum.web.app/en"
+    />
+
+    <!-- Hreflang -->
+
+    <link
+      id="hreflang-en"
+      rel="alternate"
+      hreflang="en"
+      href="https://mohammedsalloum.web.app/en"
+    />
+
+    <link
+      id="hreflang-ar"
+      rel="alternate"
+      hreflang="ar"
+      href="https://mohammedsalloum.web.app/ar"
+    />
+
+    <link
+      id="hreflang-de"
+      rel="alternate"
+      hreflang="de"
+      href="https://mohammedsalloum.web.app/de"
+    />
+
+    <link
+      id="hreflang-default"
+      rel="alternate"
+      hreflang="x-default"
+      href="https://mohammedsalloum.web.app/en"
+    />
+
+    <!-- =================================
+         Open Graph
+    ================================== -->
+
+    <meta property="og:type" content="website" />
+
+    <meta
+      property="og:site_name"
+      content="Mohammed Salloum"
+    />
+
+    <meta
+      property="og:title"
+      content="Frontend Developer | Mohammed Salloum"
+    />
+
+    <meta
+      property="og:description"
+      content="I'm Mohammed Salloum, a Frontend Developer specializing in React, TypeScript, and building modern, responsive web applications."
+    />
+
+    <meta
+      property="og:url"
+      content="https://mohammedsalloum.web.app/en"
+    />
+
+    <meta
+      property="og:image"
+      content="https://mohammedsalloum.web.app/images/og-image.jpg"
+    />
+
+    <meta
+      property="og:image:secure_url"
+      content="https://mohammedsalloum.web.app/images/og-image.jpg"
+    />
+
+    <meta
+      property="og:image:type"
+      content="image/jpeg"
+    />
+
+    <meta
+      property="og:image:width"
+      content="1200"
+    />
+
+    <meta
+      property="og:image:height"
+      content="630"
+    />
+
+    <meta
+      property="og:image:alt"
+      content="Mohammed Salloum - Frontend Developer specializing in React and TypeScript"
+    />
+
+    <meta
+      property="og:locale"
+      content="en_US"
+    />
+
+    <meta
+      property="og:locale:alternate"
+      content="ar_AR"
+    />
+
+    <meta
+      property="og:locale:alternate"
+      content="de_DE"
+    />
+
+    <!-- =================================
+         X (Twitter) Cards
+    ================================== -->
+
+    <meta
+      name="twitter:card"
+      content="summary_large_image"
+    />
+
+    <meta
+      name="twitter:title"
+      content="Frontend Developer | Mohammed Salloum"
+    />
+
+    <meta
+      name="twitter:description"
+      content="I'm Mohammed Salloum, a Frontend Developer specializing in React, TypeScript, and modern web development."
+    />
+
+    <meta
+      name="twitter:image"
+      content="https://mohammedsalloum.web.app/images/og-image.jpg"
+    />
+
+    <meta
+      name="twitter:image:alt"
+      content="Mohammed Salloum - Frontend Developer"
+    />
+
+    <!-- =================================
+         Structured Data - Person
+    ================================== -->
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Mohammed Salloum",
+        "url": "https://mohammedsalloum.web.app",
+        "jobTitle": "Frontend Developer",
+        "description": "Frontend Developer specializing in React, TypeScript, JavaScript, and modern responsive web applications.",
+        "knowsAbout": [
+          "React",
+          "TypeScript",
+          "JavaScript",
+          "Responsive Web Design",
+          "Frontend Development"
+        ],
+        "sameAs": [
+          "https://github.com/mohammed-salloum",
+          "https://www.linkedin.com/in/mohammed-salloum-dev/"
+        ]
+      }
+    </script>
+
+    <!-- =================================
+         Favicons
+    ================================== -->
+
+    <link
+      rel="icon"
+      href="/icons/favicon.ico"
+      sizes="any"
+    />
+
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="/icons/favicon-16.png"
+    />
+
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="/icons/favicon-32.png"
+    />
+
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="/icons/apple-touch-icon.png"
+    />
+
+    <!-- =================================
+         Web App Manifest
+    ================================== -->
+
+    <link
+      rel="manifest"
+      href="/site.webmanifest"
+    />
+
+    <!-- =================================
+         Apply Preferences Before Rendering
+    ================================== -->
+
+    <script>
+      ;(function () {
+        const root = document.documentElement
+
+        const STORAGE_KEY = 'portfolio-preferences'
+
+        const SITE_URL = 'https://mohammedsalloum.web.app'
+
+        const defaults = {
+          locale: 'en',
+          theme: 'dark',
+          accentColor: '#16dcd2',
+          fontFamily: 'auto',
+          fontSize: 16,
+          reducedMotion: false,
+          highContrast: false,
+        }
+
+        const validLocales = ['en', 'ar', 'de']
+
+        const validThemes = ['dark', 'light', 'system']
+
+        const validFonts = [
+          'auto',
+          'Inter',
+          'Cairo',
+          'system',
+        ]
+
+        const brandNames = {
+          en: 'Mohammed Salloum',
+          ar: 'محمد سلوم',
+          de: 'Mohammed Salloum',
+        }
+
+        const pageTitles = {
+          en: {
+            home: 'Frontend Developer',
+            about: 'About',
+            contact: 'Contact',
+          },
+
+          ar: {
+            home: 'مطور واجهات أمامية',
+            about: 'من أنا',
+            contact: 'تواصل معي',
+          },
+
+          de: {
+            home: 'Frontend-Entwickler',
+            about: 'Über mich',
+            contact: 'Kontakt',
+          },
+        }
+
+        const pageDescriptions = {
+          en: {
+            home:
+              "I'm Mohammed Salloum, a Frontend Developer specializing in React, TypeScript, and building modern, responsive web applications.",
+
+            about:
+              'Learn about Mohammed Salloum, a Frontend Developer focused on React, TypeScript, responsive interfaces, and modern web development.',
+
+            contact:
+              'Get in touch with Mohammed Salloum for frontend development opportunities, collaborations, and web projects.',
+          },
+
+          ar: {
+            home:
+              'أنا محمد سلوم، مطور واجهات أمامية متخصص في React وTypeScript وتطوير تطبيقات ويب عصرية ومتجاوبة.',
+
+            about:
+              'تعرّف على محمد سلوم، مطور واجهات أمامية مهتم بتطوير واجهات ويب عصرية باستخدام React وTypeScript.',
+
+            contact:
+              'تواصل مع محمد سلوم بخصوص فرص العمل في تطوير الواجهات الأمامية والتعاون في مشاريع الويب.',
+          },
+
+          de: {
+            home:
+              'Ich bin Mohammed Salloum, Frontend-Entwickler mit Schwerpunkt auf React, TypeScript und modernen responsiven Webanwendungen.',
+
+            about:
+              'Erfahren Sie mehr über Mohammed Salloum, einen Frontend-Entwickler mit Schwerpunkt auf React, TypeScript und modernen Weboberflächen.',
+
+            contact:
+              'Kontaktieren Sie Mohammed Salloum für Frontend-Entwicklungsprojekte, berufliche Möglichkeiten und Zusammenarbeit.',
+          },
+        }
+
+        const localeCodes = {
+          en: 'en_US',
+          ar: 'ar_AR',
+          de: 'de_DE',
+        }
+
+        /* =========================
+           DOM Helpers
+        ========================= */
+
+        const setMeta = (selector, attribute, value) => {
+          document
+            .querySelector(selector)
+            ?.setAttribute(attribute, value)
+        }
+
+        const setLink = (id, href) => {
+          document
+            .getElementById(id)
+            ?.setAttribute('href', href)
+        }
+
+        const setThemeColor = (theme) => {
+          const color =
+            theme === 'dark'
+              ? '#0b1120'
+              : '#f5f5f2'
+
+          setMeta(
+            'meta[name="theme-color"]',
+            'content',
+            color,
+          )
+        }
+
+        /* =========================
+           Validation Helpers
+        ========================= */
+
+        const isValidAccentColor = (value) =>
+          typeof value === 'string' &&
+          /^#[0-9a-fA-F]{6}$/.test(value)
+
+        const isValidFontSize = (value) =>
+          Number.isInteger(value) &&
+          value >= 14 &&
+          value <= 20
+
+        /* =========================
+           Load Preferences
+        ========================= */
+
+        const loadSavedPreferences = () => {
+          try {
+            const saved = localStorage.getItem(STORAGE_KEY)
+
+            if (!saved) {
+              return {}
+            }
+
+            const parsed = JSON.parse(saved)
+
+            if (
+              typeof parsed !== 'object' ||
+              parsed === null ||
+              Array.isArray(parsed)
+            ) {
+              return {}
+            }
+
+            return parsed
+          } catch {
+            return {}
+          }
+        }
+
+        const preferences = loadSavedPreferences()
+
+        /* =========================
+           Locale
+        ========================= */
+
+        const pathSegments = window.location.pathname
+          .split('/')
+          .filter(Boolean)
+
+        const localeFromUrl = pathSegments[0]
+
+        const locale = validLocales.includes(localeFromUrl)
+          ? localeFromUrl
+          : validLocales.includes(preferences.locale)
+            ? preferences.locale
+            : defaults.locale
+
+        /* =========================
+           Theme
+        ========================= */
+
+        const theme = validThemes.includes(preferences.theme)
+          ? preferences.theme
+          : defaults.theme
+
+        const systemThemeQuery = window.matchMedia(
+          '(prefers-color-scheme: dark)',
+        )
+
+        const applyTheme = () => {
+          const resolvedTheme =
+            theme === 'system'
+              ? systemThemeQuery.matches
+                ? 'dark'
+                : 'light'
+              : theme
+
+          root.dataset.themePreference = theme
+          root.dataset.theme = resolvedTheme
+
+          setThemeColor(resolvedTheme)
+        }
+
+        applyTheme()
+
+        // Update the theme when the operating system changes.
+
+        if (theme === 'system') {
+          systemThemeQuery.addEventListener(
+            'change',
+            applyTheme,
+          )
+        }
+
+        /* =========================
+           Accent Color
+        ========================= */
+
+        const accentColor = isValidAccentColor(
+          preferences.accentColor,
+        )
+          ? preferences.accentColor
+          : defaults.accentColor
+
+        root.style.setProperty(
+          '--user-accent-color',
+          accentColor,
+        )
+
+        /* =========================
+           Font Family
+        ========================= */
+
+        const fontFamily = validFonts.includes(
+          preferences.fontFamily,
+        )
+          ? preferences.fontFamily
+          : defaults.fontFamily
+
+        const getFontFamily = () => {
+          if (fontFamily === 'auto') {
+            return locale === 'ar'
+              ? 'var(--font-arabic)'
+              : 'var(--font-primary)'
+          }
+
+          if (fontFamily === 'system') {
+            return 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
+          }
+
+          return `"${fontFamily}", sans-serif`
+        }
+
+        root.style.setProperty(
+          '--user-font-family',
+          getFontFamily(),
+        )
+
+        /* =========================
+           Font Size
+        ========================= */
+
+        const fontSize = isValidFontSize(
+          preferences.fontSize,
+        )
+          ? preferences.fontSize
+          : defaults.fontSize
+
+        root.style.setProperty(
+          '--user-font-size',
+          `${fontSize}px`,
+        )
+
+        /* =========================
+           Accessibility
+        ========================= */
+
+        const reducedMotion =
+          typeof preferences.reducedMotion === 'boolean'
+            ? preferences.reducedMotion
+            : defaults.reducedMotion
+
+        const highContrast =
+          typeof preferences.highContrast === 'boolean'
+            ? preferences.highContrast
+            : defaults.highContrast
+
+        root.dataset.reducedMotion = String(reducedMotion)
+
+        root.dataset.highContrast = String(highContrast)
+
+        /* =========================
+           Language & Direction
+        ========================= */
+
+        root.lang = locale
+
+        root.dir = locale === 'ar' ? 'rtl' : 'ltr'
+
+        root.dataset.locale = locale
+
+        /* =========================
+           Page Information
+        ========================= */
+
+        const page = pathSegments[1] || 'home'
+
+        const currentPageTitle =
+          pageTitles[locale][page] ||
+          pageTitles[locale].home
+
+        const currentDescription =
+          pageDescriptions[locale][page] ||
+          pageDescriptions[locale].home
+
+        const brandName = brandNames[locale]
+
+        const pageTitle = `${currentPageTitle} | ${brandName}`
+
+        document.title = pageTitle
+
+        setMeta(
+          'meta[name="description"]',
+          'content',
+          currentDescription,
+        )
+
+        /* =========================
+           Localized URLs
+        ========================= */
+
+        const routeSuffix = pathSegments
+          .slice(1)
+          .join('/')
+
+        const localizedUrls = {}
+
+        validLocales.forEach((language) => {
+          localizedUrls[language] =
+            `${SITE_URL}/${language}` +
+            (routeSuffix ? `/${routeSuffix}` : '')
+        })
+
+        const canonicalUrl = localizedUrls[locale]
+
+        /* =========================
+           Canonical
+        ========================= */
+
+        setLink('canonical-link', canonicalUrl)
+
+        /* =========================
+           Hreflang
+        ========================= */
+
+        setLink('hreflang-en', localizedUrls.en)
+
+        setLink('hreflang-ar', localizedUrls.ar)
+
+        setLink('hreflang-de', localizedUrls.de)
+
+        setLink('hreflang-default', localizedUrls.en)
+
+        /* =========================
+           Open Graph
+        ========================= */
+
+        setMeta(
+          'meta[property="og:title"]',
+          'content',
+          pageTitle,
+        )
+
+        setMeta(
+          'meta[property="og:description"]',
+          'content',
+          currentDescription,
+        )
+
+        setMeta(
+          'meta[property="og:url"]',
+          'content',
+          canonicalUrl,
+        )
+
+        setMeta(
+          'meta[property="og:site_name"]',
+          'content',
+          brandName,
+        )
+
+        setMeta(
+          'meta[property="og:locale"]',
+          'content',
+          localeCodes[locale],
+        )
+
+        /* =========================
+           Twitter Cards
+        ========================= */
+
+        setMeta(
+          'meta[name="twitter:title"]',
+          'content',
+          pageTitle,
+        )
+
+        setMeta(
+          'meta[name="twitter:description"]',
+          'content',
+          currentDescription,
+        )
+      })()
+    </script>
+
+    <!-- =================================
+         Fonts
+    ================================== -->
+
+    <link
+      rel="preconnect"
+      href="https://fonts.googleapis.com"
+    />
+
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin
+    />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Cairo:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <div id="root"></div>
+
+    <script
+      type="module"
+      src="/src/main.tsx"
+    ></script>
+  </body>
+</html>

@@ -1,0 +1,305 @@
+
+/* =========================
+   Personal Brand
+========================= */
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  width: fit-content;
+  flex-shrink: 0;
+
+  padding: 4px 2px;
+
+  box-sizing: border-box;
+
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1;
+
+  text-decoration: none;
+  user-select: none;
+
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* =========================
+   Decorative Brand
+========================= */
+
+.brand-decorative {
+  cursor: default;
+  pointer-events: none;
+}
+
+/* =========================
+   MS Circle
+========================= */
+
+.brand-circle {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 46px;
+  height: 46px;
+
+  box-sizing: border-box;
+  flex-shrink: 0;
+
+  border: 1.5px solid var(--color-primary);
+  border-radius: 50%;
+
+  background: transparent;
+
+  transition:
+    border-color var(--transition-base),
+    background-color var(--transition-base),
+    box-shadow var(--transition-base),
+    transform var(--transition-slow);
+}
+
+/* =========================
+   MS Typography
+========================= */
+
+.brand-ms {
+  display: inline-block;
+
+  color: var(--text-primary);
+
+  font-family: inherit;
+  font-size: 20px;
+  font-weight: 900;
+
+  letter-spacing: -1.8px;
+  line-height: 1;
+
+  white-space: nowrap;
+
+  transition:
+    color var(--transition-base),
+    transform var(--transition-base);
+}
+
+/* =========================
+   Divider
+========================= */
+
+.brand-divider {
+  display: block;
+
+  width: 1px;
+  height: 25px;
+
+  flex-shrink: 0;
+
+  background-color: var(--color-primary);
+
+  opacity: 0.4;
+
+  transition:
+    height var(--transition-base),
+    opacity var(--transition-base),
+    box-shadow var(--transition-base);
+}
+
+/* =========================
+   DEV Typography
+========================= */
+
+.brand-dev {
+  display: inline-block;
+
+  color: var(--color-primary);
+
+  font-family: inherit;
+  font-size: 19px;
+  font-weight: 900;
+
+  letter-spacing: 2.5px;
+  line-height: 1;
+
+  white-space: nowrap;
+
+  transition:
+    color var(--transition-base),
+    transform var(--transition-base),
+    letter-spacing var(--transition-base);
+}
+
+/* =========================
+   Hover Animation
+========================= */
+
+@media (hover: hover) and (pointer: fine) {
+  .brand:not(.brand-decorative):hover .brand-circle {
+    border-color: var(--color-primary);
+
+    background: color-mix(
+      in srgb,
+      var(--color-primary) 6%,
+      transparent
+    );
+
+    box-shadow:
+      0 0 0 4px color-mix(
+        in srgb,
+        var(--color-primary) 6%,
+        transparent
+      ),
+      0 0 18px color-mix(
+        in srgb,
+        var(--color-primary) 16%,
+        transparent
+      );
+
+    transform: rotate(-6deg);
+  }
+
+  .brand:not(.brand-decorative):hover .brand-ms {
+    transform: rotate(6deg) scale(1.05);
+  }
+
+  .brand:not(.brand-decorative):hover .brand-divider {
+    height: 31px;
+    opacity: 0.9;
+
+    box-shadow: 0 0 7px color-mix(
+      in srgb,
+      var(--color-primary) 30%,
+      transparent
+    );
+  }
+
+  .brand:not(.brand-decorative):hover .brand-dev {
+    color: var(--text-primary);
+    letter-spacing: 3px;
+    transform: translateX(2px);
+  }
+}
+
+/* =========================
+   Focus Accessibility
+========================= */
+
+.brand:not(.brand-decorative):focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
+
+  border-radius: 30px;
+}
+
+/* =========================
+   High Contrast
+========================= */
+
+:root[data-high-contrast='true'] .brand {
+  text-decoration: none;
+}
+
+:root[data-high-contrast='true'] .brand:not(.brand-decorative):focus-visible {
+  outline: 3px solid var(--text-primary);
+  outline-offset: 4px;
+}
+
+/* =========================
+   Responsive - Tablet
+========================= */
+
+@media (max-width: 768px) {
+  .brand {
+    gap: 10px;
+  }
+
+  .brand-circle {
+    width: 42px;
+    height: 42px;
+  }
+
+  .brand-ms {
+    font-size: 18px;
+  }
+
+  .brand-dev {
+    font-size: 17px;
+    letter-spacing: 2px;
+  }
+
+  .brand-divider {
+    height: 23px;
+  }
+}
+
+/* =========================
+   Responsive - Small Mobile
+========================= */
+
+@media (max-width: 380px) {
+  .brand {
+    gap: 8px;
+  }
+
+  .brand-circle {
+    width: 38px;
+    height: 38px;
+  }
+
+  .brand-ms {
+    font-size: 16px;
+  }
+
+  .brand-dev {
+    font-size: 15px;
+    letter-spacing: 1.5px;
+  }
+
+  .brand-divider {
+    height: 21px;
+  }
+}
+
+/* =========================
+   Reduced Motion
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .brand,
+  .brand-circle,
+  .brand-ms,
+  .brand-divider,
+  .brand-dev {
+    transition: none;
+  }
+}
+
+:root[data-reduced-motion='true'] .brand,
+:root[data-reduced-motion='true'] .brand-circle,
+:root[data-reduced-motion='true'] .brand-ms,
+:root[data-reduced-motion='true'] .brand-divider,
+:root[data-reduced-motion='true'] .brand-dev {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand:not(.brand-decorative):hover .brand-circle,
+  .brand:not(.brand-decorative):hover .brand-ms,
+  .brand:not(.brand-decorative):hover .brand-divider,
+  .brand:not(.brand-decorative):hover .brand-dev {
+    transform: none;
+  }
+}
+
+:root[data-reduced-motion='true'] .brand:not(.brand-decorative):hover .brand-circle,
+:root[data-reduced-motion='true'] .brand:not(.brand-decorative):hover .brand-ms,
+:root[data-reduced-motion='true'] .brand:not(.brand-decorative):hover .brand-divider,
+:root[data-reduced-motion='true'] .brand:not(.brand-decorative):hover .brand-dev {
+  transform: none;
+}

@@ -1,0 +1,464 @@
+/* =========================
+   Footer
+========================= */
+
+.site-footer {
+  width: 100%;
+  padding-block: 35px 0;
+
+  color: var(--text-primary);
+  background-color: var(--bg-card);
+
+  border-top: 1px solid var(--border-color);
+}
+
+/* =========================
+   Footer Container
+========================= */
+
+.footer-container {
+  width: min(100% - 48px, var(--container-width));
+  margin-inline: auto;
+}
+
+/* =========================
+   Footer Main
+========================= */
+
+.footer-main {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.25fr)
+    minmax(0, 0.75fr)
+    minmax(0, 1fr)
+    minmax(0, 1.2fr);
+
+  gap: clamp(20px, 2.5vw, 30px);
+
+  padding-bottom: 25px;
+}
+
+.footer-main > * {
+  min-width: 0;
+}
+
+/* =========================
+   Brand
+========================= */
+
+.footer-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.footer-brand p {
+  max-width: 350px;
+  margin: 0;
+
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  line-height: 1.7;
+}
+
+/* =========================
+   Footer Headings
+========================= */
+
+.footer-links h3,
+.footer-location h3,
+.footer-social h3 {
+  margin: 0 0 12px;
+
+  color: var(--text-primary);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+/* =========================
+   Navigation
+========================= */
+
+.footer-links nav {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.footer-links nav a {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  text-decoration: none;
+
+  transition:
+    color var(--transition-base),
+    transform var(--transition-base);
+}
+
+.footer-links nav a:hover {
+  color: var(--color-primary);
+  transform: translateX(2px);
+}
+
+[dir='rtl'] .footer-links nav a:hover {
+  transform: translateX(-2px);
+}
+
+/* =========================
+   Location
+========================= */
+
+.footer-location p {
+  max-width: 220px;
+  margin: 0 0 12px;
+
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.footer-location-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  color: var(--color-primary);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+
+  transition: color var(--transition-base);
+}
+
+.footer-location-link:hover {
+  color: var(--text-primary);
+}
+
+.footer-location-link i {
+  font-size: 0.875rem;
+}
+
+/* =========================
+   Social Description
+========================= */
+
+.footer-social p {
+  max-width: 320px;
+  margin: 0 0 12px;
+
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  line-height: 1.7;
+}
+
+/* =========================
+   Social Links
+========================= */
+
+.footer-social-links {
+  display: grid;
+  grid-template-columns: repeat(6, 42px);
+  gap: 8px;
+
+  width: fit-content;
+  max-width: 100%;
+}
+
+.footer-social-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 42px;
+  height: 42px;
+
+  color: var(--text-secondary);
+  background-color: var(--bg-primary);
+
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+
+  font-size: 18px;
+  text-decoration: none;
+
+  transition:
+    color var(--transition-base),
+    background-color var(--transition-base),
+    border-color var(--transition-base),
+    transform var(--transition-base),
+    box-shadow var(--transition-base);
+}
+
+.footer-social-links a:hover {
+  color: var(--color-primary);
+  background-color: var(--bg-surface);
+
+  border-color: var(--color-primary);
+
+  transform: translateY(-2px);
+
+  box-shadow: 0 4px 12px
+    color-mix(in srgb, var(--color-primary) 12%, transparent);
+}
+
+/* =========================
+   Focus Visible
+========================= */
+
+.footer-social-links a:focus-visible,
+.footer-links nav a:focus-visible,
+.footer-location-link:focus-visible,
+.footer-back-to-top:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
+}
+
+/* =========================
+   Footer Bottom
+========================= */
+
+.footer-bottom {
+  min-height: 50px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  border-top: 1px solid var(--border-color);
+}
+
+.footer-bottom p {
+  margin: 0;
+
+  color: var(--text-secondary);
+  font-size: 0.8125rem;
+  line-height: 1.7;
+}
+
+/* =========================
+   Back To Top
+========================= */
+
+.footer-back-to-top {
+  padding: 0;
+
+  color: var(--text-secondary);
+  background: none;
+  border: none;
+
+  font-size: 0.8125rem;
+  font-weight: 600;
+
+  transition: color var(--transition-base);
+}
+
+.footer-back-to-top:hover {
+  color: var(--color-primary);
+}
+
+.footer-back-to-top i {
+  color: var(--color-primary);
+  font-size: 1.125rem;
+
+  transition: transform var(--transition-base);
+}
+
+.footer-back-to-top:hover i {
+  transform: translateY(-3px);
+}
+
+/* =========================
+   Medium Screens
+   2 Columns x 2 Rows
+========================= */
+
+@media (min-width: 601px) and (max-width: 1100px) {
+  .footer-main {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px 36px;
+
+    padding-bottom: 25px;
+  }
+
+  .footer-brand {
+    grid-column: auto;
+  }
+
+  .footer-social-links {
+    grid-template-columns: repeat(3, 42px);
+  }
+}
+
+/* =========================
+   Mobile
+========================= */
+
+@media (max-width: 600px) {
+  .site-footer {
+    padding-top: 28px;
+  }
+
+  .footer-container {
+    width: min(100% - 36px, var(--container-width));
+  }
+
+  .footer-main {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+
+    padding-bottom: 22px;
+  }
+
+  /* Brand */
+
+  .footer-brand {
+    align-items: center;
+    gap: 10px;
+
+    text-align: center;
+  }
+
+  .footer-brand p {
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  /* Navigation */
+
+  .footer-links {
+    text-align: center;
+  }
+
+  .footer-links nav {
+    align-items: center;
+    gap: 7px;
+  }
+
+  /* Location */
+
+  .footer-location {
+    text-align: center;
+  }
+
+  .footer-location p {
+    margin-inline: auto;
+  }
+
+  /* Social */
+
+  .footer-social {
+    text-align: center;
+  }
+
+  .footer-social p {
+    margin-inline: auto;
+    margin-bottom: 10px;
+    text-align: center;
+  }
+
+  .footer-social-links {
+    grid-template-columns: repeat(3, 42px);
+    justify-content: center;
+
+    margin-inline: auto;
+  }
+
+  .footer-links h3,
+  .footer-location h3,
+  .footer-social h3 {
+    margin-bottom: 10px;
+  }
+
+  /* Footer Bottom */
+
+  .footer-bottom {
+    min-height: 62px;
+
+    flex-direction: column;
+    justify-content: center;
+
+    gap: 8px;
+    padding-block: 10px;
+
+    text-align: center;
+  }
+}
+
+/* =========================
+   Mobile Landscape
+========================= */
+
+@media (max-width: 900px) and (max-height: 500px) and (orientation: landscape) {
+  .site-footer {
+    padding-top: 25px;
+  }
+
+  .footer-main {
+    gap: 20px;
+    padding-bottom: 20px;
+  }
+
+  .footer-brand {
+    gap: 10px;
+  }
+
+  .footer-links h3,
+  .footer-location h3,
+  .footer-social h3 {
+    margin-bottom: 10px;
+  }
+
+  .footer-social p {
+    margin-bottom: 10px;
+  }
+
+  .footer-social-links {
+    gap: 8px;
+  }
+
+  .footer-bottom {
+    min-height: 48px;
+  }
+}
+
+/* =========================
+   Reduced Motion
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-links nav a,
+  .footer-location-link,
+  .footer-social-links a,
+  .footer-back-to-top,
+  .footer-back-to-top i {
+    transition: none;
+  }
+
+  .footer-links nav a:hover,
+  .footer-social-links a:hover,
+  .footer-back-to-top:hover i {
+    transform: none;
+  }
+}
+
+/* =========================
+   User Reduced Motion
+========================= */
+
+:root[data-reduced-motion='true'] .footer-links nav a,
+:root[data-reduced-motion='true'] .footer-location-link,
+:root[data-reduced-motion='true'] .footer-social-links a,
+:root[data-reduced-motion='true'] .footer-back-to-top,
+:root[data-reduced-motion='true'] .footer-back-to-top i {
+  transition: none;
+}
+
+:root[data-reduced-motion='true'] .footer-links nav a:hover,
+:root[data-reduced-motion='true'] .footer-social-links a:hover,
+:root[data-reduced-motion='true'] .footer-back-to-top:hover i {
+  transform: none;
+}

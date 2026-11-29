@@ -1,0 +1,301 @@
+/* =========================
+   Language Switcher
+========================= */
+
+.language-switcher {
+  --language-accent-text: color-mix(
+    in srgb,
+    var(--color-primary) 55%,
+    var(--text-primary)
+  );
+
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+
+  flex-shrink: 0;
+}
+
+/* =========================
+   Trigger
+========================= */
+
+.language-trigger {
+  min-height: 40px;
+  padding: 8px 11px;
+
+  color: var(--text-secondary);
+  background-color: transparent;
+
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+
+  transition:
+    color var(--transition-base),
+    background-color var(--transition-base),
+    border-color var(--transition-base);
+}
+
+.language-trigger:hover,
+.language-trigger.active {
+  color: var(--language-accent-text);
+
+  background-color: var(--bg-surface);
+  border-color: var(--border-color);
+}
+
+.language-trigger:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+/* =========================
+   Trigger Icons
+========================= */
+
+.language-icon {
+  font-size: 16px;
+}
+
+.language-current {
+  letter-spacing: 0.5px;
+}
+
+.language-chevron {
+  font-size: 10px;
+
+  transition:
+    transform var(--transition-base),
+    color var(--transition-base);
+}
+
+.language-chevron.rotated {
+  transform: rotate(180deg);
+}
+
+/* =========================
+   Dropdown
+========================= */
+
+.language-dropdown {
+  position: absolute;
+
+  top: calc(100% + 12px);
+  inset-inline-end: 0;
+
+  z-index: 1100;
+
+  width: min(190px, calc(100vw - 24px));
+  padding: 8px;
+
+  color: var(--text-primary);
+  background-color: var(--bg-surface);
+
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+
+  box-shadow: var(--shadow-lg);
+
+  animation: language-dropdown-enter 180ms ease both;
+
+  transition:
+    color var(--transition-base),
+    background-color var(--transition-base),
+    border-color var(--transition-base);
+}
+
+/* =========================
+   Dropdown Title
+========================= */
+
+.language-dropdown-title {
+  display: block;
+  padding: 8px 10px 9px;
+
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+/* =========================
+   Language Option
+========================= */
+
+.language-option {
+  display: flex;
+  align-items: center;
+
+  gap: 11px;
+
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 10px;
+
+  color: var(--text-secondary);
+  background-color: transparent;
+
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+
+  font-family: inherit;
+  font-size: 13px;
+  text-align: start;
+
+  cursor: pointer;
+
+  transition:
+    color var(--transition-base),
+    background-color var(--transition-base),
+    border-color var(--transition-base);
+}
+
+.language-option:hover {
+  color: var(--language-accent-text);
+
+  background-color: color-mix(
+    in srgb,
+    var(--color-primary) 8%,
+    var(--bg-surface)
+  );
+}
+
+.language-option.selected {
+  color: var(--language-accent-text);
+
+  background-color: color-mix(
+    in srgb,
+    var(--color-primary) 10%,
+    var(--bg-surface)
+  );
+
+  border-color: color-mix(
+    in srgb,
+    var(--color-primary) 35%,
+    var(--border-color)
+  );
+}
+
+.language-option:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -2px;
+}
+
+/* =========================
+   Option Content
+========================= */
+
+.language-option-code {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 31px;
+  height: 27px;
+
+  color: var(--text-secondary);
+  background-color: var(--bg-primary);
+
+  border: 1px solid var(--border-color);
+  border-radius: 5px;
+
+  font-size: 11px;
+  font-weight: 700;
+
+  letter-spacing: 0.4px;
+
+  transition:
+    color var(--transition-base),
+    border-color var(--transition-base),
+    background-color var(--transition-base);
+}
+
+.language-option.selected .language-option-code {
+  color: var(--language-accent-text);
+
+  border-color: var(--color-primary);
+}
+
+.language-option-label {
+  flex: 1;
+  font-weight: 500;
+}
+
+.language-check {
+  flex-shrink: 0;
+
+  color: var(--language-accent-text);
+  font-size: 16px;
+}
+
+/* =========================
+   Animation
+========================= */
+
+@keyframes language-dropdown-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================
+   Reduced Motion
+========================= */
+
+/* The global accessibility stylesheet
+   handles the user's Reduced Motion setting. */
+
+@media (prefers-reduced-motion: reduce) {
+  .language-trigger,
+  .language-chevron,
+  .language-option,
+  .language-option-code,
+  .language-dropdown {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* =========================
+   High Contrast
+========================= */
+
+:root[data-high-contrast='true'] .language-option.selected,
+:root[data-high-contrast='true'] .language-trigger.active {
+  border-color: var(--text-primary);
+}
+
+/* =========================
+   Mobile
+========================= */
+
+@media (max-width: 768px) {
+  .language-dropdown {
+    width: min(180px, calc(100vw - 24px));
+  }
+}
+
+/* =========================
+   Small Mobile
+========================= */
+
+@media (max-width: 480px) {
+  .language-trigger {
+    gap: 6px;
+    padding-inline: 7px;
+  }
+}

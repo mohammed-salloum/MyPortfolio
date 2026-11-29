@@ -1,0 +1,15 @@
+{
+  "projects": {
+    "default": "mohammed-salloum-portfolio"
+  },
+  "targets": {
+    "mohammed-salloum-portfolio": {
+      "hosting": {
+        "portfolio": [
+          "mohammedsalloum"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}

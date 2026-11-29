@@ -1,0 +1,378 @@
+
+{
+  "common": {
+    "brandName": "Mohammed Salloum",
+    "close": "Close",
+    "save": "Save",
+    "cancel": "Cancel",
+    "reset": "Reset to Default",
+    "portfolio": "Personal Portfolio"
+  },
+  "settings": {
+    "open": "Open settings",
+    "title": "Settings",
+    "description": "Customize your experience",
+    "appearance": "Appearance",
+    "theme": "Theme",
+    "themeDescription": "Choose your preferred theme",
+    "themeSelection": "Theme selection",
+    "accentColor": "Accent Color",
+    "accentColorDescription": "Choose your primary color",
+    "accentColorSelection": "Accent color selection",
+    "typography": "Typography",
+    "fontFamily": "Font Family",
+    "fontFamilyDescription": "Choose your preferred font",
+    "fontSize": "Font Size",
+    "fontSizeDescription": "Adjust text size across the website",
+    "pixels": "pixels",
+    "accessibility": "Accessibility",
+    "reducedMotion": "Reduced Motion",
+    "reducedMotionDescription": "Reduce animations and transitions",
+    "highContrast": "High Contrast",
+    "highContrastDescription": "Increase visual contrast"
+  },
+  "theme": {
+    "dark": "Dark",
+    "light": "Light",
+    "system": "Auto"
+  },
+  "language": {
+    "title": "Language",
+    "select": "Select language",
+    "english": "English",
+    "arabic": "Arabic",
+    "german": "German"
+  },
+  "font": {
+    "auto": "Automatic",
+    "system": "System Default"
+  },
+  "colors": {
+    "teal": "Teal",
+    "blue": "Blue",
+    "violet": "Violet",
+    "rose": "Rose",
+    "orange": "Orange"
+  },
+  "navigation": {
+    "main": "Main navigation",
+    "mobile": "Mobile navigation",
+    "open": "Open navigation",
+    "close": "Close navigation",
+    "home": "Home",
+    "about": "About",
+    "skills": "Skills",
+    "services": "Services",
+    "projects": "Projects",
+    "contact": "Contact"
+  },
+  "search": {
+    "open": "Open search",
+    "close": "Close search",
+    "clear": "Clear search",
+    "title": "Search",
+    "placeholder": "Search pages, skills, and projects...",
+    "searching": "Searching...",
+    "startTyping": "Start typing to search the portfolio.",
+    "minimumCharacters": "Enter at least 2 characters.",
+    "noResults": "No results found.",
+    "results": "Search Results",
+    "navigate": "Navigate",
+    "select": "Select",
+    "categories": {
+      "page": "Page",
+      "section": "Section",
+      "skill": "Technical Skill",
+      "service": "Service",
+      "project": "Project",
+      "experience": "Experience",
+      "education": "Education",
+      "language": "Language",
+      "softSkill": "Soft Skill",
+      "contact": "Contact"
+    }
+  },
+  "home": {
+    "hero": {
+      "greeting": "Hello, I'm",
+      "name": "Mohammed Salloum",
+      "subtitle": "Front-End Developer | React & TypeScript",
+      "availability": "Available for work",
+      "description": "I develop modern web interfaces that combine high performance, refined design, and seamless interactions, with a focus on delivering reliable solutions and an exceptional user experience.",
+      "viewWork": "View My Work",
+      "downloadCV": "Download CV",
+      "contact": "Get in Touch",
+      "imageAlt": "Mohammed Salloum - Front-End Developer"
+    },
+    "aboutPreview": {
+      "subtitle": "About Me",
+      "title": "I Create Digital Experiences",
+      "titleHighlight": " That Matter",
+      "description": "I believe true value lies in delivering solutions that exceed expectations while balancing aesthetics and functionality. I strive to turn ideas into reality in ways that achieve their purpose and make a positive impact.",
+      "button": "More About Me",
+      "approachLabel": "My Development Philosophy",
+      "cardTitle": "Beyond the Code",
+      "cardDescription": "Development goes beyond writing code. It starts with understanding needs, defining goals, and choosing the right approaches to achieve the best results.",
+      "principles": {
+        "userFirst": {
+          "title": "User First",
+          "description": "Understanding users' needs and providing an easy, seamless experience."
+        },
+        "cleanSimple": {
+          "title": "Simplicity & Clarity",
+          "description": "Building organized interfaces that make information easy to find and interact with."
+        },
+        "builtToLast": {
+          "title": "Scalability",
+          "description": "Building flexible structures that make it easy to add features and evolve projects over time."
+        }
+      }
+    },
+    "skills": {
+      "label": "MY EXPERTISE",
+      "title": "My Tech Stack",
+      "description": "The technologies and tools I use to build web applications.",
+      "frontend": "Frontend Development",
+      "programming": "Programming Languages",
+      "backend": "Backend Development",
+      "databases": "Databases",
+      "tools": "Tools & Design",
+      "concepts": "Concepts & Practices"
+    },
+    "services": {
+      "label": "My Services",
+      "title": "What Can I Offer?",
+      "description": "I provide comprehensive solutions, from web development and interface design to website deployment, professional portfolios, and ATS-friendly CVs.",
+      "items": {
+        "webDevelopment": {
+          "title": "Web Development",
+          "description": "Developing modern websites using contemporary web technologies, with a focus on code quality, performance, and maintainability."
+        },
+        "responsiveDesign": {
+          "title": "Responsive Design",
+          "description": "Creating interfaces that adapt seamlessly to different screen sizes, ensuring a comfortable user experience across phones, tablets, and desktops."
+        },
+        "interactiveInterfaces": {
+          "title": "Interactive Interfaces",
+          "description": "Building interactive and user-friendly interfaces with reusable components and a clear structure that makes projects easier to maintain and extend."
+        },
+        "websiteDeployment": {
+          "title": "Website Deployment & Hosting",
+          "description": "Preparing websites for deployment and publishing them on suitable hosting platforms, configuring access links, and ensuring everything works correctly after launch."
+        },
+        "portfolioDevelopment": {
+          "title": "Professional Portfolio Design & Development",
+          "description": "Designing and building a polished personal portfolio that showcases skills and projects through a modern layout and responsive user experience."
+        },
+        "atsCv": {
+          "title": "Professional ATS-Friendly CV",
+          "description": "Creating and formatting clear, well-structured CVs designed to be compatible with Applicant Tracking Systems (ATS), while highlighting relevant skills, experience, and qualifications."
+        }
+      }
+    },
+    "projects": {
+      "label": "My Work",
+      "title": "Selected",
+      "titleHighlight": "Projects",
+      "description": "A collection of projects I have developed, showcasing my skills in building modern web applications and delivering practical digital solutions.",
+      "liveDemo": "Live Preview",
+      "liveDemoFor": "Live preview of {{project}}",
+      "github": "GitHub",
+      "githubFor": "{{project}} GitHub repository",
+      "imageAlt": "{{project}} project preview",
+      "details": "Project Details",
+      "detailsFor": "View details of {{project}}",
+      "modalLabel": "Detailed Project Overview",
+      "overview": "Project Overview",
+      "highlights": "Key Features",
+      "technologies": "Technologies Used",
+      "categories": {
+        "clinic": "Dental Clinic Management System",
+        "platform": "Digital Platform",
+        "ecommerce": "E-commerce Store"
+      },
+      "statuses": {
+        "live": "Live Demo Available"
+      },
+      "items": {
+        "dentflow": {
+          "title": "DentFlow",
+          "description": "A comprehensive dental clinic management system that simulates real-world clinic workflows and simplifies patient record management, appointment scheduling, and treatment tracking through a flexible and customizable interface.",
+          "highlights": [
+            "Manage patient records and track treatment progress from registration to completion.",
+            "Organize appointments and workflows through interactive actions based on each patient's status.",
+            "Support Arabic and English with automatic switching between RTL and LTR layouts.",
+            "Customize the appearance with light and dark modes, font settings, and font sizes.",
+            "Responsive design for different screen sizes, with accessibility and SEO enhancements."
+          ]
+        },
+        "theFund": {
+          "title": "TheFund",
+          "description": "A bilingual digital platform for showcasing strategic initiatives, services, and participation opportunities, with a focus on usability, accessibility, and user interface customization.",
+          "highlights": [
+            "Showcase strategic initiatives, services, and participation opportunities.",
+            "Support Arabic and English with automatic switching between RTL and LTR layouts.",
+            "A multi-theme system offering different design options and customized accessibility settings.",
+            "Support light and dark modes with customizable font families and sizes.",
+            "A React and TypeScript-based frontend architecture with locally stored user preferences."
+          ]
+        },
+        "mobiPlayStore": {
+          "title": "MobiPlayStore",
+          "description": "A bilingual e-commerce store for mobile game top-up cards, offering a complete shopping experience with user accounts, personalized shopping carts, product management, and reviews.",
+          "highlights": [
+            "Browse products and top-up cards for mobile games.",
+            "Personalized shopping carts for each user with state management powered by Redux Toolkit.",
+            "User authentication, account registration, and profile management.",
+            "A product rating and review system.",
+            "Multilingual and multi-theme support with a responsive design across devices.",
+            "Integration with Google Maps and a payment system."
+          ]
+        }
+      }
+    },
+    "contactCTA": {
+      "label": "GET IN TOUCH",
+      "title": "Have a Project in Mind?",
+      "description": "Let's work together and turn your ideas into reality. I'm always open to discussing new projects and collaboration opportunities.",
+      "button": "Let's Talk"
+    }
+  },
+  "about": {
+    "pageLabel": "GET TO KNOW ME",
+    "title": "About",
+    "titleHighlight": " Me",
+    "role": "Frontend Developer",
+    "profileImageAlt": "Mohammed Salloum - Profile photo",
+    "summary": "I have knowledge of React, TypeScript, and JavaScript, and have developed personal web projects focused on responsive design, REST API integration, state management, and deployment. I am also familiar with Figma and basic UI/UX principles, and I am looking for an opportunity to grow and contribute to a professional development team.",
+    "education": {
+      "label": "EDUCATION",
+      "title": "Academic Background",
+      "degree": "Bachelor's Degree in Information Systems Engineering (ISE)",
+      "university": "Syrian Virtual University (SVU), Damascus, Syria",
+      "period": "July 2020",
+      "specializationLabel": "Specialization",
+      "specialization": "Software Applications Development (SAD)",
+      "visitUniversity": "Visit Official University Website",
+      "certificatesTitle": "Graduation Documents",
+      "originalCertificate": "Original Graduation Certificate",
+      "graduationDocument": "Graduation Certificate and Translation",
+      "viewCertificate": "View Document"
+    },
+    "experience": {
+      "label": "CAREER JOURNEY",
+      "title": "Professional Experience",
+      "items": {
+        "freelance": {
+          "role": "Freelance Frontend Developer",
+          "company": "Self-Employed | Safita, Tartous, Syria",
+          "period": "Jan 2025 – Present",
+          "description": "Develop responsive web applications using React, TypeScript, and JavaScript. Implement multilingual RTL/LTR layouts, theme customization, routing, and state management. Integrate REST APIs and backend services, and deploy web applications."
+        },
+        "solar": {
+          "role": "Solar Energy Technician",
+          "company": "Private Solar Energy Project | Safita, Tartous, Syria",
+          "period": "Feb 2026 – Oct 2026",
+          "description": "Recorded readings, prepared reports, inspected equipment, and performed maintenance."
+        },
+        "itSupport": {
+          "role": "IT Support Technician",
+          "company": "Al-Saadi Company | Tartous, Syria",
+          "period": "Jan 2024 – Jun 2024",
+          "description": "Provided IT support, installed software, formatted computers, and troubleshot technical issues."
+        },
+        "accountant": {
+          "role": "Accountant",
+          "company": "Supermarket | Safita, Tartous, Syria",
+          "period": "Nov 2022 – Oct 2023",
+          "description": "Recorded sales, processed payments, printed invoices, and generated reports using Al-Aman software."
+        },
+        "service": {
+          "role": "Mandatory National Service",
+          "company": "Military Housing Establishment | Damascus, Syria",
+          "period": "Nov 2020 – Oct 2022",
+          "description": "Served in the Planning and International Cooperation Department."
+        }
+      }
+    },
+    "languages": {
+      "label": "COMMUNICATION",
+      "title": "Languages",
+      "items": {
+        "arabic": {
+          "name": "Arabic",
+          "level": "Native"
+        },
+        "english": {
+          "name": "English",
+          "level": "B2",
+          "note": "Currently improving my conversational skills."
+        },
+        "german": {
+          "name": "German",
+          "level": "B1",
+          "note": "Currently attending a German course."
+        }
+      }
+    },
+    "softSkills": {
+      "label": "PERSONAL STRENGTHS",
+      "title": "Soft Skills",
+      "items": {
+        "problemSolving": "Problem-Solving and Analytical Thinking",
+        "teamwork": "Teamwork and Communication",
+        "timeManagement": "Time Management and Prioritization",
+        "adaptability": "Adaptability and Continuous Learning",
+        "attentionToDetail": "Attention to Detail and Accuracy",
+        "initiative": "Initiative and Independent Working"
+      }
+    }
+  },
+  "contact": {
+    "label": "Get in Touch",
+    "title": "I'd Love to Hear From You",
+    "description": "Whether you have a project in mind, an idea to discuss, or an opportunity to collaborate, I'd be happy to connect.",
+    "availability": {
+      "status": "Available for Work",
+      "title": "Open to Work and Collaboration Opportunities",
+      "description": "Available for on-site work in Tartus, remotely, or in a hybrid arrangement, on a full-time or part-time basis.",
+      "optionsLabel": "Available Work Arrangements",
+      "workMode": "Work Location",
+      "onsite": "On-site · Tartus",
+      "remote": "Remote",
+      "hybrid": "Hybrid",
+      "workType": "Employment Type",
+      "fullTime": "Full-time",
+      "partTime": "Part-time"
+    },
+    "emailSectionLabel": "Email",
+    "socialSectionLabel": "Social Media",
+    "infoTitle": "Get in Touch via Email",
+    "infoDescription": "For inquiries, project discussions, or collaboration opportunities, feel free to reach out to me directly via email.",
+    "emailLabel": "Let's Start a Conversation",
+    "emailAction": "Send an Email",
+    "closing": "I look forward to connecting with you, hearing your ideas, and exploring opportunities to work and collaborate together."
+  },
+  "footer": {
+    "description": "A passionate Front-End Developer dedicated to building modern, responsive, and user-friendly digital experiences.",
+    "quickLinks": "Quick Links",
+    "navigationLabel": "Footer Navigation",
+    "location": {
+      "title": "My Location",
+      "address": "Safita, Tartus Governorate, Syria",
+      "viewMap": "View on Map"
+    },
+    "letsConnect": "Let's Connect",
+    "contactDescription": "I'd love to hear from you, learn about your ideas, and discuss opportunities to collaborate and work together on meaningful projects.",
+    "social": {
+      "github": "GitHub",
+      "linkedin": "LinkedIn",
+      "whatsapp": "WhatsApp",
+      "telegram": "Telegram",
+      "facebook": "Facebook",
+      "email": "Email"
+    },
+    "copyright": "© {{year}} Mohammed Salloum. All rights reserved.",
+    "backToTop": "Back to Top"
+  }
+}
