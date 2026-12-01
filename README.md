@@ -1,4 +1,3 @@
-
 # Mohammed Salloum | Frontend Developer Portfolio
 
 A modern, responsive, and multilingual personal portfolio built with **React 19**, **TypeScript**, and **Vite 8**.
@@ -47,24 +46,28 @@ Designed to showcase my professional background, technical skills, services, and
 
 ### DentFlow
 
-A dental clinic management application focused on organizing patient information and clinic workflows.
+A dental clinic management application designed to streamline patient management, appointment booking, and daily clinic workflows.
 
 - **Live Demo:** [DentFlow](https://dent-flow-ae.web.app)
 - **Repository:** [GitHub](https://github.com/mohammed-salloum/DentFlow)
-- **Technologies:** React, TypeScript, React Router, Firebase, and i18next.
+- **Technologies:** React, TypeScript, React Router, React Hook Form, Yup, i18next, Bootstrap 5, Context API, Google Fonts, React Datepicker, libphonenumber-js, and Firebase Hosting.
+- **CI/CD:** Automated deployment to Firebase Hosting using GitHub Actions.
 
 ### TheFund
 
-A web platform featuring a responsive user interface.
+A bilingual web platform featuring a customizable multi-theme system and a responsive user interface.
 
 - **Live Demo:** [TheFund](https://the-fund-ae.web.app)
+- **Repository:** [GitHub](https://github.com/mohammed-salloum/TheFund)
+- **Technologies:** React, TypeScript, i18next, React Router v6, Bootstrap 5, CSS Variables, React Context API, LocalStorage, and Firebase Hosting.
 
 ### MobiPlayStore
 
-An e-commerce application with a modern shopping experience.
+An e-commerce application offering a modern shopping experience with user accounts, product reviews, and integrated payment functionality.
 
 - **Live Demo:** [MobiPlayStore](https://mobiplaystore-syr.web.app)
-- **Technologies:** React, Redux Toolkit, Node.js, and Express.
+- **Repository:** [GitHub](https://github.com/mohammed-salloum/MobiPlayStore)
+- **Technologies:** React, Redux Toolkit, React Router, Context API, React Select, i18next, Bootstrap 5, CSS3, Node.js, Express.js, Firebase Hosting, and Google Maps API.
 
 ## 🛠️ Tech Stack
 
