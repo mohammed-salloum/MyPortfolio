@@ -9,7 +9,7 @@
          Primary SEO
     ================================== -->
 
-    <title>Frontend Developer | Mohammed Salloum</title>
+    <title>Home | Mohammed Salloum</title>
 
     <meta
       name="description"
@@ -40,7 +40,7 @@
       href="https://mohammedsalloum.web.app/en"
     />
 
-    <!-- Hreflang -->
+    <!-- Language Alternatives -->
 
     <link
       id="hreflang-en"
@@ -71,7 +71,7 @@
     />
 
     <!-- =================================
-         Open Graph
+         Open Graph Metadata
     ================================== -->
 
     <meta property="og:type" content="website" />
@@ -83,7 +83,7 @@
 
     <meta
       property="og:title"
-      content="Frontend Developer | Mohammed Salloum"
+      content="Home | Mohammed Salloum"
     />
 
     <meta
@@ -98,12 +98,12 @@
 
     <meta
       property="og:image"
-      content="https://mohammedsalloum.web.app/images/og-image.jpg"
+      content="https://mohammedsalloum.web.app/images/og-image-v1.jpg"
     />
 
     <meta
       property="og:image:secure_url"
-      content="https://mohammedsalloum.web.app/images/og-image.jpg"
+      content="https://mohammedsalloum.web.app/images/og-image-v1.jpg"
     />
 
     <meta
@@ -152,7 +152,7 @@
 
     <meta
       name="twitter:title"
-      content="Frontend Developer | Mohammed Salloum"
+      content="Home | Mohammed Salloum"
     />
 
     <meta
@@ -162,7 +162,7 @@
 
     <meta
       name="twitter:image"
-      content="https://mohammedsalloum.web.app/images/og-image.jpg"
+      content="https://mohammedsalloum.web.app/images/og-image-v1.jpg"
     />
 
     <meta
@@ -236,17 +236,31 @@
     />
 
     <!-- =================================
-         Apply Preferences Before Rendering
+         Early Preference Initialization
     ================================== -->
 
     <script>
       ;(function () {
+        /* =========================
+          Scroll Restoration
+        ========================= */
+
+        // Let the application control the initial scroll position.
+        if ('scrollRestoration' in window.history) {
+          window.history.scrollRestoration = 'manual'
+        }
+
         const root = document.documentElement
+
+        /* =========================
+           Constants
+        ========================= */
 
         const STORAGE_KEY = 'portfolio-preferences'
 
         const SITE_URL = 'https://mohammedsalloum.web.app'
 
+        // Fallback values used when saved preferences are unavailable or invalid.
         const defaults = {
           locale: 'en',
           theme: 'dark',
@@ -257,6 +271,7 @@
           highContrast: false,
         }
 
+        // Supported values must remain consistent with the application settings.
         const validLocales = ['en', 'ar', 'de']
 
         const validThemes = ['dark', 'light', 'system']
@@ -268,6 +283,10 @@
           'system',
         ]
 
+        /* =========================
+           Localization Data
+        ========================= */
+
         const brandNames = {
           en: 'Mohammed Salloum',
           ar: 'محمد سلوم',
@@ -276,19 +295,19 @@
 
         const pageTitles = {
           en: {
-            home: 'Frontend Developer',
+            home: 'Home',
             about: 'About',
             contact: 'Contact',
           },
 
           ar: {
-            home: 'مطور واجهات أمامية',
+            home: 'الرئيسية',
             about: 'من أنا',
             contact: 'تواصل معي',
           },
 
           de: {
-            home: 'Frontend-Entwickler',
+            home: 'Startseite',
             about: 'Über mich',
             contact: 'Kontakt',
           },
@@ -339,23 +358,26 @@
            DOM Helpers
         ========================= */
 
+        // Update an existing meta element.
         const setMeta = (selector, attribute, value) => {
           document
             .querySelector(selector)
             ?.setAttribute(attribute, value)
         }
 
+        // Update an existing link element.
         const setLink = (id, href) => {
           document
             .getElementById(id)
             ?.setAttribute('href', href)
         }
 
+        // Synchronize the browser theme color with the active theme.
         const setThemeColor = (theme) => {
           const color =
             theme === 'dark'
               ? '#0b1120'
-              : '#f5f5f2'
+              : '#f5f7f6'
 
           setMeta(
             'meta[name="theme-color"]',
@@ -368,19 +390,22 @@
            Validation Helpers
         ========================= */
 
+        // Accept only valid six-digit hexadecimal colors.
         const isValidAccentColor = (value) =>
           typeof value === 'string' &&
           /^#[0-9a-fA-F]{6}$/.test(value)
 
+        // Keep font sizes within the supported range.
         const isValidFontSize = (value) =>
           Number.isInteger(value) &&
           value >= 14 &&
           value <= 20
 
         /* =========================
-           Load Preferences
+           Load Saved Preferences
         ========================= */
 
+        // Safely read preferences from local storage.
         const loadSavedPreferences = () => {
           try {
             const saved = localStorage.getItem(STORAGE_KEY)
@@ -401,6 +426,7 @@
 
             return parsed
           } catch {
+            // Fall back to defaults if storage is unavailable or invalid.
             return {}
           }
         }
@@ -411,22 +437,30 @@
            Locale
         ========================= */
 
+        // Resolve the initial locale consistently with the application.
         const pathSegments = window.location.pathname
           .split('/')
           .filter(Boolean)
 
         const localeFromUrl = pathSegments[0]
 
-        const locale = validLocales.includes(localeFromUrl)
-          ? localeFromUrl
-          : validLocales.includes(preferences.locale)
+        let locale = defaults.locale
+
+        if (!localeFromUrl) {
+          // The root path uses the saved locale when available.
+          locale = validLocales.includes(preferences.locale)
             ? preferences.locale
             : defaults.locale
+        } else if (validLocales.includes(localeFromUrl)) {
+          // A valid URL locale always takes priority.
+          locale = localeFromUrl
+        }
 
         /* =========================
            Theme
         ========================= */
 
+        // Resolve the initial theme before React renders the application.
         const theme = validThemes.includes(preferences.theme)
           ? preferences.theme
           : defaults.theme
@@ -435,30 +469,17 @@
           '(prefers-color-scheme: dark)',
         )
 
-        const applyTheme = () => {
-          const resolvedTheme =
-            theme === 'system'
-              ? systemThemeQuery.matches
-                ? 'dark'
-                : 'light'
-              : theme
+        const resolvedTheme =
+          theme === 'system'
+            ? systemThemeQuery.matches
+              ? 'dark'
+              : 'light'
+            : theme
 
-          root.dataset.themePreference = theme
-          root.dataset.theme = resolvedTheme
+        root.dataset.themePreference = theme
+        root.dataset.theme = resolvedTheme
 
-          setThemeColor(resolvedTheme)
-        }
-
-        applyTheme()
-
-        // Update the theme when the operating system changes.
-
-        if (theme === 'system') {
-          systemThemeQuery.addEventListener(
-            'change',
-            applyTheme,
-          )
-        }
+        setThemeColor(resolvedTheme)
 
         /* =========================
            Accent Color
@@ -485,6 +506,7 @@
           ? preferences.fontFamily
           : defaults.fontFamily
 
+        // Resolve automatic font selection based on the active language.
         const getFontFamily = () => {
           if (fontFamily === 'auto') {
             return locale === 'ar'
@@ -523,6 +545,7 @@
            Accessibility
         ========================= */
 
+        // Apply accessibility preferences through root data attributes.
         const reducedMotion =
           typeof preferences.reducedMotion === 'boolean'
             ? preferences.reducedMotion
@@ -541,6 +564,7 @@
            Language & Direction
         ========================= */
 
+        // Set the initial document language and text direction.
         root.lang = locale
 
         root.dir = locale === 'ar' ? 'rtl' : 'ltr'
@@ -551,6 +575,7 @@
            Page Information
         ========================= */
 
+        // Determine the current page from the URL.
         const page = pathSegments[1] || 'home'
 
         const currentPageTitle =
@@ -577,6 +602,7 @@
            Localized URLs
         ========================= */
 
+        // Generate equivalent URLs for all supported languages.
         const routeSuffix = pathSegments
           .slice(1)
           .join('/')
@@ -592,13 +618,13 @@
         const canonicalUrl = localizedUrls[locale]
 
         /* =========================
-           Canonical
+           Canonical URL
         ========================= */
 
         setLink('canonical-link', canonicalUrl)
 
         /* =========================
-           Hreflang
+           Hreflang Alternatives
         ========================= */
 
         setLink('hreflang-en', localizedUrls.en)
@@ -610,7 +636,7 @@
         setLink('hreflang-default', localizedUrls.en)
 
         /* =========================
-           Open Graph
+           Open Graph Metadata
         ========================= */
 
         setMeta(
@@ -644,7 +670,7 @@
         )
 
         /* =========================
-           Twitter Cards
+           Twitter Card Metadata
         ========================= */
 
         setMeta(
@@ -662,7 +688,7 @@
     </script>
 
     <!-- =================================
-         Fonts
+         Web Fonts
     ================================== -->
 
     <link
@@ -685,6 +711,7 @@
   <body>
     <div id="root"></div>
 
+    <!-- Load the React application after early preferences are applied. -->
     <script
       type="module"
       src="/src/main.tsx"

@@ -6,8 +6,8 @@ import {
 } from 'react'
 
 import Fuse, {
-  type IFuseOptions,
   type FuseResult,
+  type IFuseOptions,
 } from 'fuse.js'
 
 import type { SearchItem } from '../utils/searchConfig'
@@ -30,9 +30,13 @@ interface UseSearchOptions {
 }
 
 /* =========================
-   Hook
+   Search Hook
 ========================= */
 
+/**
+ * Provides fuzzy search with query normalization,
+ * debouncing, and memoized search results.
+ */
 function useSearch({
   items,
   query,
@@ -66,14 +70,14 @@ function useSearch({
   ========================= */
 
   useEffect(() => {
-    if (!hasQuery) {
-      setDebouncedQuery('')
-      return
-    }
-
-    const timeoutId = window.setTimeout(() => {
-      setDebouncedQuery(normalizedQuery)
-    }, searchConfig.debounceDelay)
+    const timeoutId = window.setTimeout(
+      () => {
+        setDebouncedQuery(
+          hasQuery ? normalizedQuery : '',
+        )
+      },
+      hasQuery ? searchConfig.debounceDelay : 0,
+    )
 
     return () => {
       window.clearTimeout(timeoutId)

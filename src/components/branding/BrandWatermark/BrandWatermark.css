@@ -1,0 +1,90 @@
+
+/* =========================
+   Brand Watermark
+========================= */
+
+.brand-watermark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  opacity: 0.20;
+
+  pointer-events: none;
+  user-select: none;
+}
+
+/* =========================
+   Brand Scale
+========================= */
+
+.brand-watermark .brand {
+  transform: scale(1.45);
+  transform-origin: center;
+
+  transition: none;
+}
+
+/* =========================
+   Brand Circle
+========================= */
+
+.brand-watermark .brand-circle {
+  border-width: 2px;
+  border-color: var(--color-primary);
+
+  transform: none;
+}
+
+/* =========================
+   MS Typography
+========================= */
+
+.brand-watermark .brand-ms {
+  color: var(--text-primary);
+
+  font-weight: 900;
+
+  -webkit-text-stroke: 0.35px currentColor;
+
+  transform: none;
+}
+
+/* =========================
+   Brand Divider
+========================= */
+
+.brand-watermark .brand-divider {
+  width: 1.5px;
+
+  background-color: var(--color-primary);
+
+  opacity: 0.85;
+}
+
+/* =========================
+   DEV Typography
+========================= */
+
+.brand-watermark .brand-dev {
+  color: var(--color-primary);
+
+  font-weight: 900;
+  letter-spacing: 2.8px;
+
+  -webkit-text-stroke: 0.35px currentColor;
+
+  transform: none;
+}
+
+/* =========================
+   Theme Variants
+========================= */
+
+[data-theme='light'] .brand-watermark {
+  opacity: 0.20;
+}
+
+[data-theme='dark'] .brand-watermark {
+  opacity: 0.11;
+}

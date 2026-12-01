@@ -1,4 +1,3 @@
-
 /* =========================
    Dark Theme
 ========================= */
@@ -33,31 +32,32 @@
 
 /* =========================
    Light Theme
+   Soft Professional
 ========================= */
 
 [data-theme='light'] {
   color-scheme: light;
 
   /* Backgrounds */
-  --bg-primary: var(--light-bg-primary);
-  --bg-surface: var(--light-bg-surface);
-  --bg-card: var(--light-bg-card);
+  --bg-primary: #f5f7f6;
+  --bg-surface: #fafcfb;
+  --bg-card: #ffffff;
 
   /* Text */
-  --text-primary: var(--light-text-primary);
-  --text-secondary: var(--light-text-secondary);
-  --text-on-primary: #0b1120;
+  --text-primary: #26332f;
+  --text-secondary: #68756f;
+  --text-on-primary: #ffffff;
 
   /* Borders */
-  --border-color: var(--light-border-color);
+  --border-color: #e3eae6;
 
   /* Brand Colors */
   --color-primary: var(--user-accent-color);
   --color-primary-hover: var(--user-accent-color);
 
   /* Status Colors */
-  --color-success: var(--light-color-success);
+  --color-success: #21865b;
 
   /* Overlay */
-  --modal-overlay: var(--light-modal-overlay);
+  --modal-overlay: rgba(25, 40, 34, 0.45);
 }

@@ -1,13 +1,9 @@
-
 :root {
   /* =========================
      Brand Colors
   ========================= */
 
   --user-accent-color: #16dcd2;
-
-  --color-primary: var(--user-accent-color);
-  --color-primary-hover: var(--user-accent-color);
 
   /* =========================
      Dark Theme
@@ -24,30 +20,31 @@
 
   /* =========================
      Light Theme
+     Soft Professional
   ========================= */
 
-  --light-bg-primary: #f5f5f2;
-  --light-bg-surface: #fafaf8;
+  --light-bg-primary: #f5f7f6;
+  --light-bg-surface: #fafcfb;
   --light-bg-card: #ffffff;
 
-  --light-text-primary: #292d32;
-  --light-text-secondary: #656b70;
+  --light-text-primary: #26332f;
+  --light-text-secondary: #68756f;
 
-  --light-border-color: #e5e5e0;
+  --light-border-color: #e3eae6;
 
   /* =========================
      Status Colors
   ========================= */
 
   --dark-color-success: #4ade80;
-  --light-color-success: #15803d;
+  --light-color-success: #21865b;
 
   /* =========================
      Overlay
   ========================= */
 
   --dark-modal-overlay: rgb(2 6 23 / 75%);
-  --light-modal-overlay: rgb(41 45 50 / 35%);
+  --light-modal-overlay: rgb(25 40 34 / 45%);
 
   /* =========================
      Typography

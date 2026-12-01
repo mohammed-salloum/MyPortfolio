@@ -111,11 +111,11 @@
   display: flex;
   align-items: center;
   gap: 0.65rem;
+  min-width: 0;
   margin: 0 0 0.55rem;
   color: var(--text-secondary);
   font-size: clamp(0.95rem, 2vw, 1.15rem);
   font-weight: 650;
-  min-width: 0;
 }
 
 .about-role-icon {
@@ -690,13 +690,15 @@
 
 .about-details-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   align-items: stretch;
   gap: 1rem;
   min-width: 0;
 }
 
 .about-details-card {
+  display: flex;
+  flex-direction: column;
   min-width: 0;
   padding: 1.2rem;
   background: var(--bg-card);
@@ -716,8 +718,9 @@
 ========================= */
 
 .about-language-list {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
   min-width: 0;
 }
 
@@ -726,17 +729,13 @@
   align-items: center;
   gap: 0.8rem;
   min-width: 0;
-  padding-block: 0.75rem;
-  border-bottom: 1px solid var(--border-color);
-}
-
-.about-language:first-child {
-  padding-top: 0;
-}
-
-.about-language:last-child {
-  padding-bottom: 0;
-  border-bottom: 0;
+  padding: 0.85rem;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  transition:
+    border-color var(--transition-base),
+    background-color var(--transition-base);
 }
 
 .about-language-code {
@@ -750,7 +749,7 @@
   background: color-mix(
     in srgb,
     var(--user-accent-color) 9%,
-    var(--bg-primary)
+    var(--bg-card)
   );
   border: 1px solid color-mix(
     in srgb,
@@ -806,9 +805,13 @@
 
 .about-soft-skills {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.65rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 0.7rem;
   min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .about-soft-skill {
@@ -817,7 +820,7 @@
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  padding: 0.65rem;
+  padding: 0.7rem;
   color: var(--text-secondary);
   background: var(--bg-primary);
   border: 1px solid var(--border-color);
@@ -833,7 +836,7 @@
 .about-soft-skill-icon {
   width: 1.9rem;
   height: 1.9rem;
-  flex-shrink: 0;
+  flex: 0 0 1.9rem;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -851,7 +854,9 @@
   flex: 1;
   min-width: 0;
   font-weight: 650;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
+  word-break: normal;
+  hyphens: auto;
 }
 
 /* =========================
@@ -862,12 +867,6 @@
   outline: 2px solid var(--user-accent-color);
   outline-offset: 4px;
   border-radius: 0.35rem;
-}
-
-.about-university-link:focus-visible,
-.about-certificate-item:focus-visible {
-  outline: 2px solid var(--user-accent-color);
-  outline-offset: 4px;
 }
 
 /* =========================
@@ -948,6 +947,14 @@
     );
   }
 
+  .about-language:hover {
+    border-color: color-mix(
+      in srgb,
+      var(--user-accent-color) 35%,
+      var(--border-color)
+    );
+  }
+
   .about-soft-skill:hover {
     color: var(--text-primary);
     border-color: color-mix(
@@ -997,6 +1004,21 @@
 
   .about-details-card {
     padding: 1.1rem;
+  }
+
+  .about-language-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .about-language:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: 100%;
+    max-width: calc((100% - 0.75rem) / 2);
+  }
+
+  .about-soft-skills {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -1053,8 +1075,7 @@
   }
 
   .about-details-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.7rem;
+    gap: 0.8rem;
   }
 
   .about-timeline-header {
@@ -1069,6 +1090,22 @@
 
   .about-details-card {
     padding: 1rem;
+  }
+
+  .about-language-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.65rem;
+  }
+
+  .about-language:last-child:nth-child(odd) {
+    grid-column: auto;
+    justify-self: stretch;
+    width: 100%;
+    max-width: none;
+  }
+
+  .about-soft-skills {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -1166,14 +1203,14 @@
     padding: 0.9rem;
   }
 
-  .about-soft-skills {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.55rem;
+  .about-language {
+    padding: 0.75rem;
   }
 
   .about-soft-skill {
-    padding: 0.55rem;
-    font-size: 0.72rem;
+    min-height: 3.2rem;
+    padding: 0.55rem 0.65rem;
+    font-size: 0.74rem;
   }
 }
 
@@ -1227,10 +1264,6 @@
 
   .about-timeline-content {
     padding: 0.7rem;
-  }
-
-  .about-soft-skills {
-    grid-template-columns: minmax(0, 1fr);
   }
 
   .about-soft-skill {

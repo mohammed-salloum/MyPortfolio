@@ -1,28 +1,29 @@
 
-import React from 'react'
-import ReactDOM from 'react-dom/client'
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
 
-import App from './App'
-
-// i18n
+// Initialize translations
 import './i18n'
 
-// Bootstrap
+// Application
+import App from './App'
+
+// Third-party styles
 import 'bootstrap/dist/css/bootstrap.min.css'
 import 'bootstrap-icons/font/bootstrap-icons.css'
 
-// Global CSS
+// Global styles
 import './index.css'
 
-// Context
+// Application context
 import { PreferencesProvider } from './context/Preferences'
 
-ReactDOM.createRoot(
+createRoot(
   document.getElementById('root')!,
 ).render(
-  <React.StrictMode>
+  <StrictMode>
     <PreferencesProvider>
       <App />
     </PreferencesProvider>
-  </React.StrictMode>,
+  </StrictMode>,
 )

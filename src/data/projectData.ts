@@ -1,18 +1,41 @@
 
-export type ProjectId = 'dentflow' | 'theFund' | 'mobiPlayStore'
+/* =========================
+   Types
+========================= */
 
+// Supported project identifiers.
+export type ProjectId =
+  | 'dentflow'
+  | 'theFund'
+  | 'mobiPlayStore'
+
+// Available project categories.
+export type ProjectCategory =
+  | 'clinic'
+  | 'platform'
+  | 'ecommerce'
+
+// Supported project statuses.
+export type ProjectStatus = 'live'
+
+// Project data structure.
 export interface Project {
   id: ProjectId
   image: string
-  category: 'clinic' | 'platform' | 'ecommerce'
-  status: 'live'
-  technologies: string[]
+  category: ProjectCategory
+  status: ProjectStatus
+  technologies: readonly string[]
   highlightsCount: number
   liveUrl: string
   githubUrl: string
 }
 
-export const projects: Project[] = [
+/* =========================
+   Projects
+========================= */
+
+// Portfolio projects and their metadata.
+export const projects = [
   {
     id: 'dentflow',
     image: '/projects/dentflow.png',
@@ -74,4 +97,4 @@ export const projects: Project[] = [
     liveUrl: 'https://mobiplaystore-syr.web.app/',
     githubUrl: 'https://github.com/mohammed-salloum/MobiPlayStore',
   },
-]
+] satisfies Project[]

@@ -6,49 +6,79 @@ import en from './locales/en/translation.json'
 import ar from './locales/ar/translation.json'
 import de from './locales/de/translation.json'
 
-const supportedLocales = ['en', 'ar', 'de'] as const
+import {
+  isLocale,
+  SUPPORTED_LOCALES,
+  type Locale,
+} from '../constants/locales'
 
+/* =========================
+   Constants
+========================= */
+
+// Key used to retrieve the user's saved preferences.
 const STORAGE_KEY = 'portfolio-preferences'
 
-function getInitialLocale(): string {
-  // URL has priority over saved preferences.
-  if (typeof window !== 'undefined') {
-    const localeFromUrl = window.location.pathname
-      .split('/')
-      .filter(Boolean)[0]
+/* =========================
+   Initial Locale
+========================= */
 
-    if (
-      localeFromUrl &&
-      supportedLocales.includes(
-        localeFromUrl as (typeof supportedLocales)[number]
-      )
-    ) {
+// Determine the initial language using the following priority:
+// 1. Valid locale specified in the URL.
+// 2. Saved locale when opening the root URL.
+// 3. Default locale (English) for unsupported routes.
+function getInitialLocale(): Locale {
+  if (typeof window !== 'undefined') {
+    const pathSegments = window.location.pathname
+      .split('/')
+      .filter(Boolean)
+
+    const localeFromUrl = pathSegments[0]
+
+    // A valid URL locale always takes priority.
+    if (isLocale(localeFromUrl)) {
       return localeFromUrl
+    }
+
+    // Unsupported routes are redirected to English by App.tsx.
+    if (localeFromUrl) {
+      return 'en'
     }
   }
 
-  // Fallback to saved preferences.
+  // Read the saved locale when opening the root URL.
   try {
     const saved = localStorage.getItem(STORAGE_KEY)
 
     if (saved) {
-      const preferences = JSON.parse(saved)
+      const parsed: unknown = JSON.parse(saved)
 
       if (
-        supportedLocales.includes(
-          preferences.locale as (typeof supportedLocales)[number]
-        )
+        typeof parsed === 'object' &&
+        parsed !== null &&
+        !Array.isArray(parsed)
       ) {
-        return preferences.locale
+        const savedLocale = (
+          parsed as Record<string, unknown>
+        ).locale
+
+        if (isLocale(savedLocale)) {
+          return savedLocale
+        }
       }
     }
   } catch {
-    // Use default locale.
+    // Use the default locale if storage is unavailable or invalid.
   }
 
   return 'en'
 }
 
+/* =========================
+   i18n Initialization
+========================= */
+
+// Register the React integration and initialize translation resources.
 i18n
   .use(initReactI18next)
   .init({
@@ -61,7 +91,8 @@ i18n
     lng: getInitialLocale(),
     fallbackLng: 'en',
 
-    supportedLngs: supportedLocales,
+    // Keep supported languages consistent across the application.
+    supportedLngs: SUPPORTED_LOCALES,
 
     interpolation: {
       escapeValue: false,

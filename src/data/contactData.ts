@@ -1,17 +1,41 @@
 
+/* =========================
+   Types
+========================= */
+
+// Supported contact methods.
+export type ContactMethodKey =
+  | 'email'
+  | 'github'
+  | 'linkedin'
+  | 'whatsapp'
+  | 'telegram'
+  | 'facebook'
+
+// Contact method configuration.
 export interface ContactMethod {
-  key: string
+  key: ContactMethodKey
   icon: string
   href: string
   external: boolean
 }
 
+/* =========================
+   Email
+========================= */
+
+// Primary email contact information.
 export const contactEmail = {
   address: 'mohammed.e.salloum@gmail.com',
   href: 'mailto:mohammed.e.salloum@gmail.com',
 }
 
-export const contactMethods: ContactMethod[] = [
+/* =========================
+   Contact Methods
+========================= */
+
+// Available contact channels and their destinations.
+export const contactMethods = [
   {
     key: 'email',
     icon: 'bi-envelope-at-fill',
@@ -48,4 +72,4 @@ export const contactMethods: ContactMethod[] = [
     href: 'https://www.facebook.com/mohammed.i.salloum',
     external: true,
   },
-]
+] satisfies ContactMethod[]

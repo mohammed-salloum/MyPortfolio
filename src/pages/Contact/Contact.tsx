@@ -2,13 +2,14 @@
 import { useTranslation } from 'react-i18next'
 
 import { contactEmail, contactMethods } from '../../data/contactData'
-import WorkAvailability from '../../components/WorkAvailability/WorkAvailability'
+import WorkAvailability from '../../components/sections/WorkAvailability/WorkAvailability'
 
 import './Contact.css'
 
 function Contact(): React.JSX.Element {
   const { t } = useTranslation()
 
+  // Exclude email and Facebook from the social links section.
   const socialMethods = contactMethods.filter(
     (method) =>
       method.key !== 'email' &&
@@ -19,7 +20,7 @@ function Contact(): React.JSX.Element {
     <main className="contact-page">
       <div className="contact-container">
 
-        {/* Header */}
+        {/* Page Introduction */}
 
         <header className="contact-header">
           <span className="contact-eyebrow">
@@ -41,7 +42,7 @@ function Contact(): React.JSX.Element {
 
         <WorkAvailability />
 
-        {/* Email */}
+        {/* Direct Email Contact */}
 
         <section
           className="contact-email-section"
@@ -79,7 +80,7 @@ function Contact(): React.JSX.Element {
           </a>
         </section>
 
-        {/* Social Links */}
+        {/* Social Media Links */}
 
         <section
           className="contact-social-section"
@@ -92,7 +93,7 @@ function Contact(): React.JSX.Element {
               </span>
 
               <h2 id="contact-social-title">
-                {t('footer.letsConnect')}
+                {t('contact.socialTitle')}
               </h2>
             </div>
           </div>

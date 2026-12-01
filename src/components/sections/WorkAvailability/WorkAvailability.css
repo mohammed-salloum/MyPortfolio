@@ -1,0 +1,453 @@
+
+/* =========================
+   Work Availability
+   Premium Professional
+========================= */
+
+.work-availability {
+  position: relative;
+  isolation: isolate;
+
+  width: 100%;
+  min-width: 0;
+  margin-top: 34px;
+  padding-block: 34px;
+
+  color: var(--text-primary);
+  background: transparent;
+
+  border-bottom: 1px solid var(--border-color);
+
+  box-sizing: border-box;
+}
+
+.work-availability *,
+.work-availability *::before,
+.work-availability *::after {
+  box-sizing: border-box;
+}
+
+/* =========================
+   Main Layout
+========================= */
+
+.work-availability-main {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 72px);
+
+  min-width: 0;
+}
+
+/* =========================
+   Heading
+========================= */
+
+.work-availability-heading {
+  position: relative;
+
+  min-width: 0;
+  padding-inline-start: 22px;
+}
+
+.work-availability-heading::before {
+  content: '';
+
+  position: absolute;
+  inset-block: 2px;
+  inset-inline-start: 0;
+
+  width: 2px;
+
+  background: var(--color-primary);
+}
+
+/* =========================
+   Availability Indicator
+========================= */
+
+.work-availability-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+
+  margin-bottom: 17px;
+
+  color: var(--color-success);
+
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.075em;
+  line-height: 1.5;
+}
+
+.work-availability-dot {
+  position: relative;
+
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+
+  border-radius: 50%;
+
+  background: var(--color-success);
+
+  box-shadow: 0 0 0 4px
+    color-mix(
+      in srgb,
+      var(--color-success) 12%,
+      transparent
+    );
+}
+
+/* =========================
+   Heading Title
+========================= */
+
+.work-availability-heading h2 {
+  max-width: 450px;
+  margin: 0;
+
+  color: var(--text-primary);
+
+  font-size: clamp(1.9rem, 3.2vw, 2.6rem);
+  font-weight: 850;
+  line-height: 1.22;
+  letter-spacing: -0.045em;
+
+  overflow-wrap: anywhere;
+}
+
+/* =========================
+   Description
+========================= */
+
+.work-availability-description {
+  max-width: 410px;
+  margin: 15px 0 0;
+
+  color: var(--text-secondary);
+
+  font-size: 0.85rem;
+  line-height: 1.95;
+}
+
+/* =========================
+   Options Layout
+========================= */
+
+.work-availability-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 30px;
+  row-gap: 20px;
+
+  min-width: 0;
+}
+
+/* =========================
+   Individual Option
+========================= */
+
+.work-availability-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+
+  min-width: 0;
+  min-height: 85px;
+  padding: 15px 0;
+
+  border-bottom: 1px solid var(--border-color);
+}
+
+/* =========================
+   Option Icon
+========================= */
+
+.work-availability-option-icon {
+  display: grid;
+  place-items: center;
+
+  width: 39px;
+  height: 39px;
+  flex: 0 0 39px;
+
+  color: var(--color-primary);
+
+  background: color-mix(
+    in srgb,
+    var(--color-primary) 7%,
+    var(--bg-primary)
+  );
+
+  border: 1px solid
+    color-mix(
+      in srgb,
+      var(--color-primary) 20%,
+      var(--border-color)
+    );
+
+  border-radius: 9px;
+
+  font-size: 0.95rem;
+}
+
+/* =========================
+   Option Content
+========================= */
+
+.work-availability-option-content {
+  display: grid;
+  align-content: start;
+  gap: 11px;
+
+  min-width: 0;
+  padding-top: 2px;
+}
+
+/* =========================
+   Option Label
+========================= */
+
+.work-availability-option-label {
+  color: var(--text-secondary);
+
+  font-size: 0.73rem;
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+/* =========================
+   Tags
+========================= */
+
+.work-availability-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.work-availability-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 29px;
+  padding: 5px 10px;
+
+  color: var(--text-primary);
+
+  border: 1px solid var(--border-color);
+  border-radius: 5px;
+
+  font-size: 0.69rem;
+  font-weight: 700;
+  line-height: 1.4;
+
+  overflow-wrap: anywhere;
+}
+
+/* =========================
+   RTL
+========================= */
+
+:dir(rtl) .work-availability-heading h2 {
+  letter-spacing: normal;
+}
+
+:dir(rtl) .work-availability-indicator {
+  letter-spacing: normal;
+}
+
+/* =========================
+   Large Screens
+========================= */
+
+@media (min-width: 1400px) {
+
+  .work-availability {
+    margin-top: 40px;
+    padding-block: 40px;
+  }
+
+  .work-availability-main {
+    gap: 72px;
+  }
+
+  .work-availability-options {
+    column-gap: 38px;
+    row-gap: 23px;
+  }
+
+  .work-availability-option {
+    min-height: 90px;
+  }
+}
+
+/* =========================
+   Tablet
+========================= */
+
+@media (max-width: 950px) {
+
+  .work-availability-main {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 34px;
+  }
+
+  .work-availability-heading {
+    max-width: 650px;
+  }
+
+  .work-availability-heading h2 {
+    max-width: 550px;
+  }
+
+  .work-availability-description {
+    max-width: 540px;
+  }
+
+  .work-availability-options {
+    column-gap: 32px;
+    row-gap: 17px;
+  }
+}
+
+/* =========================
+   Mobile
+========================= */
+
+@media (max-width: 600px) {
+
+  .work-availability {
+    margin-top: 32px;
+    padding-block: 32px;
+  }
+
+  .work-availability-main {
+    gap: 27px;
+  }
+
+  .work-availability-heading {
+    padding-inline-start: 17px;
+  }
+
+  .work-availability-heading::before {
+    inset-block: 2px;
+  }
+
+  .work-availability-indicator {
+    gap: 10px;
+    margin-bottom: 14px;
+
+    font-size: 0.67rem;
+  }
+
+  .work-availability-heading h2 {
+    font-size: 1.8rem;
+    line-height: 1.3;
+  }
+
+  .work-availability-description {
+    margin-top: 11px;
+
+    font-size: 0.82rem;
+    line-height: 1.9;
+  }
+
+  .work-availability-options {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 10px;
+  }
+
+  .work-availability-option {
+    gap: 13px;
+
+    min-height: auto;
+    padding-block: 14px;
+  }
+
+  /* Remove the final divider to avoid a double line */
+
+  .work-availability-option:last-child {
+    border-bottom: 0;
+  }
+
+  .work-availability-option-icon {
+    width: 37px;
+    height: 37px;
+    flex-basis: 37px;
+
+    border-radius: 9px;
+  }
+
+  .work-availability-option-content {
+    gap: 9px;
+  }
+
+  .work-availability-option-label {
+    font-size: 0.71rem;
+  }
+
+  .work-availability-tag {
+    min-height: 28px;
+    padding: 5px 9px;
+
+    font-size: 0.68rem;
+  }
+}
+
+/* =========================
+   Small Mobile
+========================= */
+
+@media (max-width: 360px) {
+
+  .work-availability-heading h2 {
+    font-size: 1.6rem;
+  }
+
+  .work-availability-option {
+    gap: 10px;
+  }
+
+  .work-availability-option-icon {
+    width: 34px;
+    height: 34px;
+    flex-basis: 34px;
+  }
+
+  .work-availability-tag {
+    padding-inline: 8px;
+    font-size: 0.65rem;
+  }
+}
+
+/* =========================
+   Reduced Motion
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .work-availability *,
+  .work-availability *::before,
+  .work-availability *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+:root[data-reduced-motion='true'] .work-availability *,
+:root[data-reduced-motion='true'] .work-availability *::before,
+:root[data-reduced-motion='true'] .work-availability *::after {
+  animation: none !important;
+  transition: none !important;
+}

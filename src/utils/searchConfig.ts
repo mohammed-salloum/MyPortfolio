@@ -5,6 +5,7 @@ import type { IFuseOptions } from 'fuse.js'
    Search Types
 ========================= */
 
+// Defines the categories used to organize searchable content.
 export type SearchCategory =
   | 'page'
   | 'section'
@@ -17,6 +18,7 @@ export type SearchCategory =
   | 'softSkill'
   | 'contact'
 
+// Defines the possible destinations for search results.
 export type SearchDestination =
   | {
       type: 'page'
@@ -31,6 +33,7 @@ export type SearchDestination =
       url: string
     }
 
+// Represents a single searchable item.
 export interface SearchItem {
   id: string
   title: string
@@ -44,11 +47,13 @@ export interface SearchItem {
    Search Configuration
 ========================= */
 
+// Centralizes search behavior and Fuse.js options.
 export const searchConfig = {
   minQueryLength: 2,
   maxResults: 8,
   debounceDelay: 150,
 
+  // Configures fuzzy matching and field relevance.
   fuse: {
     includeScore: true,
     includeMatches: true,

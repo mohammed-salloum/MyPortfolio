@@ -1,7 +1,7 @@
 
 import { useTranslation } from 'react-i18next'
 
-import Brand from '../../components/Brand/Brand'
+import Brand from '../../components/branding/Brand/Brand'
 
 import './About.css'
 
@@ -28,6 +28,8 @@ const softSkills = [
   { key: 'adaptability', icon: 'bi-arrow-repeat' },
   { key: 'attentionToDetail', icon: 'bi-bullseye' },
   { key: 'initiative', icon: 'bi-rocket-takeoff' },
+  { key: 'creativeThinking', icon: 'bi-palette' },
+  { key: 'organization', icon: 'bi-list-check' },
 ] as const
 
 /* =========================
@@ -49,12 +51,10 @@ function About(): React.JSX.Element {
 
   return (
     <main className="about-page">
-
       {/* Introduction */}
 
       <section className="about-intro">
         <div className="about-container about-intro-container">
-
           <div className="about-intro-content">
             <span className="about-section-label">
               {t('about.pageLabel')}
@@ -88,10 +88,10 @@ function About(): React.JSX.Element {
               <img
                 src="/images/profile.jpg"
                 alt={t('about.profileImageAlt')}
+                loading="eager"
+                decoding="async"
               />
             </div>
-
-            {/* Personal Brand - Read Only */}
 
             <div
               className="about-profile-brand"
@@ -100,9 +100,7 @@ function About(): React.JSX.Element {
             >
               <Brand decorative />
             </div>
-
           </div>
-
         </div>
       </section>
 
@@ -113,7 +111,6 @@ function About(): React.JSX.Element {
         aria-labelledby="about-education-title"
       >
         <div className="about-container">
-
           <div className="about-section-heading">
             <span className="about-section-label">
               {t('about.education.label')}
@@ -131,7 +128,6 @@ function About(): React.JSX.Element {
           </div>
 
           <article className="about-education-card">
-
             <div className="about-education-header">
               <div className="about-education-icon">
                 <i className="bi bi-mortarboard" aria-hidden="true" />
@@ -177,12 +173,12 @@ function About(): React.JSX.Element {
               </div>
 
               <div className="about-certificate-grid">
-
                 <a
                   href="/images/certificate-original.jpg"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="about-certificate-item"
+                  aria-label={`${t('about.education.originalCertificate')} — ${t('about.education.viewCertificate')}`}
                 >
                   <span className="about-certificate-icon">
                     <i className="bi bi-image" aria-hidden="true" />
@@ -209,6 +205,7 @@ function About(): React.JSX.Element {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="about-certificate-item"
+                  aria-label={`${t('about.education.graduationDocument')} — ${t('about.education.viewCertificate')}`}
                 >
                   <span className="about-certificate-icon pdf-icon">
                     <i className="bi bi-file-earmark-pdf" aria-hidden="true" />
@@ -229,10 +226,8 @@ function About(): React.JSX.Element {
                     aria-hidden="true"
                   />
                 </a>
-
               </div>
             </div>
-
           </article>
         </div>
       </section>
@@ -244,7 +239,6 @@ function About(): React.JSX.Element {
         aria-labelledby="about-experience-title"
       >
         <div className="about-container">
-
           <div className="about-section-heading">
             <span className="about-section-label">
               {t('about.experience.label')}
@@ -262,15 +256,16 @@ function About(): React.JSX.Element {
           </div>
 
           <div className="about-timeline">
-
             {experiences.map((experience, index) => (
               <article
                 className="about-timeline-item"
                 key={experience.key}
               >
-
                 <div className="about-timeline-side">
-                  <span className="about-timeline-number">
+                  <span
+                    className="about-timeline-number"
+                    aria-hidden="true"
+                  >
                     {String(index + 1).padStart(2, '0')}
                   </span>
 
@@ -283,7 +278,6 @@ function About(): React.JSX.Element {
                 </div>
 
                 <div className="about-timeline-content">
-
                   <div className="about-timeline-header">
                     <div className="about-timeline-title">
                       <h3>
@@ -313,11 +307,9 @@ function About(): React.JSX.Element {
                       `about.experience.items.${experience.key}.description`
                     )}
                   </p>
-
                 </div>
               </article>
             ))}
-
           </div>
         </div>
       </section>
@@ -326,11 +318,9 @@ function About(): React.JSX.Element {
 
       <section className="about-section">
         <div className="about-container about-details-grid">
-
           {/* Languages */}
 
-          <article className="about-details-card">
-
+          <article className="about-details-card about-details-card--languages">
             <div className="about-section-heading">
               <span className="about-section-label">
                 {t('about.languages.label')}
@@ -346,13 +336,11 @@ function About(): React.JSX.Element {
             </div>
 
             <div className="about-language-list">
-
               {languages.map((language) => (
                 <div
                   className="about-language"
                   key={language.key}
                 >
-
                   <span className="about-language-code">
                     {language.code}
                   </span>
@@ -380,17 +368,14 @@ function About(): React.JSX.Element {
                       </p>
                     )}
                   </div>
-
                 </div>
               ))}
-
             </div>
           </article>
 
           {/* Soft Skills */}
 
-          <article className="about-details-card">
-
+          <article className="about-details-card about-details-card--soft-skills">
             <div className="about-section-heading">
               <span className="about-section-label">
                 {t('about.softSkills.label')}
@@ -406,7 +391,6 @@ function About(): React.JSX.Element {
             </div>
 
             <div className="about-soft-skills">
-
               {softSkills.map((skill) => (
                 <div
                   className="about-soft-skill"
@@ -424,13 +408,10 @@ function About(): React.JSX.Element {
                   </span>
                 </div>
               ))}
-
             </div>
           </article>
-
         </div>
       </section>
-
     </main>
   )
 }

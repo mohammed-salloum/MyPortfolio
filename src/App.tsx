@@ -12,69 +12,50 @@ import { useLayoutEffect } from 'react'
 
 import i18n from './i18n'
 
-import {
-  usePreferences,
-  type Locale,
-} from './context/Preferences'
+import { usePreferences } from './context/PreferencesContext'
+
+import { isLocale } from './constants/locales'
 
 import useScrollManager from './hooks/useScrollManager'
 import usePageTitle from './hooks/usePageTitle'
 
-import Navbar from './components/Navbar/Navbar'
+import Navbar from './components/layout/Navbar/Navbar'
+import Footer from './components/layout/Footer/Footer'
 
 import Home from './pages/Home/Home'
 import About from './pages/About/About'
 import Contact from './pages/Contact/Contact'
 
-import Footer from './components/Footer/Footer'
-
 import './App.css'
 
 /* =========================
-   Supported Locales
-========================= */
-
-const supportedLocales = ['en', 'ar', 'de'] as const
-
-/* =========================
-   App Layout
+   Application Layout
 ========================= */
 
 function AppLayout(): React.JSX.Element {
+  // Read and validate the locale specified in the current URL.
   const { locale } = useParams<{ locale: string }>()
 
   const { preferences, updatePreference } = usePreferences()
 
-  const isValidLocale = supportedLocales.includes(
-    locale as Locale
-  )
+  const isValidLocale = isLocale(locale)
 
+  // Manage scrolling and update document titles based on the current route.
   useScrollManager()
   usePageTitle()
 
-  /* =========================
-     Sync URL Locale With App
-  ========================= */
-
+  // Synchronize the active translation language and saved locale preference.
   useLayoutEffect(() => {
-    if (!isValidLocale || !locale) return
+    if (!isValidLocale) return
 
-    const currentLocale = locale as Locale
-    const root = document.documentElement
-
-    // Sync HTML language and direction
-    root.lang = currentLocale
-    root.dir = currentLocale === 'ar' ? 'rtl' : 'ltr'
-    root.dataset.locale = currentLocale
-
-    // Sync i18next
-    if (i18n.resolvedLanguage !== currentLocale) {
-      void i18n.changeLanguage(currentLocale)
+    // Change the active i18next language when it differs from the URL.
+    if (i18n.resolvedLanguage !== locale) {
+      void i18n.changeLanguage(locale)
     }
 
-    // Sync saved preferences
-    if (preferences.locale !== currentLocale) {
-      updatePreference('locale', currentLocale)
+    // Keep the saved preference consistent with the URL locale.
+    if (preferences.locale !== locale) {
+      updatePreference('locale', locale)
     }
   }, [
     locale,
@@ -83,6 +64,7 @@ function AppLayout(): React.JSX.Element {
     updatePreference,
   ])
 
+  // Redirect unsupported locale values to the default language.
   if (!isValidLocale) {
     return <Navigate to="/en" replace />
   }
@@ -101,22 +83,42 @@ function AppLayout(): React.JSX.Element {
 }
 
 /* =========================
-   App
+   Root Redirect
+========================= */
+
+function RootRedirect(): React.JSX.Element {
+  const { preferences } = usePreferences()
+
+  // Redirect to the user's saved language.
+  return (
+    <Navigate
+      to={`/${preferences.locale}`}
+      replace
+    />
+  )
+}
+
+/* =========================
+   Application Routes
 ========================= */
 
 function App(): React.JSX.Element {
   return (
     <BrowserRouter>
       <Routes>
+        {/* Redirect the root URL to the saved language. */}
+        <Route
+          path="/"
+          element={<RootRedirect />}
+        />
+
         <Route path="/:locale" element={<AppLayout />}>
           <Route index element={<Home />} />
-
           <Route path="about" element={<About />} />
-
           <Route path="contact" element={<Contact />} />
         </Route>
 
-        {/* Redirect unknown routes to English Home */}
+        {/* Redirect unknown routes to the default language home page. */}
         <Route
           path="*"
           element={<Navigate to="/en" replace />}

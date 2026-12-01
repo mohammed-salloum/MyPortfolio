@@ -24,15 +24,7 @@
 :root[data-high-contrast='true'] input,
 :root[data-high-contrast='true'] select,
 :root[data-high-contrast='true'] textarea {
-  border-color: var(--text-primary);
-}
-
-/* =========================
-   Improve Link Visibility
-========================= */
-
-:root[data-high-contrast='true'] a {
-  color: var(--text-primary);
+  border-color: var(--border-color);
 }
 
 /* =========================
@@ -48,6 +40,8 @@
    Reduced Motion
 ========================= */
 
+/* Respect the user's motion preference across the entire application. */
+
 :root[data-reduced-motion='true'],
 :root[data-reduced-motion='true'] *,
 :root[data-reduced-motion='true'] *::before,
@@ -61,4 +55,23 @@
   transition-delay: 0ms !important;
 
   scroll-snap-type: none !important;
+}
+
+/* Also respect the operating system's reduced motion preference. */
+
+@media (prefers-reduced-motion: reduce) {
+  :root,
+  :root *,
+  :root *::before,
+  :root *::after {
+    scroll-behavior: auto !important;
+
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+
+    scroll-snap-type: none !important;
+  }
 }

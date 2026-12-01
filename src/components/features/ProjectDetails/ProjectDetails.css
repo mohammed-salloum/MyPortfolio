@@ -1,0 +1,319 @@
+
+/* =========================
+   Project Details
+========================= */
+
+.project-details {
+  width: 100%;
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+}
+
+/* =========================
+   Project Image
+========================= */
+
+.project-details-image {
+  position: relative;
+
+  width: 100%;
+  aspect-ratio: 16 / 9;
+
+  margin-bottom: 20px;
+
+  overflow: hidden;
+
+  background: var(--bg-primary);
+
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+}
+
+.project-details-image img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+}
+
+/* =========================
+   Project Meta
+========================= */
+
+.project-details-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+
+  gap: 10px;
+
+  margin-bottom: 22px;
+}
+
+/* =========================
+   Project Category & Status
+========================= */
+
+.project-details-category,
+.project-details-status {
+  min-height: 29px;
+
+  display: inline-flex;
+  align-items: center;
+
+  gap: 7px;
+
+  padding: 5px 11px;
+
+  border-radius: 50px;
+
+  font-size: 0.72rem;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.project-details-category {
+  color: var(--color-primary);
+
+  background: color-mix(
+    in srgb,
+    var(--color-primary) 10%,
+    transparent
+  );
+
+  border: 1px solid color-mix(
+    in srgb,
+    var(--color-primary) 20%,
+    transparent
+  );
+}
+
+.project-details-category i {
+  font-size: 0.78rem;
+}
+
+/* =========================
+   Project Status
+========================= */
+
+.project-details-status {
+  color: var(--color-success);
+
+  background: color-mix(
+    in srgb,
+    var(--color-success) 9%,
+    transparent
+  );
+
+  border: 1px solid color-mix(
+    in srgb,
+    var(--color-success) 18%,
+    transparent
+  );
+}
+
+.project-details-status-dot {
+  width: 7px;
+  height: 7px;
+
+  flex: 0 0 auto;
+
+  background: var(--color-success);
+  border-radius: 50%;
+}
+
+/* =========================
+   Project Sections
+========================= */
+
+.project-details-section {
+  width: 100%;
+  min-width: 0;
+
+  margin-bottom: 22px;
+}
+
+.project-details-section:last-child {
+  margin-bottom: 0;
+}
+
+.project-details-section h3 {
+  margin: 0 0 12px;
+
+  color: var(--text-primary);
+
+  font-size: 1rem;
+  font-weight: 750;
+  line-height: 1.5;
+}
+
+.project-details-section > p {
+  margin: 0;
+
+  color: var(--text-secondary);
+
+  font-size: 0.88rem;
+  line-height: 1.9;
+
+  text-align: start;
+
+  overflow-wrap: anywhere;
+}
+
+/* =========================
+   Project Highlights
+========================= */
+
+.project-details-highlights {
+  display: grid;
+
+  gap: 10px;
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.project-details-highlights li {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 11px;
+
+  color: var(--text-secondary);
+
+  font-size: 0.85rem;
+  line-height: 1.85;
+
+  text-align: start;
+}
+
+.project-details-highlights li i {
+  flex: 0 0 auto;
+
+  margin-top: 5px;
+
+  color: var(--color-primary);
+
+  font-size: 0.95rem;
+}
+
+.project-details-highlights li span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* =========================
+   Project Technologies
+========================= */
+
+.project-details-technologies {
+  width: 100%;
+  min-width: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+
+  gap: 9px;
+
+  margin: 0;
+  padding: 0;
+
+  text-align: start;
+}
+
+.project-details-technologies span {
+  max-width: 100%;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 7px 11px;
+
+  color: var(--text-secondary);
+  background: var(--bg-primary);
+
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+
+  font-size: 0.73rem;
+  font-weight: 600;
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+}
+
+/* =========================
+   Responsive - Tablet
+========================= */
+
+@media (max-width: 768px) {
+  .project-details-image {
+    margin-bottom: 19px;
+  }
+
+  .project-details-meta {
+    margin-bottom: 21px;
+  }
+
+  .project-details-section {
+    margin-bottom: 21px;
+  }
+}
+
+/* =========================
+   Responsive - Mobile
+========================= */
+
+@media (max-width: 576px) {
+  .project-details-image {
+    border-radius: var(--radius-sm);
+    margin-bottom: 17px;
+  }
+
+  .project-details-meta {
+    gap: 8px;
+    margin-bottom: 19px;
+  }
+
+  .project-details-category,
+  .project-details-status {
+    font-size: 0.68rem;
+  }
+
+  .project-details-section {
+    margin-bottom: 19px;
+  }
+
+  .project-details-section h3 {
+    font-size: 0.94rem;
+    margin-bottom: 10px;
+  }
+
+  .project-details-section > p {
+    font-size: 0.84rem;
+  }
+
+  .project-details-highlights li {
+    font-size: 0.82rem;
+  }
+
+  .project-details-technologies {
+    gap: 7px;
+  }
+
+  .project-details-technologies span {
+    padding: 6px 9px;
+    font-size: 0.69rem;
+  }
+}

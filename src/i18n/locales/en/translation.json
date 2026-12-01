@@ -107,12 +107,12 @@
     "aboutPreview": {
       "subtitle": "About Me",
       "title": "I Create Digital Experiences",
-      "titleHighlight": " That Matter",
-      "description": "I believe true value lies in delivering solutions that exceed expectations while balancing aesthetics and functionality. I strive to turn ideas into reality in ways that achieve their purpose and make a positive impact.",
+      "titleHighlight": "That Matter",
+      "description": "I believe successful digital experiences combine refined design with practical functionality. I strive to turn ideas into modern, user-friendly web interfaces that deliver reliable solutions and create real value for users.",
       "button": "More About Me",
       "approachLabel": "My Development Philosophy",
       "cardTitle": "Beyond the Code",
-      "cardDescription": "Development goes beyond writing code. It starts with understanding needs, defining goals, and choosing the right approaches to achieve the best results.",
+      "cardDescription": "Development goes beyond writing code. It starts with understanding needs, defining goals, and choosing the right approaches to build effective solutions that deliver the desired results.",
       "principles": {
         "userFirst": {
           "title": "User First",
@@ -232,102 +232,104 @@
       }
     },
     "contactCTA": {
-      "label": "GET IN TOUCH",
-      "title": "Have a Project in Mind?",
-      "description": "Let's work together and turn your ideas into reality. I'm always open to discussing new projects and collaboration opportunities.",
-      "button": "Let's Talk"
+      "label": "LET'S CONNECT",
+      "title": "Have a Project or Idea in Mind?",
+      "description": "Let's work together to turn your idea into a meaningful digital experience. I'd be happy to discuss new projects and collaboration opportunities.",
+      "button": "Get in Touch"
     }
   },
-  "about": {
-    "pageLabel": "GET TO KNOW ME",
-    "title": "About",
-    "titleHighlight": " Me",
-    "role": "Frontend Developer",
-    "profileImageAlt": "Mohammed Salloum - Profile photo",
-    "summary": "I have knowledge of React, TypeScript, and JavaScript, and have developed personal web projects focused on responsive design, REST API integration, state management, and deployment. I am also familiar with Figma and basic UI/UX principles, and I am looking for an opportunity to grow and contribute to a professional development team.",
-    "education": {
-      "label": "EDUCATION",
-      "title": "Academic Background",
-      "degree": "Bachelor's Degree in Information Systems Engineering (ISE)",
-      "university": "Syrian Virtual University (SVU), Damascus, Syria",
-      "period": "July 2020",
-      "specializationLabel": "Specialization",
-      "specialization": "Software Applications Development (SAD)",
-      "visitUniversity": "Visit Official University Website",
-      "certificatesTitle": "Graduation Documents",
-      "originalCertificate": "Original Graduation Certificate",
-      "graduationDocument": "Graduation Certificate and Translation",
-      "viewCertificate": "View Document"
-    },
-    "experience": {
-      "label": "CAREER JOURNEY",
-      "title": "Professional Experience",
-      "items": {
-        "freelance": {
-          "role": "Freelance Frontend Developer",
-          "company": "Self-Employed | Safita, Tartous, Syria",
-          "period": "Jan 2025 – Present",
-          "description": "Develop responsive web applications using React, TypeScript, and JavaScript. Implement multilingual RTL/LTR layouts, theme customization, routing, and state management. Integrate REST APIs and backend services, and deploy web applications."
-        },
-        "solar": {
-          "role": "Solar Energy Technician",
-          "company": "Private Solar Energy Project | Safita, Tartous, Syria",
-          "period": "Feb 2026 – Oct 2026",
-          "description": "Recorded readings, prepared reports, inspected equipment, and performed maintenance."
-        },
-        "itSupport": {
-          "role": "IT Support Technician",
-          "company": "Al-Saadi Company | Tartous, Syria",
-          "period": "Jan 2024 – Jun 2024",
-          "description": "Provided IT support, installed software, formatted computers, and troubleshot technical issues."
-        },
-        "accountant": {
-          "role": "Accountant",
-          "company": "Supermarket | Safita, Tartous, Syria",
-          "period": "Nov 2022 – Oct 2023",
-          "description": "Recorded sales, processed payments, printed invoices, and generated reports using Al-Aman software."
-        },
-        "service": {
-          "role": "Mandatory National Service",
-          "company": "Military Housing Establishment | Damascus, Syria",
-          "period": "Nov 2020 – Oct 2022",
-          "description": "Served in the Planning and International Cooperation Department."
-        }
-      }
-    },
-    "languages": {
-      "label": "COMMUNICATION",
-      "title": "Languages",
-      "items": {
-        "arabic": {
-          "name": "Arabic",
-          "level": "Native"
-        },
-        "english": {
-          "name": "English",
-          "level": "B2",
-          "note": "Currently improving my conversational skills."
-        },
-        "german": {
-          "name": "German",
-          "level": "B1",
-          "note": "Currently attending a German course."
-        }
-      }
-    },
-    "softSkills": {
-      "label": "PERSONAL STRENGTHS",
-      "title": "Soft Skills",
-      "items": {
-        "problemSolving": "Problem-Solving and Analytical Thinking",
-        "teamwork": "Teamwork and Communication",
-        "timeManagement": "Time Management and Prioritization",
-        "adaptability": "Adaptability and Continuous Learning",
-        "attentionToDetail": "Attention to Detail and Accuracy",
-        "initiative": "Initiative and Independent Working"
+"about": {
+  "pageLabel": "GET TO KNOW ME",
+  "title": "About",
+  "titleHighlight": "Me",
+  "role": "Frontend Developer",
+  "profileImageAlt": "Mohammed Salloum - Profile photo",
+  "summary": "I have experience working with React, TypeScript, and JavaScript through personal web projects, with a focus on responsive design, REST API integration, state management, and application deployment. I am also familiar with Figma and fundamental UI/UX principles. I am eager to continue developing my skills and contribute to a professional development team.",
+  "education": {
+    "label": "EDUCATION",
+    "title": "Academic Background",
+    "degree": "Bachelor's Degree in Information Systems Engineering (ISE)",
+    "university": "Syrian Virtual University (SVU), Damascus, Syria",
+    "period": "July 2020",
+    "specializationLabel": "Specialization",
+    "specialization": "Software Applications Development (SAD)",
+    "visitUniversity": "Visit the Official University Website",
+    "certificatesTitle": "Graduation Documents",
+    "originalCertificate": "Original University Certificate",
+    "graduationDocument": "Graduation Certificate and Its Translation",
+    "viewCertificate": "View Document"
+  },
+  "experience": {
+    "label": "CAREER JOURNEY",
+    "title": "Professional Experience",
+    "items": {
+      "freelance": {
+        "role": "Freelance Frontend Developer",
+        "company": "Self-Employed | Safita, Tartous, Syria",
+        "period": "Jan 2025 – Present",
+        "description": "Develop responsive web applications using React, TypeScript, and JavaScript. Build multilingual interfaces supporting RTL and LTR layouts, implement theme customization, routing, and state management, integrate REST APIs and backend services, and deploy web applications."
+      },
+      "solar": {
+        "role": "Solar Energy Technician",
+        "company": "Private Solar Energy Project | Safita, Tartous, Syria",
+        "period": "Feb 2026 – Oct 2026",
+        "description": "Recorded operational readings, prepared reports, inspected equipment, and carried out maintenance tasks."
+      },
+      "itSupport": {
+        "role": "IT Support Technician",
+        "company": "Al-Saadi Company | Tartous, Syria",
+        "period": "Jan 2024 – Jun 2024",
+        "description": "Provided technical support, installed software, configured computers, and troubleshot technical issues."
+      },
+      "accountant": {
+        "role": "Accountant",
+        "company": "Supermarket | Safita, Tartous, Syria",
+        "period": "Nov 2022 – Oct 2023",
+        "description": "Recorded sales, processed payments, printed invoices, and prepared reports using Al-Aman accounting software."
+      },
+      "service": {
+        "role": "Mandatory Military Service",
+        "company": "Military Housing Establishment | Damascus, Syria",
+        "period": "Nov 2020 – Oct 2022",
+        "description": "Completed mandatory military service in the Planning and International Cooperation Department."
       }
     }
   },
+  "languages": {
+    "label": "LANGUAGE SKILLS",
+    "title": "Languages",
+    "items": {
+      "arabic": {
+        "name": "Arabic",
+        "level": "Native"
+      },
+      "english": {
+        "name": "English",
+        "level": "B2",
+        "note": "Currently working on improving my conversational skills."
+      },
+      "german": {
+        "name": "German",
+        "level": "B1",
+        "note": "Currently attending a German language course."
+      }
+    }
+  },
+  "softSkills": {
+    "label": "PERSONAL STRENGTHS",
+    "title": "Soft Skills",
+    "items": {
+      "problemSolving": "Problem-Solving and Analytical Thinking",
+      "teamwork": "Teamwork and Effective Communication",
+      "timeManagement": "Time Management and Prioritization",
+      "adaptability": "Adaptability and Continuous Learning",
+      "attentionToDetail": "Attention to Detail and Accuracy",
+      "initiative": "Initiative and Independent Working",
+      "creativeThinking": "Creative Thinking and Problem-Solving",
+      "organization": "Organization and Responsibility"
+    }
+  }
+},
   "contact": {
     "label": "Get in Touch",
     "title": "I'd Love to Hear From You",
@@ -351,10 +353,10 @@
     "infoDescription": "For inquiries, project discussions, or collaboration opportunities, feel free to reach out to me directly via email.",
     "emailLabel": "Let's Start a Conversation",
     "emailAction": "Send an Email",
-    "closing": "I look forward to connecting with you, hearing your ideas, and exploring opportunities to work and collaborate together."
+    "socialTitle": "You Can Also Find Me On"
   },
   "footer": {
-    "description": "A passionate Front-End Developer dedicated to building modern, responsive, and user-friendly digital experiences.",
+    "description": "A Frontend Developer focused on building modern, responsive, and user-friendly digital experiences.",
     "quickLinks": "Quick Links",
     "navigationLabel": "Footer Navigation",
     "location": {
@@ -363,7 +365,7 @@
       "viewMap": "View on Map"
     },
     "letsConnect": "Let's Connect",
-    "contactDescription": "I'd love to hear from you, learn about your ideas, and discuss opportunities to collaborate and work together on meaningful projects.",
+    "contactDescription": "I'd be happy to connect, learn about your ideas, and discuss opportunities to collaborate on exciting projects.",
     "social": {
       "github": "GitHub",
       "linkedin": "LinkedIn",

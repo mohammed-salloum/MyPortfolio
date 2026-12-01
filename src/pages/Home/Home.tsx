@@ -1,9 +1,9 @@
-import Hero from '../../components/Hero/Hero'
-import AboutPreview from '../../components/AboutPreview/AboutPreview'
-import Skills from '../../components/Skills/Skills'
-import Services from '../../components/Services/Services'
-import Projects from '../../components/Projects/Projects'
-import ContactCTA from '../../components/ContactCTA/ContactCTA'
+import Hero from '../../components/sections/Hero/Hero'
+import AboutPreview from '../../components/sections/AboutPreview/AboutPreview'
+import Skills from '../../components/sections/Skills/Skills'
+import Services from '../../components/sections/Services/Services'
+import Projects from '../../components/sections/Projects/Projects'
+import ContactCTA from '../../components/sections/ContactCTA/ContactCTA'
 
 import './Home.css'
 

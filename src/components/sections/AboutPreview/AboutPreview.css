@@ -1,0 +1,649 @@
+/* =========================
+   About Preview Section
+========================= */
+
+.about-preview {
+  width: 100%;
+  box-sizing: border-box;
+
+  padding: 0;
+
+  background-color: var(--bg-primary);
+}
+
+/* =========================
+   About Container
+========================= */
+
+.about-preview-container {
+  width: min(100% - 2.5rem, var(--container-width));
+  margin-inline: auto;
+}
+
+/* =========================
+   Main Introduction
+========================= */
+
+.about-preview-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: center;
+
+  gap: clamp(2.5rem, 5vw, 5rem);
+
+  padding-bottom: clamp(2.75rem, 4.5vw, 3.75rem);
+
+  border-bottom: 1px solid var(--border-color);
+}
+
+/* =========================
+   About Content
+========================= */
+
+.about-preview-content {
+  max-width: 37rem;
+}
+
+.about-preview-content .section-subtitle {
+  display: inline-block;
+
+  margin-bottom: 1rem;
+
+  color: var(--color-primary);
+
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.about-preview-content h2 {
+  margin: 0 0 1.125rem;
+
+  color: var(--text-primary);
+
+  font-size: clamp(2.125rem, 4vw, 3.125rem);
+  font-weight: 750;
+  line-height: 1.25;
+
+  text-wrap: balance;
+}
+
+.about-preview-content h2 span {
+  display: inline;
+
+  margin-inline-start: 0.25em;
+
+  color: var(--color-primary);
+}
+
+.about-preview-content > p {
+  max-width: 34rem;
+
+  margin: 0 0 1.75rem;
+
+  color: var(--text-secondary);
+
+  font-size: 0.9375rem;
+  line-height: 1.9;
+}
+
+/* =========================
+   About Button
+========================= */
+
+.about-preview-button {
+  padding: 0.8125rem 1.5rem;
+
+  color: var(--text-on-primary);
+  background-color: var(--color-primary);
+
+  font-size: 0.875rem;
+  font-weight: 600;
+
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+
+  transition:
+    box-shadow var(--transition-base),
+    transform var(--transition-base),
+    filter var(--transition-base);
+}
+
+.about-preview-button:hover {
+  transform: translateY(-2px);
+
+  box-shadow: var(--shadow-md);
+
+  filter: brightness(1.06);
+}
+
+.about-preview-button:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 4px;
+}
+
+/* =========================
+   Button Arrow
+========================= */
+
+.about-preview-button .ui-button-icon {
+  font-size: 1.125rem;
+  line-height: 1;
+
+  transition: transform var(--transition-base);
+}
+
+.about-preview-button:hover .ui-button-icon {
+  transform: translateX(3px);
+}
+
+/* RTL Button Arrow */
+
+:dir(rtl) .about-preview-button:hover .ui-button-icon {
+  transform: translateX(-3px);
+}
+
+/* =========================
+   Development Approach Card
+========================= */
+
+.about-preview-approach {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  width: 100%;
+  box-sizing: border-box;
+
+  padding: clamp(1.75rem, 3.5vw, 2.5rem);
+
+  background-color: var(--bg-card);
+
+  background-image:
+    linear-gradient(
+      135deg,
+      color-mix(
+        in srgb,
+        var(--color-primary) 8%,
+        var(--bg-card)
+      ),
+      var(--bg-card) 72%
+    );
+
+  border: 1px solid var(--border-color);
+  border-inline-start: 3px solid var(--color-primary);
+
+  border-radius: var(--radius-sm);
+
+  transition:
+    border-color var(--transition-base),
+    box-shadow var(--transition-base);
+}
+
+/* Keep Card Content Above Watermark */
+
+.about-preview-approach > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* =========================
+   Approach Watermark
+========================= */
+
+.about-preview-approach::after {
+  content: '</>';
+
+  position: absolute;
+  z-index: 0;
+
+  inset-inline-end: -0.25rem;
+  bottom: -2.25rem;
+
+  color: color-mix(
+    in srgb,
+    var(--color-primary) 45%,
+    var(--text-primary)
+  );
+
+  font-family: monospace;
+  font-size: clamp(6rem, 12vw, 9rem);
+  font-weight: 800;
+  line-height: 1;
+
+  opacity: 0.12;
+
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Light Theme Watermark */
+
+[data-theme='light'] .about-preview-approach::after {
+  opacity: 0.14;
+}
+
+/* Dark Theme Watermark */
+
+[data-theme='dark'] .about-preview-approach::after {
+  opacity: 0.075;
+}
+
+/* =========================
+   Approach Header
+========================= */
+
+.about-preview-approach-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 1rem;
+
+  margin-bottom: 1.5rem;
+}
+
+.about-preview-approach-label {
+  color: var(--color-primary);
+
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.about-preview-approach-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 2.375rem;
+  height: 2.375rem;
+
+  flex-shrink: 0;
+
+  color: var(--color-primary);
+
+  background-color: color-mix(
+    in srgb,
+    var(--color-primary) 10%,
+    transparent
+  );
+
+  border: 1px solid color-mix(
+    in srgb,
+    var(--color-primary) 22%,
+    transparent
+  );
+
+  border-radius: var(--radius-sm);
+
+  font-family: monospace;
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+/* =========================
+   Approach Content
+========================= */
+
+.about-preview-approach h3 {
+  margin: 0 0 0.875rem;
+
+  color: var(--text-primary);
+
+  font-size: clamp(1.375rem, 2.3vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.4;
+
+  text-wrap: balance;
+}
+
+.about-preview-approach > p {
+  max-width: 29rem;
+
+  margin: 0;
+
+  color: var(--text-secondary);
+
+  font-size: 0.875rem;
+  line-height: 1.9;
+}
+
+/* =========================
+   Principles
+========================= */
+
+.about-preview-principles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  padding-top: clamp(2.5rem, 4vw, 3rem);
+}
+
+/* =========================
+   Principle Item
+========================= */
+
+.about-preview-principle {
+  min-width: 0;
+
+  padding-inline: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.about-preview-principle:first-child {
+  padding-inline-start: 0;
+}
+
+.about-preview-principle:last-child {
+  padding-inline-end: 0;
+}
+
+.about-preview-principle + .about-preview-principle {
+  border-inline-start: 1px solid var(--border-color);
+}
+
+/* =========================
+   Principle Top
+========================= */
+
+.about-preview-principle-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 1.125rem;
+}
+
+/* =========================
+   Principle Icon
+========================= */
+
+.about-preview-principle-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 2.625rem;
+  height: 2.625rem;
+
+  flex-shrink: 0;
+
+  color: var(--color-primary);
+
+  background-color: color-mix(
+    in srgb,
+    var(--color-primary) 10%,
+    transparent
+  );
+
+  border: 1px solid color-mix(
+    in srgb,
+    var(--color-primary) 20%,
+    transparent
+  );
+
+  border-radius: var(--radius-sm);
+
+  font-size: 1.125rem;
+
+  transition:
+    background-color var(--transition-base),
+    border-color var(--transition-base);
+}
+
+/* =========================
+   Principle Number
+========================= */
+
+.about-preview-principle-number {
+  color: var(--text-secondary);
+
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+
+  opacity: 0.7;
+}
+
+/* =========================
+   Principle Title
+========================= */
+
+.about-preview-principle h4 {
+  margin: 0 0 0.625rem;
+
+  color: var(--text-primary);
+
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+/* =========================
+   Principle Description
+========================= */
+
+.about-preview-principle > p {
+  max-width: 19rem;
+
+  margin: 0;
+
+  color: var(--text-secondary);
+
+  font-size: 0.8125rem;
+  line-height: 1.85;
+}
+
+/* =========================
+   Hover Effects
+========================= */
+
+@media (hover: hover) and (pointer: fine) {
+  .about-preview-approach:hover {
+    border-color: color-mix(
+      in srgb,
+      var(--color-primary) 35%,
+      var(--border-color)
+    );
+
+    box-shadow: var(--shadow-md);
+  }
+
+  .about-preview-principle:hover .about-preview-principle-icon {
+    background-color: color-mix(
+      in srgb,
+      var(--color-primary) 16%,
+      transparent
+    );
+
+    border-color: color-mix(
+      in srgb,
+      var(--color-primary) 32%,
+      transparent
+    );
+  }
+}
+
+/* =========================
+   Tablet
+========================= */
+
+@media (max-width: 992px) {
+  .about-preview-intro {
+    grid-template-columns:
+      minmax(0, 1fr)
+      minmax(0, 0.9fr);
+
+    gap: 2rem;
+  }
+
+  .about-preview-content h2 {
+    font-size: clamp(1.875rem, 3.8vw, 2.5rem);
+  }
+
+  .about-preview-approach {
+    padding: 1.75rem;
+  }
+
+  .about-preview-principle {
+    padding-inline: 1.25rem;
+  }
+}
+
+/* =========================
+   Mobile
+========================= */
+
+@media (max-width: 768px) {
+  .about-preview {
+    padding-block: 3.25rem;
+  }
+
+  .about-preview-intro {
+    grid-template-columns: 1fr;
+
+    gap: 2rem;
+
+    padding-bottom: 2.25rem;
+  }
+
+  .about-preview-content {
+    max-width: 100%;
+  }
+
+  .about-preview-content h2 {
+    font-size: clamp(1.875rem, 5vw, 2.375rem);
+  }
+
+  .about-preview-approach {
+    max-width: 100%;
+  }
+
+  .about-preview-approach::after {
+    font-size: 7rem;
+  }
+
+  .about-preview-principles {
+    grid-template-columns: 1fr;
+
+    gap: 0;
+
+    padding-top: 0;
+  }
+
+  .about-preview-principle,
+  .about-preview-principle:first-child,
+  .about-preview-principle:last-child {
+    padding: 1.5rem 0;
+  }
+
+  .about-preview-principle + .about-preview-principle {
+    border-inline-start: 0;
+    border-top: 1px solid var(--border-color);
+  }
+
+  .about-preview-principle-top {
+    margin-bottom: 0.875rem;
+  }
+
+  .about-preview-principle > p {
+    max-width: 32rem;
+  }
+}
+
+/* =========================
+   Small Mobile
+========================= */
+
+@media (max-width: 480px) {
+  .about-preview {
+    padding-block: 2.75rem;
+  }
+
+  .about-preview-container {
+    width: min(100% - 2rem, var(--container-width));
+  }
+
+  .about-preview-content .section-subtitle {
+    margin-bottom: 0.75rem;
+
+    font-size: 0.75rem;
+  }
+
+  .about-preview-content h2 {
+    font-size: 1.875rem;
+  }
+
+  .about-preview-content > p {
+    font-size: 0.875rem;
+  }
+
+  .about-preview-approach {
+    padding: 1.375rem;
+  }
+
+  .about-preview-approach-header {
+    margin-bottom: 1.125rem;
+  }
+
+  .about-preview-approach::after {
+    font-size: 6rem;
+    bottom: -1.5rem;
+  }
+
+  .about-preview-approach h3 {
+    font-size: 1.25rem;
+  }
+
+  .about-preview-approach > p {
+    font-size: 0.8125rem;
+  }
+
+  .about-preview-principle h4 {
+    font-size: 0.9375rem;
+  }
+
+  .about-preview-principle > p {
+    font-size: 0.8125rem;
+  }
+}
+
+/* =========================
+   Reduced Motion
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .about-preview-button,
+  .about-preview-button .ui-button-icon,
+  .about-preview-approach,
+  .about-preview-principle-icon {
+    transition: none;
+  }
+
+  .about-preview-button:hover {
+    transform: none;
+  }
+
+  .about-preview-button:hover .ui-button-icon {
+    transform: none;
+  }
+}
+
+/* Respect User Accessibility Settings */
+
+:root[data-reduced-motion='true'] .about-preview-button,
+:root[data-reduced-motion='true'] .about-preview-button .ui-button-icon,
+:root[data-reduced-motion='true'] .about-preview-approach,
+:root[data-reduced-motion='true'] .about-preview-principle-icon {
+  transition: none;
+}
+
+:root[data-reduced-motion='true'] .about-preview-button:hover {
+  transform: none;
+}
+
+:root[data-reduced-motion='true'] .about-preview-button:hover .ui-button-icon {
+  transform: none;
+}
