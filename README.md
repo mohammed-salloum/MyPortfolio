@@ -96,6 +96,37 @@ An e-commerce application offering a modern shopping experience with user accoun
 **Deployment**
 - Firebase Hosting
 
+## 📁 Project Structure
+
+```text
+my-portfolio/
+├── public/
+│   ├── documents/
+│   ├── icons/
+│   ├── images/
+│   └── projects/
+│
+├── screenshots/
+│   ├── desktop/
+│   └── mobile/
+│
+├── src/
+│   ├── components/
+│   ├── context/
+│   ├── data/
+│   ├── hooks/
+│   ├── pages/
+│   ├── i18n/
+│   ├── styles/
+│   └── ...
+│
+├── firebase.json
+├── .firebaserc
+├── index.html
+├── package.json
+└── README.md
+```
+
 ## ⚙️ Getting Started
 
 ### Prerequisites
