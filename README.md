@@ -1,3 +1,4 @@
+
 # Mohammed Salloum | Frontend Developer Portfolio
 
 A modern, responsive, and multilingual personal portfolio built with **React 19**, **TypeScript**, and **Vite 8**.
@@ -26,25 +27,26 @@ Designed to showcase my professional background, technical skills, services, and
 
 | Section | Preview |
 |---|---|
-| Home — Dark | `screenshots/desktop/01-home-dark.png` |
-| About — Dark | `screenshots/desktop/02-about-dark.png` |
-| Projects — Dark | `screenshots/desktop/03-projects-dark.png` |
-| Skills — Light | `screenshots/desktop/04-skills-light.png` |
-| Services — Light | `screenshots/desktop/05-services-light.png` |
-| Contact — Light | `screenshots/desktop/06-contact-light.png` |
-| Footer — Dark | `screenshots/desktop/07-footer-dark.png` |
+| Home — Dark | ![Home — Dark](screenshots/desktop/01-home-dark.png) |
+| About — Dark | ![About — Dark](screenshots/desktop/02-about-dark.png) |
+| Projects — Dark | ![Projects — Dark](screenshots/desktop/03-projects-dark.png) |
+| Skills — Light | ![Skills — Light](screenshots/desktop/04-skills-light.png) |
+| Services — Light | ![Services — Light](screenshots/desktop/05-services-light.png) |
+| Contact — Light | ![Contact — Light](screenshots/desktop/06-contact-light.png) |
+| Footer — Dark | ![Footer — Dark](screenshots/desktop/07-footer-dark.png) |
 
 ### Mobile
 
 | Section | Preview |
 |---|---|
-| Home — Dark | `screenshots/mobile/01-home-dark.png` |
-| Navigation — Dark | `screenshots/mobile/02-navigation-dark.png` |
-| Settings — Dark | `screenshots/mobile/03-settings-dark.png` |
+| Home — Dark | ![Home — Dark](screenshots/mobile/01-home-dark.png) |
+| Navigation — Dark | ![Navigation — Dark](screenshots/mobile/02-navigation-dark.png) |
+| Settings — Dark | ![Settings — Dark](screenshots/mobile/03-settings-dark.png) |
 
 ## 🚀 Featured Projects
 
 ### DentFlow
+
 A dental clinic management application focused on organizing patient information and clinic workflows.
 
 - **Live Demo:** [DentFlow](https://dent-flow-ae.web.app)
@@ -52,11 +54,13 @@ A dental clinic management application focused on organizing patient information
 - **Technologies:** React, TypeScript, React Router, Firebase, and i18next.
 
 ### TheFund
+
 A web platform featuring a responsive user interface.
 
 - **Live Demo:** [TheFund](https://the-fund-ae.web.app)
 
 ### MobiPlayStore
+
 An e-commerce application with a modern shopping experience.
 
 - **Live Demo:** [MobiPlayStore](https://mobiplaystore-syr.web.app)
@@ -102,13 +106,13 @@ An e-commerce application with a modern shopping experience.
 1. Clone the repository:
 
    ```bash
-   git clone <YOUR_REPOSITORY_URL>
+   git clone https://github.com/mohammed-salloum/MyPortfolio.git
    ```
 
-2. Navigate to the cloned project directory:
+2. Navigate to the project directory:
 
    ```bash
-   cd <REPOSITORY_FOLDER>
+   cd MyPortfolio
    ```
 
 3. Install dependencies:
@@ -139,40 +143,11 @@ npm run preview
 
 The production build is generated in the `dist` directory.
 
-## 📁 Project Structure
-
-```text
-my-portfolio/
-├── public/
-│   ├── documents/
-│   ├── icons/
-│   ├── images/
-│   └── projects/
-│
-├── screenshots/
-│   ├── desktop/
-│   └── mobile/
-├── src/
-│   ├── components/
-│   ├── context/
-│   ├── data/
-│   ├── hooks/
-│   ├── pages/
-│   ├── i18n/
-│   ├── styles/
-│   └── ...
-├── firebase.json
-├── .firebaserc
-├── index.html
-├── package.json
-└── README.md
-```
-
 ## 🚀 Deployment
 
 This portfolio is deployed using Firebase Hosting.
 
-To deploy, configure the Firebase CLI, authenticate with your account, and use:
+To deploy, configure the Firebase CLI, authenticate with your account, and run:
 
 ```bash
 firebase deploy --only hosting:portfolio
