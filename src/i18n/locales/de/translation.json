@@ -8,6 +8,22 @@
     "reset": "Auf Standard zurücksetzen",
     "portfolio": "Persönliches Portfolio"
   },
+  "seo": {
+    "pages": {
+      "home": {
+        "title": "Portfolio eines Frontend-Entwicklers",
+        "description": "Entdecken Sie das Portfolio von Mohammed Salloum mit modernen Webprojekten, React, TypeScript und responsivem Frontend-Design."
+      },
+      "about": {
+        "title": "Über mich",
+        "description": "Erfahren Sie mehr über Mohammed Salloum, seinen akademischen Hintergrund, seine Berufserfahrung und seine Kenntnisse in React, TypeScript und JavaScript."
+      },
+      "contact": {
+        "title": "Kontakt",
+        "description": "Kontaktieren Sie Mohammed Salloum für Frontend-Entwicklungsprojekte, berufliche Möglichkeiten und professionelle Zusammenarbeit."
+      }
+    }
+  },
   "settings": {
     "open": "Einstellungen öffnen",
     "title": "Einstellungen",
@@ -238,122 +254,122 @@
       "button": "Kontakt aufnehmen"
     }
   },
-"about": {
-  "pageLabel": "LERNEN SIE MICH KENNEN",
-  "title": "Über",
-  "titleHighlight": "mich",
-  "role": "Frontend-Entwickler",
-  "profileImageAlt": "Profilfoto von Mohammed Salloum",
-  "summary": "Ich verfüge über Kenntnisse in React, TypeScript und JavaScript und habe eigene Webprojekte entwickelt. Dabei lag mein Schwerpunkt auf responsivem Design, der Integration von REST-APIs, Zustandsverwaltung und dem Deployment von Anwendungen. Außerdem bin ich mit Figma und grundlegenden UI/UX-Prinzipien vertraut. Ich möchte meine Fähigkeiten kontinuierlich weiterentwickeln und meine Kenntnisse in einem professionellen Entwicklungsteam einbringen.",
-  "education": {
-    "label": "AUSBILDUNG",
-    "title": "Akademischer Werdegang",
-    "degree": "Bachelorabschluss in Informationssystemtechnik (ISE)",
-    "university": "Syrian Virtual University (SVU), Damaskus, Syrien",
-    "period": "Juli 2020",
-    "specializationLabel": "Schwerpunkt",
-    "specialization": "Entwicklung von Softwareanwendungen (SAD)",
-    "visitUniversity": "Offizielle Website der Universität besuchen",
-    "certificatesTitle": "Abschlussdokumente",
-    "originalCertificate": "Originales Abschlusszeugnis",
-    "graduationDocument": "Abschlussbescheinigung auf Arabisch und deren Übersetzung",
-    "viewCertificate": "Dokument ansehen"
-  },
-  "experience": {
-    "label": "BERUFLICHER WERDEGANG",
-    "title": "Berufserfahrung",
-    "items": {
-      "freelance": {
-        "role": "Freiberuflicher Frontend-Entwickler",
-        "company": "Selbstständig | Safita, Tartus, Syrien",
-        "period": "Januar 2025 – heute",
-        "description": "Entwicklung responsiver Webanwendungen mit React, TypeScript und JavaScript. Umsetzung mehrsprachiger Benutzeroberflächen mit RTL- und LTR-Unterstützung sowie Implementierung von Theme-Anpassungen, Routing und Zustandsverwaltung. Integration von REST-APIs und Backend-Diensten sowie Deployment von Webanwendungen."
-      },
-      "solar": {
-        "role": "Techniker für Solaranlagen",
-        "company": "Privates Solarenergieprojekt | Safita, Tartus, Syrien",
-        "period": "Februar 2026 – Oktober 2026",
-        "description": "Erfassung von Messwerten, Erstellung von Berichten, Überprüfung von Anlagen und Durchführung von Wartungsarbeiten."
-      },
-      "itSupport": {
-        "role": "IT-Support-Techniker",
-        "company": "Al-Saadi Company | Tartus, Syrien",
-        "period": "Januar 2024 – Juni 2024",
-        "description": "Bereitstellung technischen Supports, Installation von Software, Einrichtung von Computern und Behebung technischer Probleme."
-      },
-      "accountant": {
-        "role": "Buchhalter",
-        "company": "Supermarkt | Safita, Tartus, Syrien",
-        "period": "November 2022 – Oktober 2023",
-        "description": "Erfassung von Verkäufen, Abwicklung von Zahlungen, Druck von Rechnungen und Erstellung von Berichten mit der Buchhaltungssoftware Al-Aman."
-      },
-      "service": {
-        "role": "Obligatorischer Wehrdienst",
-        "company": "Militärische Wohnungsbaugesellschaft | Damaskus, Syrien",
-        "period": "November 2020 – Oktober 2022",
-        "description": "Tätigkeit in der Abteilung für Planung und internationale Zusammenarbeit."
+  "about": {
+    "pageLabel": "LERNEN SIE MICH KENNEN",
+    "title": "Über",
+    "titleHighlight": "mich",
+    "role": "Frontend-Entwickler",
+    "profileImageAlt": "Profilfoto von Mohammed Salloum",
+    "summary": "Ich verfüge über Kenntnisse in React, TypeScript und JavaScript und habe eigene Webprojekte entwickelt. Dabei lag mein Schwerpunkt auf responsivem Design, der Integration von REST-APIs, Zustandsverwaltung und dem Deployment von Anwendungen. Außerdem bin ich mit Figma und grundlegenden UI/UX-Prinzipien vertraut. Ich möchte meine Fähigkeiten kontinuierlich weiterentwickeln und meine Kenntnisse in einem professionellen Entwicklungsteam einbringen.",
+    "education": {
+      "label": "AUSBILDUNG",
+      "title": "Akademischer Werdegang",
+      "degree": "Bachelorabschluss in Informationssystemtechnik (ISE)",
+      "university": "Syrian Virtual University (SVU), Damaskus, Syrien",
+      "period": "Juli 2020",
+      "specializationLabel": "Schwerpunkt",
+      "specialization": "Entwicklung von Softwareanwendungen (SAD)",
+      "visitUniversity": "Offizielle Website der Universität besuchen",
+      "certificatesTitle": "Abschlussdokumente",
+      "originalCertificate": "Originales Abschlusszeugnis",
+      "graduationDocument": "Abschlussbescheinigung auf Arabisch und deren Übersetzung",
+      "viewCertificate": "Dokument ansehen"
+    },
+    "experience": {
+      "label": "BERUFLICHER WERDEGANG",
+      "title": "Berufserfahrung",
+      "items": {
+        "freelance": {
+          "role": "Freiberuflicher Frontend-Entwickler",
+          "company": "Selbstständig | Safita, Tartus, Syrien",
+          "period": "Januar 2025 – heute",
+          "description": "Entwicklung responsiver Webanwendungen mit React, TypeScript und JavaScript. Umsetzung mehrsprachiger Benutzeroberflächen mit RTL- und LTR-Unterstützung sowie Implementierung von Theme-Anpassungen, Routing und Zustandsverwaltung. Integration von REST-APIs und Backend-Diensten sowie Deployment von Webanwendungen."
+        },
+        "solar": {
+          "role": "Techniker für Solaranlagen",
+          "company": "Privates Solarenergieprojekt | Safita, Tartus, Syrien",
+          "period": "Februar 2026 – Oktober 2026",
+          "description": "Erfassung von Messwerten, Erstellung von Berichten, Überprüfung von Anlagen und Durchführung von Wartungsarbeiten."
+        },
+        "itSupport": {
+          "role": "IT-Support-Techniker",
+          "company": "Al-Saadi Company | Tartus, Syrien",
+          "period": "Januar 2024 – Juni 2024",
+          "description": "Bereitstellung technischen Supports, Installation von Software, Einrichtung von Computern und Behebung technischer Probleme."
+        },
+        "accountant": {
+          "role": "Buchhalter",
+          "company": "Supermarkt | Safita, Tartus, Syrien",
+          "period": "November 2022 – Oktober 2023",
+          "description": "Erfassung von Verkäufen, Abwicklung von Zahlungen, Druck von Rechnungen und Erstellung von Berichten mit der Buchhaltungssoftware Al-Aman."
+        },
+        "service": {
+          "role": "Obligatorischer Wehrdienst",
+          "company": "Militärische Wohnungsbaugesellschaft | Damaskus, Syrien",
+          "period": "November 2020 – Oktober 2022",
+          "description": "Tätigkeit in der Abteilung für Planung und internationale Zusammenarbeit."
+        }
+      }
+    },
+    "languages": {
+      "label": "SPRACHKENNTNISSE",
+      "title": "Sprachen",
+      "items": {
+        "arabic": {
+          "name": "Arabisch",
+          "level": "Muttersprache"
+        },
+        "english": {
+          "name": "Englisch",
+          "level": "B2",
+          "note": "Ich arbeite derzeit daran, meine mündlichen Sprachkenntnisse zu verbessern."
+        },
+        "german": {
+          "name": "Deutsch",
+          "level": "B1",
+          "note": "Ich besuche derzeit einen Deutschkurs."
+        }
+      }
+    },
+    "softSkills": {
+      "label": "PERSÖNLICHE STÄRKEN",
+      "title": "Soft Skills",
+      "items": {
+        "problemSolving": "Problemlösung und analytisches Denken",
+        "teamwork": "Teamfähigkeit und effektive Kommunikation",
+        "timeManagement": "Zeitmanagement und Prioritätensetzung",
+        "adaptability": "Anpassungsfähigkeit und kontinuierliches Lernen",
+        "attentionToDetail": "Sorgfalt und Genauigkeit",
+        "initiative": "Eigeninitiative und selbstständiges Arbeiten",
+        "creativeThinking": "Kreatives Denken und Lösungsfindung",
+        "organization": "Organisation und Verantwortungsbewusstsein"
       }
     }
   },
-  "languages": {
-    "label": "SPRACHKENNTNISSE",
-    "title": "Sprachen",
-    "items": {
-      "arabic": {
-        "name": "Arabisch",
-        "level": "Muttersprache"
-      },
-      "english": {
-        "name": "Englisch",
-        "level": "B2",
-        "note": "Ich arbeite derzeit daran, meine mündlichen Sprachkenntnisse zu verbessern."
-      },
-      "german": {
-        "name": "Deutsch",
-        "level": "B1",
-        "note": "Ich besuche derzeit einen Deutschkurs."
-      }
-    }
+  "contact": {
+    "label": "KONTAKT",
+    "title": "Ich freue mich auf deine Nachricht",
+    "description": "Ich freue mich auf deine Nachricht, ganz gleich, ob du eine Frage, eine Projektidee oder eine Möglichkeit zur Zusammenarbeit hast.",
+    "availability": {
+      "status": "Verfügbar",
+      "title": "Offen für berufliche Möglichkeiten und Zusammenarbeit",
+      "description": "Ich bin für Tätigkeiten vor Ort in Tartus, remote oder hybrid verfügbar, in Vollzeit oder Teilzeit.",
+      "optionsLabel": "Bevorzugte Arbeitsmodelle",
+      "workMode": "Arbeitsort",
+      "onsite": "Vor Ort · Tartus",
+      "remote": "Remote",
+      "hybrid": "Hybrid",
+      "workType": "Beschäftigungsart",
+      "fullTime": "Vollzeit",
+      "partTime": "Teilzeit"
+    },
+    "emailLabel": "Direkt Kontakt aufnehmen",
+    "emailSectionLabel": "E-MAIL",
+    "socialSectionLabel": "SOZIALE MEDIEN",
+    "infoDescription": "Bei Fragen oder wenn du dein Projekt näher besprechen möchtest, kannst du mir gerne direkt eine E-Mail schreiben.",
+    "emailAction": "E-Mail senden",
+    "socialTitle": "Du findest mich auch auf"
   },
-  "softSkills": {
-    "label": "PERSÖNLICHE STÄRKEN",
-    "title": "Soft Skills",
-    "items": {
-      "problemSolving": "Problemlösung und analytisches Denken",
-      "teamwork": "Teamfähigkeit und effektive Kommunikation",
-      "timeManagement": "Zeitmanagement und Prioritätensetzung",
-      "adaptability": "Anpassungsfähigkeit und kontinuierliches Lernen",
-      "attentionToDetail": "Sorgfalt und Genauigkeit",
-      "initiative": "Eigeninitiative und selbstständiges Arbeiten",
-      "creativeThinking": "Kreatives Denken und Lösungsfindung",
-      "organization": "Organisation und Verantwortungsbewusstsein"
-    }
-  }
-},
-"contact": {
-  "label": "KONTAKT",
-  "title": "Ich freue mich auf deine Nachricht",
-  "description": "Ich freue mich auf deine Nachricht, ganz gleich, ob du eine Frage, eine Projektidee oder eine Möglichkeit zur Zusammenarbeit hast.",
-  "availability": {
-    "status": "Verfügbar",
-    "title": "Offen für berufliche Möglichkeiten und Zusammenarbeit",
-    "description": "Ich bin für Tätigkeiten vor Ort in Tartus, remote oder hybrid verfügbar, in Vollzeit oder Teilzeit.",
-    "optionsLabel": "Bevorzugte Arbeitsmodelle",
-    "workMode": "Arbeitsort",
-    "onsite": "Vor Ort · Tartus",
-    "remote": "Remote",
-    "hybrid": "Hybrid",
-    "workType": "Beschäftigungsart",
-    "fullTime": "Vollzeit",
-    "partTime": "Teilzeit"
-  },
-  "emailSectionLabel": "E-MAIL",
-  "socialSectionLabel": "SOZIALE MEDIEN",
-  "emailLabel": "Direkt Kontakt aufnehmen",
-  "infoDescription": "Bei Fragen oder wenn du dein Projekt näher besprechen möchtest, kannst du mir gerne direkt eine E-Mail schreiben.",
-  "emailAction": "E-Mail senden",
-  "socialTitle": "Du findest mich auch auf"
-},
   "footer": {
     "description": "Frontend-Entwickler mit dem Fokus auf moderne, responsive und benutzerfreundliche digitale Erlebnisse.",
     "quickLinks": "Schnellzugriffe",
