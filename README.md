@@ -1,4 +1,3 @@
-
 # Mohammed Salloum | Frontend Developer Portfolio
 
 A modern, multilingual, and accessible personal portfolio built with **React 19**, **TypeScript**, **Vite 8**, and **React Router 7**.
@@ -80,7 +79,7 @@ Available in:
 ### Desktop
 
 | Section | Preview |
-|---|---|
+|:--|:--:|
 | Home — Dark | ![Home — Dark](screenshots/desktop/01-home-dark.png) |
 | About — Dark | ![About — Dark](screenshots/desktop/02-about-dark.png) |
 | Development Process — Dark | ![Development Process — Dark](screenshots/desktop/03-development-process-dark.png) |
@@ -93,7 +92,7 @@ Available in:
 ### Mobile
 
 | Section | Preview |
-|---|---|
+|:--|:--:|
 | Home — Dark | ![Home — Dark](screenshots/mobile/01-home-dark.png) |
 | Navigation — Dark | ![Navigation — Dark](screenshots/mobile/02-navigation-dark.png) |
 | Search — Dark | ![Search — Dark](screenshots/mobile/03-search-dark.png) |
@@ -183,6 +182,7 @@ The application uses **React Router Framework Mode** with client-side rendering 
 MyPortfolio/
 ├── public/
 │   ├── documents/
+│   ├── fonts/
 │   ├── icons/
 │   ├── images/
 │   └── projects/
@@ -197,16 +197,22 @@ MyPortfolio/
 │   ├── data/
 │   ├── hooks/
 │   ├── i18n/
+│   ├── pages/
 │   ├── routes/
 │   ├── styles/
+│   ├── utils/
+│   ├── entry.client.tsx
 │   ├── root.tsx
-│   └── ...
+│   └── routes.ts
 │
+├── .env.example
+├── .gitignore
+├── .firebaserc
+├── firebase.json
+├── package.json
+├── package-lock.json
 ├── react-router.config.ts
 ├── vite.config.ts
-├── firebase.json
-├── .firebaserc
-├── package.json
 └── README.md
 ```
 
@@ -220,6 +226,8 @@ MyPortfolio/
 
 ### Installation
 
+Clone the repository and install dependencies:
+
 ```bash
 git clone https://github.com/mohammed-salloum/MyPortfolio.git
 
@@ -227,6 +235,41 @@ cd MyPortfolio
 
 npm install
 ```
+
+### Environment Variables
+
+The contact form and Google reCAPTCHA require the following environment variables.
+
+The repository includes a `.env.example` file containing the required variable names and placeholder values:
+
+```env
+VITE_EMAILJS_SERVICE_ID=your_emailjs_service_id
+VITE_EMAILJS_TEMPLATE_ID=your_emailjs_template_id
+VITE_EMAILJS_PUBLIC_KEY=your_emailjs_public_key
+VITE_RECAPTCHA_SITE_KEY=your_recaptcha_site_key
+```
+
+Create your local `.env` file by copying `.env.example`.
+
+**Windows PowerShell:**
+
+```powershell
+Copy-Item .env.example .env
+```
+
+**macOS / Linux:**
+
+```bash
+cp .env.example .env
+```
+
+Replace the placeholder values in `.env` with your actual EmailJS and Google reCAPTCHA configuration values.
+
+Make sure the required environment variables are configured before running the production build.
+
+**Note:** The `.env` file contains local configuration and must not be committed to the repository. The `.env.example` file should be committed so other developers can identify the required environment variables.
+
+Vite environment variables prefixed with `VITE_` are exposed to the client-side application. Do not store private credentials or server-side secrets in them.
 
 ### Development
 
@@ -266,28 +309,19 @@ The portfolio is deployed using **Firebase Hosting**.
 
 The Firebase Hosting configuration uses `build/client` as its public directory and includes a fallback rewrite for client-side routing.
 
+Before deploying, make sure the required environment variables are available in the build environment.
+
 To deploy the portfolio:
 
 ```bash
+npm run build
+
 firebase deploy --only hosting:portfolio
 ```
 
 Make sure the Firebase CLI is installed and authenticated, and that the `portfolio` hosting target is configured.
 
-### Environment Variables
-
-The contact form and Google reCAPTCHA require the following Vite environment variables:
-
-```env
-VITE_EMAILJS_SERVICE_ID=
-VITE_EMAILJS_TEMPLATE_ID=
-VITE_EMAILJS_PUBLIC_KEY=
-VITE_RECAPTCHA_SITE_KEY=
-```
-
-Create a `.env` file in the project root and provide the corresponding configuration values.
-
-Do not commit private credentials or environment files to the repository.
+**Live Website:** [https://mohammedsalloum.web.app](https://mohammedsalloum.web.app)
 
 ## 👨‍💻 About Me
 
