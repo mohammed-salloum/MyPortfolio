@@ -8,6 +8,10 @@
   align-items: center;
   justify-content: center;
 
+  direction: ltr;
+  flex-direction: row;
+  unicode-bidi: isolate;
+
   gap: 12px;
 
   width: fit-content;

@@ -11,7 +11,7 @@
   "seo": {
     "pages": {
       "home": {
-        "title": "Portfolio eines Frontend-Entwicklers",
+        "title": "Startseite",
         "description": "Entdecken Sie das Portfolio von Mohammed Salloum mit modernen Webprojekten, React, TypeScript und responsivem Frontend-Design."
       },
       "about": {
@@ -27,19 +27,19 @@
   "settings": {
     "open": "Einstellungen öffnen",
     "title": "Einstellungen",
-    "description": "Passe dein Erlebnis an",
+    "description": "Passen Sie Ihr Erlebnis an",
     "appearance": "Darstellung",
     "theme": "Design",
-    "themeDescription": "Wähle dein bevorzugtes Design",
+    "themeDescription": "Wählen Sie Ihr bevorzugtes Design",
     "themeSelection": "Design auswählen",
     "accentColor": "Akzentfarbe",
-    "accentColorDescription": "Wähle deine Hauptfarbe",
+    "accentColorDescription": "Wählen Sie Ihre Hauptfarbe",
     "accentColorSelection": "Akzentfarbe auswählen",
     "typography": "Typografie",
     "fontFamily": "Schriftart",
-    "fontFamilyDescription": "Wähle deine bevorzugte Schriftart",
+    "fontFamilyDescription": "Wählen Sie Ihre bevorzugte Schriftart",
     "fontSize": "Schriftgröße",
-    "fontSizeDescription": "Passe die Textgröße der Website an",
+    "fontSizeDescription": "Passen Sie die Textgröße der Website an",
     "pixels": "Pixel",
     "accessibility": "Barrierefreiheit",
     "reducedMotion": "Bewegung reduzieren",
@@ -89,8 +89,8 @@
     "title": "Suche",
     "placeholder": "Seiten, Fähigkeiten und Projekte durchsuchen...",
     "searching": "Suche läuft...",
-    "startTyping": "Beginne zu tippen, um das Portfolio zu durchsuchen.",
-    "minimumCharacters": "Gib mindestens 2 Zeichen ein.",
+    "startTyping": "Beginnen Sie zu tippen, um das Portfolio zu durchsuchen.",
+    "minimumCharacters": "Geben Sie mindestens 2 Zeichen ein.",
     "noResults": "Keine Ergebnisse gefunden.",
     "results": "Suchergebnisse",
     "navigate": "Navigieren",
@@ -117,6 +117,8 @@
       "description": "Ich entwickle moderne Weboberflächen, die hohe Leistung, durchdachtes Design und reibungslose Interaktionen vereinen. Dabei lege ich besonderen Wert auf zuverlässige Lösungen und eine herausragende Benutzererfahrung.",
       "viewWork": "Meine Projekte ansehen",
       "downloadCV": "Lebenslauf herunterladen",
+      "cvEnglish": "Englischer Lebenslauf",
+      "cvGerman": "Deutscher Lebenslauf",
       "contact": "Kontakt aufnehmen",
       "imageAlt": "Mohammed Salloum - Front-End-Entwickler"
     },
@@ -144,9 +146,39 @@
         }
       }
     },
+    "developmentProcess": {
+      "subtitle": "MEIN WORKFLOW",
+      "titleStart": "Von der Idee zur",
+      "titleHighlight": "Realität",
+      "description": "Ein strukturierter Ansatz, um Ideen in responsive, funktionale und zuverlässige Web-Erlebnisse umzusetzen – von der ersten Planung bis zur finalen Veröffentlichung.",
+      "timelineLabel": "Phasen des Entwicklungsprozesses",
+      "steps": {
+        "discovery": {
+          "title": "Anforderungsanalyse",
+          "description": "Analyse der Projektanforderungen, Geschäftsziele, technischen Anforderungen und Nutzererwartungen."
+        },
+        "design": {
+          "title": "UI/UX-Design",
+          "description": "Gestaltung der Benutzeroberflächen, Planung der User Experience und Strukturierung des Projekts."
+        },
+        "development": {
+          "title": "Entwicklung",
+          "description": "Entwicklung responsiver Benutzeroberflächen und Integration von APIs und erforderlichen Diensten."
+        },
+        "testing": {
+          "title": "Qualitätssicherung & Testing",
+          "description": "Überprüfung der Funktionalität, Darstellung auf verschiedenen Geräten und Performance zur Sicherstellung der Anwendungsqualität."
+        },
+        "deployment": {
+          "title": "Deployment",
+          "description": "Vorbereitung und Bereitstellung der Anwendung für den produktiven Einsatz."
+        }
+      }
+    },
     "skills": {
       "label": "MEINE EXPERTISE",
-      "title": "Mein Tech-Stack",
+      "titleStart": "Mein",
+      "titleHighlight": "Tech-Stack",
       "description": "Die Technologien und Werkzeuge, die ich zur Entwicklung von Webanwendungen verwende.",
       "frontend": "Frontend-Entwicklung",
       "programming": "Programmiersprachen",
@@ -157,7 +189,8 @@
     },
     "services": {
       "label": "Meine Leistungen",
-      "title": "Was kann ich anbieten?",
+      "titleStart": "Was kann ich",
+      "titleHighlight": "anbieten?",
       "description": "Ich biete umfassende Lösungen – von der Webentwicklung und Gestaltung moderner Benutzeroberflächen bis hin zur Veröffentlichung von Websites, professionellen Portfolios und ATS-kompatiblen Lebensläufen.",
       "items": {
         "webDevelopment": {
@@ -191,13 +224,13 @@
       "title": "Ausgewählte",
       "titleHighlight": "Projekte",
       "description": "Eine Auswahl meiner entwickelten Projekte, die meine Fähigkeiten bei der Entwicklung moderner Webanwendungen und der Umsetzung praxisorientierter digitaler Lösungen zeigen.",
-      "liveDemo": "Live-Vorschau",
-      "liveDemoFor": "Live-Vorschau von {{project}}",
+      "liveDemo": "Live-Demo",
+      "liveDemoFor": "Live-Demo von {{project}} ansehen",
       "github": "GitHub",
       "githubFor": "GitHub-Repository von {{project}}",
       "imageAlt": "Projektvorschau von {{project}}",
       "details": "Projektdetails",
-      "detailsFor": "Details zu {{project}} anzeigen",
+      "detailsFor": "Details zum Projekt {{project}} anzeigen",
       "modalLabel": "Detaillierter Projektüberblick",
       "overview": "Projektübersicht",
       "highlights": "Wichtigste Funktionen",
@@ -208,18 +241,22 @@
         "ecommerce": "Online-Shop"
       },
       "statuses": {
-        "live": "Live-Demo verfügbar"
+        "live": "Online verfügbar"
+      },
+      "types": {
+        "personal": "Praxisprojekt",
+        "companyTask": "Technische Aufgabe im Bewerbungsverfahren"
       },
       "items": {
         "dentflow": {
           "title": "DentFlow",
-          "description": "Ein umfassendes Verwaltungssystem für Zahnarztpraxen, das reale Praxisabläufe abbildet und die Verwaltung von Patientenakten, Terminen und Behandlungsverläufen über eine flexible und anpassbare Benutzeroberfläche vereinfacht.",
+          "description": "Ein umfassendes Verwaltungssystem für Zahnarztpraxen, das reale Praxisabläufe simuliert und die Verwaltung von Patientenakten und Terminen sowie die Verfolgung von Behandlungsfortschritten über eine flexible und anpassbare Benutzeroberfläche erleichtert.",
           "highlights": [
-            "Verwaltung von Patientenakten und Nachverfolgung des Behandlungsverlaufs von der Registrierung bis zum Abschluss.",
-            "Organisation von Terminen und Arbeitsabläufen mit interaktiven Aktionen je nach Patientenstatus.",
-            "Unterstützung von Arabisch und Englisch mit automatischem Wechsel zwischen RTL- und LTR-Layout.",
-            "Anpassbares Erscheinungsbild mit hellem und dunklem Modus sowie Einstellungen für Schriftarten und Schriftgrößen.",
-            "Responsives Design für verschiedene Bildschirmgrößen mit Verbesserungen der Barrierefreiheit und Suchmaschinenoptimierung."
+            "Verwaltung von Patientenakten und Verfolgung des Behandlungsfortschritts von der Anmeldung bis zum Abschluss der Behandlung.",
+            "Organisation von Terminen und Arbeitsabläufen durch interaktive Prozesse, die an den jeweiligen Patientenstatus angepasst sind.",
+            "Unterstützung für Arabisch und Englisch mit automatischem Wechsel zwischen RTL- und LTR-Layout.",
+            "Anpassung der Darstellung durch helle und dunkle Designs sowie individuelle Schriftarten und Schriftgrößen.",
+            "Responsives Design für verschiedene Bildschirmgrößen mit Verbesserungen hinsichtlich Barrierefreiheit und Suchmaschinenoptimierung."
           ]
         },
         "theFund": {
@@ -227,30 +264,55 @@
           "description": "Eine zweisprachige digitale Plattform zur Präsentation strategischer Initiativen, Dienstleistungen und Beteiligungsmöglichkeiten, mit besonderem Fokus auf Benutzerfreundlichkeit, Barrierefreiheit und die Anpassung der Benutzeroberfläche.",
           "highlights": [
             "Präsentation strategischer Initiativen, Dienstleistungen und Beteiligungsmöglichkeiten.",
-            "Unterstützung von Arabisch und Englisch mit automatischem Wechsel zwischen RTL- und LTR-Layout.",
-            "Ein Multi-Theme-System mit verschiedenen Designoptionen und individuellen Einstellungen zur Barrierefreiheit.",
-            "Unterstützung von hellem und dunklem Modus mit anpassbaren Schriftarten und Schriftgrößen.",
+            "Unterstützung für Arabisch und Englisch mit automatischem Wechsel zwischen RTL- und LTR-Layout.",
+            "Ein flexibles Theme-System mit verschiedenen Gestaltungsoptionen und individuellen Einstellungen für Barrierefreiheit.",
+            "Unterstützung für helle und dunkle Designs mit anpassbaren Schriftarten und Schriftgrößen.",
             "Eine auf React und TypeScript basierende Frontend-Architektur mit lokaler Speicherung der Benutzereinstellungen."
           ]
         },
         "mobiPlayStore": {
           "title": "MobiPlayStore",
-          "description": "Ein zweisprachiger Online-Shop für Guthaben- und Aufladekarten für mobile Spiele, der ein umfassendes Einkaufserlebnis mit Benutzerkonten, individuellen Warenkörben, Produktverwaltung und Bewertungen bietet.",
+          "description": "Ein zweisprachiger Online-Shop für Guthabenkarten und Aufladekarten für mobile Spiele, der ein umfassendes Einkaufserlebnis mit Benutzerkonten, individuellen Warenkörben, Produktverwaltung und Bewertungen bietet.",
           "highlights": [
-            "Durchstöbern von Produkten und Aufladekarten für mobile Spiele.",
+            "Durchsuchen von Produkten und Guthabenkarten für mobile Spiele.",
             "Individuelle Warenkörbe für jeden Benutzer mit Zustandsverwaltung durch Redux Toolkit.",
-            "Benutzeranmeldung, Registrierung und Verwaltung von Benutzerprofilen.",
-            "Ein System zur Produktbewertung und zum Verfassen von Rezensionen.",
-            "Mehrsprachigkeit und verschiedene Designs mit responsiver Darstellung auf unterschiedlichen Geräten.",
-            "Integration von Google Maps und einem Zahlungssystem."
+            "Benutzeranmeldung, Registrierung und Verwaltung persönlicher Profile.",
+            "System zur Produktbewertung und zum Verfassen von Rezensionen.",
+            "Mehrsprachige Unterstützung und verschiedene Designs mit responsivem Layout für unterschiedliche Geräte.",
+            "Integration von Google Maps und Zahlungsfunktionen."
           ]
         }
       }
     },
+    "byTheNumbers": {
+      "label": "Auf einen Blick",
+      "titleStart": "Mein Werdegang",
+      "titleHighlight": "in Zahlen",
+      "description": "Ein Überblick über meine praktische Erfahrung, Projekte und Sprachkenntnisse.",
+      "items": {
+        "experience": {
+          "value": "2+",
+          "label": "Jahre praktische Erfahrung",
+          "description": "Entwicklung moderner Weboberflächen mit React und TypeScript."
+        },
+        "projects": {
+          "value": "3",
+          "label": "Webprojekte",
+          "description": "Vollständig entwickelte Webanwendungen mit Fokus auf Funktionalität und Benutzerfreundlichkeit."
+        },
+        "languages": {
+          "value": "3",
+          "label": "Sprachen",
+          "description": "Arabisch, Englisch und Deutsch."
+        }
+      }
+    },
     "contactCTA": {
-      "label": "LASS UNS IN KONTAKT TRETEN",
-      "title": "Hast du ein Projekt oder eine Idee?",
-      "description": "Lass uns gemeinsam deine Idee in ein überzeugendes digitales Erlebnis verwandeln. Ich freue mich darauf, neue Projekte und Kooperationsmöglichkeiten zu besprechen.",
+      "label": "LASSEN SIE UNS IN KONTAKT TRETEN",
+      "titleStart": "Haben Sie ein",
+      "titleHighlight": "Projekt oder eine Idee",
+      "titleEnd": "?",
+      "description": "Lassen Sie uns gemeinsam Ihre Idee in ein überzeugendes digitales Erlebnis verwandeln. Ich freue mich darauf, neue Projekte und Kooperationsmöglichkeiten zu besprechen.",
       "button": "Kontakt aufnehmen"
     }
   },
@@ -260,19 +322,19 @@
     "titleHighlight": "mich",
     "role": "Frontend-Entwickler",
     "profileImageAlt": "Profilfoto von Mohammed Salloum",
-    "summary": "Ich verfüge über Kenntnisse in React, TypeScript und JavaScript und habe eigene Webprojekte entwickelt. Dabei lag mein Schwerpunkt auf responsivem Design, der Integration von REST-APIs, Zustandsverwaltung und dem Deployment von Anwendungen. Außerdem bin ich mit Figma und grundlegenden UI/UX-Prinzipien vertraut. Ich möchte meine Fähigkeiten kontinuierlich weiterentwickeln und meine Kenntnisse in einem professionellen Entwicklungsteam einbringen.",
+    "summary": "Ich arbeite mit React, TypeScript und JavaScript und entwickle moderne, responsive Webanwendungen. Dabei habe ich praktische Erfahrung mit mehrsprachigen Benutzeroberflächen, der Integration von REST-APIs, der Zustandsverwaltung und dem Deployment von Anwendungen gesammelt. Außerdem bin ich mit Figma und grundlegenden UI/UX-Prinzipien vertraut. Ich möchte meine Fähigkeiten kontinuierlich weiterentwickeln und praxisorientierte digitale Lösungen umsetzen.",
     "education": {
-      "label": "AUSBILDUNG",
+      "label": "BILDUNG",
       "title": "Akademischer Werdegang",
-      "degree": "Bachelorabschluss in Informationssystemtechnik (ISE)",
+      "degree": "Bachelor’s Degree in Information Systems Engineering (ISE)",
       "university": "Syrian Virtual University (SVU), Damaskus, Syrien",
       "period": "Juli 2020",
-      "specializationLabel": "Schwerpunkt",
-      "specialization": "Entwicklung von Softwareanwendungen (SAD)",
+      "specializationLabel": "Studienrichtung",
+      "specialization": "Software Applications Development (SAD)",
       "visitUniversity": "Offizielle Website der Universität besuchen",
       "certificatesTitle": "Abschlussdokumente",
-      "originalCertificate": "Originales Abschlusszeugnis",
-      "graduationDocument": "Abschlussbescheinigung auf Arabisch und deren Übersetzung",
+      "originalCertificate": "Originale Hochschulabschlussurkunde",
+      "graduationDocument": "Abschlussbescheinigung",
       "viewCertificate": "Dokument ansehen"
     },
     "experience": {
@@ -340,16 +402,14 @@
         "timeManagement": "Zeitmanagement und Prioritätensetzung",
         "adaptability": "Anpassungsfähigkeit und kontinuierliches Lernen",
         "attentionToDetail": "Sorgfalt und Genauigkeit",
-        "initiative": "Eigeninitiative und selbstständiges Arbeiten",
-        "creativeThinking": "Kreatives Denken und Lösungsfindung",
-        "organization": "Organisation und Verantwortungsbewusstsein"
+        "initiative": "Eigeninitiative und selbstständiges Arbeiten"
       }
     }
   },
   "contact": {
     "label": "KONTAKT",
-    "title": "Ich freue mich auf deine Nachricht",
-    "description": "Ich freue mich auf deine Nachricht, ganz gleich, ob du eine Frage, eine Projektidee oder eine Möglichkeit zur Zusammenarbeit hast.",
+    "title": "Ich freue mich auf Ihre Nachricht",
+    "description": "Ich freue mich auf Ihre Nachricht, ganz gleich, ob Sie eine Frage, eine Projektidee oder eine Möglichkeit zur Zusammenarbeit haben.",
     "availability": {
       "status": "Verfügbar",
       "title": "Offen für berufliche Möglichkeiten und Zusammenarbeit",
@@ -366,9 +426,56 @@
     "emailLabel": "Direkt Kontakt aufnehmen",
     "emailSectionLabel": "E-MAIL",
     "socialSectionLabel": "SOZIALE MEDIEN",
-    "infoDescription": "Bei Fragen oder wenn du dein Projekt näher besprechen möchtest, kannst du mir gerne direkt eine E-Mail schreiben.",
+    "infoDescription": "Bei Fragen oder wenn Sie Ihr Projekt näher besprechen möchten, können Sie mir gerne direkt eine E-Mail schreiben.",
     "emailAction": "E-Mail senden",
-    "socialTitle": "Du findest mich auch auf"
+    "socialTitle": "Sie finden mich auch auf",
+    "form": {
+      "sectionLabel": "NACHRICHT SENDEN",
+      "title": "Lassen Sie uns ins Gespräch kommen",
+      "description": "Erzählen Sie mir von Ihrer Idee oder Ihrem Anliegen. Ich werde Ihre Nachricht so schnell wie möglich lesen und beantworten.",
+      "requiredNote": "Alle Felder sind Pflichtfelder.",
+      "name": "Name",
+      "namePlaceholder": "Geben Sie Ihren Namen ein",
+      "email": "E-Mail-Adresse",
+      "emailPlaceholder": "you@example.com",
+      "subject": "Betreff",
+      "subjectPlaceholder": "Worum geht es in Ihrer Nachricht?",
+      "message": "Nachricht",
+      "messagePlaceholder": "Schreiben Sie hier Ihre Nachricht...",
+      "submit": "Nachricht senden",
+      "sending": "Wird gesendet...",
+      "success": "Ihre Nachricht wurde erfolgreich gesendet. Vielen Dank!",
+      "error": "Ihre Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es erneut.",
+      "captchaRequired": "Bitte schließen Sie die reCAPTCHA-Prüfung ab, bevor Sie die Nachricht senden.",
+      "validation": {
+        "name": {
+          "required": "Bitte geben Sie Ihren Namen ein.",
+          "invalid": "Der Name darf nur Buchstaben enthalten, keine Zahlen oder unzulässigen Sonderzeichen.",
+          "tooShort": "Der Name muss mindestens 3 Zeichen lang sein."
+        },
+        "email": {
+          "required": "Bitte geben Sie Ihre E-Mail-Adresse ein.",
+          "invalid": "Bitte geben Sie eine gültige E-Mail-Adresse ein."
+        },
+        "subject": {
+          "required": "Bitte geben Sie einen Betreff ein.",
+          "tooShort": "Der Betreff muss mindestens 3 Zeichen lang sein.",
+          "invalid": "Der Betreff muss mindestens einen Buchstaben enthalten."
+        },
+        "message": {
+          "required": "Bitte geben Sie Ihre Nachricht ein.",
+          "tooShort": "Die Nachricht muss mindestens 10 Zeichen lang sein.",
+          "invalid": "Die Nachricht muss mindestens einen Buchstaben enthalten."
+        }
+      }
+    }
+  },
+  "notFound": {
+    "eyebrow": "FEHLER 404",
+    "title": "Seite nicht gefunden",
+    "description": "Die gesuchte Seite existiert nicht, wurde möglicherweise verschoben oder ist vorübergehend nicht verfügbar.",
+    "home": "Zur Startseite",
+    "code": "SEITE NICHT GEFUNDEN · 404"
   },
   "footer": {
     "description": "Frontend-Entwickler mit dem Fokus auf moderne, responsive und benutzerfreundliche digitale Erlebnisse.",
@@ -380,7 +487,7 @@
       "viewMap": "Auf der Karte anzeigen"
     },
     "letsConnect": "Lassen Sie uns in Kontakt treten",
-    "contactDescription": "Ich freue mich darauf, mit dir in Kontakt zu treten, deine Ideen kennenzulernen und Möglichkeiten für eine Zusammenarbeit an spannenden Projekten zu besprechen.",
+    "contactDescription": "Ich freue mich darauf, mit Ihnen in Kontakt zu treten, Ihre Ideen kennenzulernen und Möglichkeiten für eine Zusammenarbeit an spannenden Projekten zu besprechen.",
     "social": {
       "github": "GitHub",
       "linkedin": "LinkedIn",
@@ -390,6 +497,7 @@
       "email": "E-Mail"
     },
     "copyright": "© {{year}} Mohammed Salloum. Alle Rechte vorbehalten.",
+    "credit": "Design und Entwicklung von Mohammed Salloum",
     "backToTop": "Zurück nach oben"
   }
 }

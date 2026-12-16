@@ -1,0 +1,172 @@
+
+/* =========================
+   Scroll To Top
+========================= */
+
+.ui-button.scroll-to-top {
+  position: fixed;
+  inset-inline-end: 24px;
+  bottom: 24px;
+  z-index: 1000;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 48px;
+  min-width: 48px;
+  height: 48px;
+  padding: 0;
+  flex: 0 0 48px;
+
+  color: var(--user-accent-color);
+
+  background: color-mix(
+    in srgb,
+    var(--bg-primary) 88%,
+    transparent
+  );
+
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+
+  border: none !important;
+  border-radius: 50%;
+
+  outline: none;
+  box-shadow: none;
+
+  cursor: pointer;
+  isolation: isolate;
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  transition: none;
+}
+
+/* =========================
+   Visibility
+========================= */
+
+.ui-button.scroll-to-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+
+  transition:
+    opacity var(--transition-base),
+    visibility 0s linear 0s,
+    color var(--transition-base),
+    background-color var(--transition-base),
+    transform var(--transition-base);
+}
+
+.ui-button.scroll-to-top:not(.is-visible) {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  transition:
+    opacity var(--transition-base),
+    visibility 0s linear var(--transition-base),
+    color var(--transition-base),
+    background-color var(--transition-base),
+    transform var(--transition-base);
+}
+
+/* =========================
+   Hover
+========================= */
+
+.ui-button.scroll-to-top.is-visible:hover {
+  color: var(--user-accent-color);
+
+  background: color-mix(
+    in srgb,
+    var(--user-accent-color) 10%,
+    var(--bg-primary)
+  );
+
+  transform: translateY(-2px);
+}
+
+/* =========================
+   Progress Ring
+========================= */
+
+.scroll-to-top-progress {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  overflow: visible;
+  transform: rotate(-90deg);
+
+  pointer-events: none;
+}
+
+.scroll-to-top-track,
+.scroll-to-top-indicator {
+  fill: none;
+  stroke-width: 1.8;
+}
+
+.scroll-to-top-track {
+  stroke: var(--border-color);
+  opacity: 0.85;
+}
+
+.scroll-to-top-indicator {
+  stroke: var(--user-accent-color);
+  stroke-linecap: round;
+}
+
+/* =========================
+   Arrow
+========================= */
+
+.scroll-to-top > i {
+  position: relative;
+  z-index: 1;
+
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+/* =========================
+   Focus Visible
+========================= */
+
+.ui-button.scroll-to-top:focus-visible {
+  outline: 2px solid var(--user-accent-color);
+  outline-offset: 3px;
+}
+/* =========================
+   Reduced Motion
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-button.scroll-to-top {
+    transition: none;
+  }
+
+  .ui-button.scroll-to-top:hover {
+    transform: none;
+  }
+}
+
+/* =========================
+   User Reduced Motion
+========================= */
+
+:root[data-reduced-motion='true'] .ui-button.scroll-to-top {
+  transition: none;
+}
+
+:root[data-reduced-motion='true'] .ui-button.scroll-to-top:hover {
+  transform: none;
+}

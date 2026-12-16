@@ -11,7 +11,7 @@
   "seo": {
     "pages": {
       "home": {
-        "title": "Frontend Developer Portfolio",
+        "title": "Home",
         "description": "Explore Mohammed Salloum's portfolio, featuring modern web development projects, React, TypeScript, responsive interfaces, and frontend development skills."
       },
       "about": {
@@ -117,6 +117,8 @@
       "description": "I develop modern web interfaces that combine high performance, refined design, and seamless interactions, with a focus on delivering reliable solutions and an exceptional user experience.",
       "viewWork": "View My Work",
       "downloadCV": "Download CV",
+      "cvEnglish": "English CV",
+      "cvGerman": "German CV",
       "contact": "Get in Touch",
       "imageAlt": "Mohammed Salloum - Front-End Developer"
     },
@@ -144,9 +146,39 @@
         }
       }
     },
+    "developmentProcess": {
+      "subtitle": "MY WORKFLOW",
+      "titleStart": "From Idea to",
+      "titleHighlight": "Reality",
+      "description": "A structured approach to turning ideas into responsive, functional, and reliable web experiences — from initial planning to final deployment.",
+      "timelineLabel": "Development process stages",
+      "steps": {
+        "discovery": {
+          "title": "Discovery",
+          "description": "Analyzing project requirements, business goals, technical needs, and user expectations."
+        },
+        "design": {
+          "title": "UI/UX Design",
+          "description": "Designing user interfaces, planning user experiences, and structuring the project."
+        },
+        "development": {
+          "title": "Development",
+          "description": "Building responsive interfaces and integrating APIs and essential services."
+        },
+        "testing": {
+          "title": "Testing & QA",
+          "description": "Testing functionality, responsiveness, and performance to ensure application quality."
+        },
+        "deployment": {
+          "title": "Deployment",
+          "description": "Preparing and deploying the application for production use."
+        }
+      }
+    },
     "skills": {
       "label": "MY EXPERTISE",
-      "title": "My Tech Stack",
+      "titleStart": "My",
+      "titleHighlight": "Tech Stack",
       "description": "The technologies and tools I use to build web applications.",
       "frontend": "Frontend Development",
       "programming": "Programming Languages",
@@ -157,7 +189,8 @@
     },
     "services": {
       "label": "My Services",
-      "title": "What Can I Offer?",
+      "titleStart": "What Can I",
+      "titleHighlight": "Offer?",
       "description": "I provide comprehensive solutions, from web development and interface design to website deployment, professional portfolios, and ATS-friendly CVs.",
       "items": {
         "webDevelopment": {
@@ -188,17 +221,17 @@
     },
     "projects": {
       "label": "My Work",
-      "title": "Selected",
+      "title": "Featured",
       "titleHighlight": "Projects",
-      "description": "A collection of projects I have developed, showcasing my skills in building modern web applications and delivering practical digital solutions.",
-      "liveDemo": "Live Preview",
-      "liveDemoFor": "Live preview of {{project}}",
+      "description": "A collection of projects I've developed, showcasing my skills in building modern web applications and delivering practical digital solutions.",
+      "liveDemo": "Live Demo",
+      "liveDemoFor": "View {{project}} live demo",
       "github": "GitHub",
       "githubFor": "{{project}} GitHub repository",
       "imageAlt": "{{project}} project preview",
       "details": "Project Details",
-      "detailsFor": "View details of {{project}}",
-      "modalLabel": "Detailed Project Overview",
+      "detailsFor": "View {{project}} project details",
+      "modalLabel": "Project Overview",
       "overview": "Project Overview",
       "highlights": "Key Features",
       "technologies": "Technologies Used",
@@ -210,16 +243,20 @@
       "statuses": {
         "live": "Live Demo Available"
       },
+      "types": {
+        "personal": "Practical Project",
+        "companyTask": "Technical Hiring Task"
+      },
       "items": {
         "dentflow": {
           "title": "DentFlow",
-          "description": "A comprehensive dental clinic management system that simulates real-world clinic workflows and simplifies patient record management, appointment scheduling, and treatment tracking through a flexible and customizable interface.",
+          "description": "A comprehensive dental clinic management system that simulates real-world clinic workflows, making it easier to manage patient records, appointments, and treatment progress through a flexible and customizable interface.",
           "highlights": [
             "Manage patient records and track treatment progress from registration to completion.",
-            "Organize appointments and workflows through interactive actions based on each patient's status.",
-            "Support Arabic and English with automatic switching between RTL and LTR layouts.",
-            "Customize the appearance with light and dark modes, font settings, and font sizes.",
-            "Responsive design for different screen sizes, with accessibility and SEO enhancements."
+            "Organize appointments and workflows through interactive processes tailored to each patient's status.",
+            "Support for Arabic and English with automatic switching between RTL and LTR layouts.",
+            "Customize the appearance with light and dark themes, font settings, and font sizes.",
+            "Responsive design for different screen sizes, with accessibility and SEO improvements."
           ]
         },
         "theFund": {
@@ -227,29 +264,54 @@
           "description": "A bilingual digital platform for showcasing strategic initiatives, services, and participation opportunities, with a focus on usability, accessibility, and user interface customization.",
           "highlights": [
             "Showcase strategic initiatives, services, and participation opportunities.",
-            "Support Arabic and English with automatic switching between RTL and LTR layouts.",
-            "A multi-theme system offering different design options and customized accessibility settings.",
-            "Support light and dark modes with customizable font families and sizes.",
-            "A React and TypeScript-based frontend architecture with locally stored user preferences."
+            "Support for Arabic and English with automatic switching between RTL and LTR layouts.",
+            "A multi-theme system offering various design options and customized accessibility settings.",
+            "Support for light and dark themes, with customizable font families and sizes.",
+            "A React and TypeScript frontend architecture with locally stored user preferences."
           ]
         },
         "mobiPlayStore": {
           "title": "MobiPlayStore",
           "description": "A bilingual e-commerce store for mobile game top-up cards, offering a complete shopping experience with user accounts, personalized shopping carts, product management, and reviews.",
           "highlights": [
-            "Browse products and top-up cards for mobile games.",
-            "Personalized shopping carts for each user with state management powered by Redux Toolkit.",
+            "Browse mobile game products and top-up cards.",
+            "Personalized shopping carts for each user, with state management powered by Redux Toolkit.",
             "User authentication, account registration, and profile management.",
-            "A product rating and review system.",
-            "Multilingual and multi-theme support with a responsive design across devices.",
-            "Integration with Google Maps and a payment system."
+            "Product rating and review system.",
+            "Multilingual and multi-theme support with responsive layouts for different devices.",
+            "Integration with Google Maps and payment functionality."
           ]
+        }
+      }
+    },
+    "byTheNumbers": {
+      "label": "At a Glance",
+      "titleStart": "My Journey",
+      "titleHighlight": "in Numbers",
+      "description": "A snapshot of my practical experience, projects, and language skills.",
+      "items": {
+        "experience": {
+          "value": "2+",
+          "label": "Years of Practical Experience",
+          "description": "Developing modern web interfaces with React and TypeScript."
+        },
+        "projects": {
+          "value": "3",
+          "label": "Web Projects",
+          "description": "Fully developed web applications focused on functionality and user experience."
+        },
+        "languages": {
+          "value": "3",
+          "label": "Languages",
+          "description": "Arabic, English, and German."
         }
       }
     },
     "contactCTA": {
       "label": "LET'S CONNECT",
-      "title": "Have a Project or Idea in Mind?",
+      "titleStart": "Have a",
+      "titleHighlight": "Project or Idea",
+      "titleEnd": "in Mind?",
       "description": "Let's work together to turn your idea into a meaningful digital experience. I'd be happy to discuss new projects and collaboration opportunities.",
       "button": "Get in Touch"
     }
@@ -260,7 +322,7 @@
     "titleHighlight": "Me",
     "role": "Frontend Developer",
     "profileImageAlt": "Mohammed Salloum - Profile photo",
-    "summary": "I have experience working with React, TypeScript, and JavaScript through personal web projects, with a focus on responsive design, REST API integration, state management, and application deployment. I am also familiar with Figma and fundamental UI/UX principles. I am eager to continue developing my skills and contribute to a professional development team.",
+    "summary": "I work with React, TypeScript, and JavaScript to build modern, responsive web applications. I have practical experience developing multilingual interfaces, integrating REST APIs, managing application state, and deploying web applications. I am also familiar with Figma and fundamental UI/UX principles, and I strive to build practical digital solutions while continuing to grow professionally.",
     "education": {
       "label": "EDUCATION",
       "title": "Academic Background",
@@ -271,8 +333,8 @@
       "specialization": "Software Applications Development (SAD)",
       "visitUniversity": "Visit the Official University Website",
       "certificatesTitle": "Graduation Documents",
-      "originalCertificate": "Original University Certificate",
-      "graduationDocument": "Graduation Certificate and Its Translation",
+      "originalCertificate": "Original University Degree Certificate",
+      "graduationDocument": "Graduation Certificate",
       "viewCertificate": "View Document"
     },
     "experience": {
@@ -340,9 +402,7 @@
         "timeManagement": "Time Management and Prioritization",
         "adaptability": "Adaptability and Continuous Learning",
         "attentionToDetail": "Attention to Detail and Accuracy",
-        "initiative": "Initiative and Independent Working",
-        "creativeThinking": "Creative Thinking and Problem-Solving",
-        "organization": "Organization and Responsibility"
+        "initiative": "Initiative and Independent Working"
       }
     }
   },
@@ -369,7 +429,54 @@
     "infoDescription": "For inquiries, project discussions, or collaboration opportunities, feel free to reach out to me directly via email.",
     "emailLabel": "Let's Start a Conversation",
     "emailAction": "Send an Email",
-    "socialTitle": "You Can Also Find Me On"
+    "socialTitle": "You Can Also Find Me On",
+    "form": {
+      "sectionLabel": "SEND A MESSAGE",
+      "title": "Let's Start a Conversation",
+      "description": "Tell me about your idea or inquiry. I'll review your message and get back to you as soon as possible.",
+      "requiredNote": "All fields are required.",
+      "name": "Name",
+      "namePlaceholder": "Enter your name",
+      "email": "Email Address",
+      "emailPlaceholder": "you@example.com",
+      "subject": "Subject",
+      "subjectPlaceholder": "What is your message about?",
+      "message": "Message",
+      "messagePlaceholder": "Write your message here...",
+      "submit": "Send Message",
+      "sending": "Sending...",
+      "success": "Your message has been sent successfully. Thank you for reaching out!",
+      "error": "Your message could not be sent. Please try again.",
+      "captchaRequired": "Please complete the reCAPTCHA verification before sending your message.",
+      "validation": {
+        "name": {
+          "required": "Please enter your name.",
+          "invalid": "The name must contain letters only, without numbers or unsupported symbols.",
+          "tooShort": "The name must be at least 3 characters long."
+        },
+        "email": {
+          "required": "Please enter your email address.",
+          "invalid": "Please enter a valid email address."
+        },
+        "subject": {
+          "required": "Please enter a subject.",
+          "tooShort": "The subject must be at least 3 characters long.",
+          "invalid": "The subject must contain at least one letter."
+        },
+        "message": {
+          "required": "Please enter your message.",
+          "tooShort": "The message must be at least 10 characters long.",
+          "invalid": "The message must contain at least one letter."
+        }
+      }
+    }
+  },
+  "notFound": {
+    "eyebrow": "ERROR 404",
+    "title": "Page not found",
+    "description": "The page you're looking for doesn't exist, may have been moved, or is temporarily unavailable.",
+    "home": "Back to Home",
+    "code": "PAGE NOT FOUND · 404"
   },
   "footer": {
     "description": "A Frontend Developer focused on building modern, responsive, and user-friendly digital experiences.",
@@ -391,6 +498,7 @@
       "email": "Email"
     },
     "copyright": "© {{year}} Mohammed Salloum. All rights reserved.",
+    "credit": "Designed & Developed by Mohammed Salloum",
     "backToTop": "Back to Top"
   }
 }

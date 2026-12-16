@@ -1,4 +1,3 @@
-
 /* =========================
    Site Navbar
 ========================= */
@@ -155,36 +154,31 @@
     transform var(--transition-base);
 }
 
-.site-navbar-menu .site-navbar-contact:hover {
-  color: var(--text-on-primary);
+@media (hover: hover) and (pointer: fine) {
+  .site-navbar-menu .site-navbar-contact:hover {
+    color: var(--text-on-primary);
 
-  background-color: color-mix(
-    in srgb,
-    var(--color-primary) 85%,
-    #000000
-  );
-
-  border-color: color-mix(
-    in srgb,
-    var(--color-primary) 85%,
-    #000000
-  );
-
-  box-shadow: 0 4px 14px
-    color-mix(
+    background-color: color-mix(
       in srgb,
-      var(--color-primary) 25%,
-      transparent
+      var(--color-primary) 90%,
+      #000000
     );
 
-  transform: translateY(-1px);
+    border-color: color-mix(
+      in srgb,
+      var(--color-primary) 90%,
+      #000000
+    );
+
+    transform: translateY(-1px);
+  }
 }
 
 .site-navbar-menu .site-navbar-contact.active {
-  box-shadow: 0 0 0 2px
+  box-shadow: 0 0 0 1px
     color-mix(
       in srgb,
-      var(--color-primary) 25%,
+      var(--color-primary) 20%,
       transparent
     );
 }
@@ -423,6 +417,10 @@
   font-weight: 750;
   line-height: 1.35;
   letter-spacing: -0.3px;
+}
+
+.navbar-preview-copy h3 span {
+  color: var(--color-primary);
 }
 
 .navbar-preview-copy p {
@@ -788,7 +786,7 @@
 }
 
 .navbar-preview-project-link > i {
-  font-size: 12px;
+  font-size: 0.9rem;
 }
 
 .navbar-preview-project-link-primary {
@@ -1016,17 +1014,21 @@
   .navbar-preview-project-link:hover {
     color: var(--color-primary);
     border-color: var(--color-primary);
+  }
 
+  .navbar-preview-project-link:not(.ui-button):hover {
     transform: translateY(-1px);
   }
 
   .navbar-preview-project-link-primary:hover {
     color: var(--text-on-primary);
+
     background-color: color-mix(
       in srgb,
       var(--color-primary) 85%,
       #000000
     );
+
     border-color: color-mix(
       in srgb,
       var(--color-primary) 85%,
@@ -1283,6 +1285,8 @@
     align-items: center;
     justify-content: space-between;
 
+    gap: 16px;
+
     padding: 15px 4px;
 
     color: var(--text-secondary);
@@ -1302,6 +1306,68 @@
       border-color var(--transition-base);
   }
 
+  /* Icon + Label */
+
+  .site-mobile-navigation-link-content {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 13px;
+
+    min-width: 0;
+  }
+
+  .site-mobile-navigation-link-content > span {
+    min-width: 0;
+  }
+
+  /* Navigation Icons */
+
+  .site-mobile-navigation-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 20px;
+    height: 20px;
+
+    flex: 0 0 20px;
+
+    color: currentColor;
+
+    font-size: 17px;
+    line-height: 1;
+
+    transition: color var(--transition-base);
+  }
+
+  /* Navigation Arrow */
+
+  .site-mobile-navigation-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 18px;
+    height: 18px;
+
+    flex: 0 0 18px;
+
+    color: currentColor;
+
+    font-size: 13px;
+    line-height: 1;
+
+    opacity: 0.7;
+
+    transition:
+      color var(--transition-base),
+      opacity var(--transition-base),
+      transform var(--transition-base);
+  }
+
+  /* Hover & Focus */
+
   .site-mobile-navigation-links a:hover,
   .site-mobile-navigation-links a:focus-visible {
     color: var(--color-primary);
@@ -1314,6 +1380,8 @@
 
     padding-inline-start: 12px;
   }
+
+  /* Active Link */
 
   .site-mobile-navigation-links a.active {
     color: var(--color-primary);
@@ -1329,43 +1397,6 @@
       var(--color-primary) 35%,
       var(--border-color)
     );
-  }
-
-  /* Mobile Arrows */
-
-  .site-mobile-navigation-links a i {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    flex-shrink: 0;
-
-    color: var(--text-secondary);
-
-    font-size: 13px;
-
-    opacity: 0.8;
-
-    transition:
-      color var(--transition-base),
-      opacity var(--transition-base),
-      transform var(--transition-base);
-  }
-
-  .site-mobile-navigation-links a:hover i,
-  .site-mobile-navigation-links a:focus-visible i,
-  .site-mobile-navigation-links a.active i {
-    color: var(--color-primary);
-
-    opacity: 1;
-
-    transform: translate(2px, -2px);
-  }
-
-  :root[dir='rtl'] .site-mobile-navigation-links a:hover i,
-  :root[dir='rtl'] .site-mobile-navigation-links a:focus-visible i,
-  :root[dir='rtl'] .site-mobile-navigation-links a.active i {
-    transform: translate(-2px, -2px);
   }
 
   /* Mobile Footer */
@@ -1524,6 +1555,20 @@
     transition-duration: 0.01ms !important;
     transition-delay: 0ms !important;
   }
+
+  .site-navbar-menu .site-navbar-contact:hover,
+  .site-navbar-menu .site-navbar-contact:active,
+  .navbar-preview-project-link:not(.ui-button):hover,
+  .navbar-preview-socials a:hover {
+    transform: none;
+  }
+
+  .site-navbar-preview,
+  .site-navbar-preview.active,
+  .site-mobile-navigation,
+  .site-mobile-navigation.active {
+    transform: none;
+  }
 }
 
 :root[data-reduced-motion='true'] .site-navbar *,
@@ -1534,4 +1579,109 @@
   scroll-behavior: auto !important;
   transition-duration: 0.01ms !important;
   transition-delay: 0ms !important;
+}
+
+:root[data-reduced-motion='true'] .site-navbar-menu .site-navbar-contact:hover,
+:root[data-reduced-motion='true'] .site-navbar-menu .site-navbar-contact:active,
+:root[data-reduced-motion='true'] .navbar-preview-project-link:not(.ui-button):hover,
+:root[data-reduced-motion='true'] .navbar-preview-socials a:hover {
+  transform: none;
+}
+
+:root[data-reduced-motion='true'] .site-navbar-preview,
+:root[data-reduced-motion='true'] .site-navbar-preview.active,
+:root[data-reduced-motion='true'] .site-mobile-navigation,
+:root[data-reduced-motion='true'] .site-mobile-navigation.active {
+  transform: none;
+}
+
+/* =========================
+   Pre-hydration Navigation State
+   Temporary visual state from Root script
+========================= */
+
+/* Hide Home when another section is requested */
+
+:root:is(
+  [data-initial-active-section='skills'],
+  [data-initial-active-section='services'],
+  [data-initial-active-section='projects']
+) .site-navbar-home-link {
+  color: var(--text-secondary);
+}
+
+/* Remove Home active indicator on desktop */
+
+:root:is(
+  [data-initial-active-section='skills'],
+  [data-initial-active-section='services'],
+  [data-initial-active-section='projects']
+) .site-navbar-menu .site-navbar-home-link::after {
+  width: 0;
+}
+
+/* Remove Home active background on mobile */
+
+:root:is(
+  [data-initial-active-section='skills'],
+  [data-initial-active-section='services'],
+  [data-initial-active-section='projects']
+) .site-mobile-navigation-links .site-navbar-home-link {
+  color: var(--text-secondary);
+  background-color: transparent;
+  border-bottom-color: var(--border-color);
+}
+
+/* Activate the requested section */
+
+:root[data-initial-active-section='skills']
+  :is(.site-navbar-menu, .site-mobile-navigation-links)
+  a[href$='#skills'],
+:root[data-initial-active-section='services']
+  :is(.site-navbar-menu, .site-mobile-navigation-links)
+  a[href$='#services'],
+:root[data-initial-active-section='projects']
+  :is(.site-navbar-menu, .site-mobile-navigation-links)
+  a[href$='#projects'] {
+  color: var(--color-primary);
+}
+
+/* Desktop active indicator */
+
+:root[data-initial-active-section='skills']
+  .site-navbar-menu
+  a[href$='#skills']::after,
+:root[data-initial-active-section='services']
+  .site-navbar-menu
+  a[href$='#services']::after,
+:root[data-initial-active-section='projects']
+  .site-navbar-menu
+  a[href$='#projects']::after {
+  width: 100%;
+}
+
+/* Mobile active background */
+
+:root[data-initial-active-section='skills']
+  .site-mobile-navigation-links
+  a[href$='#skills'],
+:root[data-initial-active-section='services']
+  .site-mobile-navigation-links
+  a[href$='#services'],
+:root[data-initial-active-section='projects']
+  .site-mobile-navigation-links
+  a[href$='#projects'] {
+  color: var(--color-primary);
+
+  background-color: color-mix(
+    in srgb,
+    var(--color-primary) 6%,
+    transparent
+  );
+
+  border-bottom-color: color-mix(
+    in srgb,
+    var(--color-primary) 35%,
+    var(--border-color)
+  );
 }

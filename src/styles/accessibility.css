@@ -1,4 +1,3 @@
-
 /* =========================
    High Contrast
 ========================= */
@@ -6,6 +5,20 @@
 :root[data-high-contrast='true'] {
   --text-secondary: var(--text-primary);
   --border-color: var(--text-primary);
+}
+
+/* =========================
+   High Contrast Status Colors
+========================= */
+
+:root[data-high-contrast='true'][data-theme='dark'] {
+  --color-success: var(--dark-color-success);
+  --color-danger: var(--dark-color-danger);
+}
+
+:root[data-high-contrast='true'][data-theme='light'] {
+  --color-success: var(--light-color-success);
+  --color-danger: var(--light-color-danger);
 }
 
 /* =========================
@@ -31,7 +44,10 @@
    Improve Keyboard Focus Visibility
 ========================= */
 
-:root[data-high-contrast='true'] :focus-visible {
+/* Keep a clear focus indicator for interactive elements.
+   Search input uses its own horizontal focus indicator in Search.css. */
+
+:root[data-high-contrast='true'] :focus-visible:not(.search-input) {
   outline: 3px solid var(--text-primary);
   outline-offset: 3px;
 }
@@ -40,7 +56,7 @@
    Reduced Motion
 ========================= */
 
-/* Respect the user's motion preference across the entire application. */
+/* Respect the user's motion preference. */
 
 :root[data-reduced-motion='true'],
 :root[data-reduced-motion='true'] *,
@@ -48,16 +64,35 @@
 :root[data-reduced-motion='true'] *::after {
   scroll-behavior: auto !important;
 
-  animation-duration: 0.01ms !important;
+  animation-duration: 0s !important;
   animation-iteration-count: 1 !important;
 
-  transition-duration: 0.01ms !important;
-  transition-delay: 0ms !important;
+  transition-duration: 0s !important;
+  transition-delay: 0s !important;
 
   scroll-snap-type: none !important;
 }
 
-/* Also respect the operating system's reduced motion preference. */
+/* Disable Button Movement */
+
+:root[data-reduced-motion='true'] .ui-button {
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* Preserve Arrow Direction Without Movement */
+
+:root[data-reduced-motion='true']:dir(ltr)
+  .directional-arrow.is-interactive {
+  transform: none !important;
+}
+
+:root[data-reduced-motion='true']:dir(rtl)
+  .directional-arrow.is-interactive {
+  transform: scaleX(-1) !important;
+}
+
+/* Respect the operating system's motion preference. */
 
 @media (prefers-reduced-motion: reduce) {
   :root,
@@ -66,12 +101,29 @@
   :root *::after {
     scroll-behavior: auto !important;
 
-    animation-duration: 0.01ms !important;
+    animation-duration: 0s !important;
     animation-iteration-count: 1 !important;
 
-    transition-duration: 0.01ms !important;
-    transition-delay: 0ms !important;
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
 
     scroll-snap-type: none !important;
+  }
+
+  /* Disable Button Movement */
+
+  :root .ui-button {
+    transform: none !important;
+    box-shadow: none !important;
+  }
+
+  /* Preserve Arrow Direction Without Movement */
+
+  :root:dir(ltr) .directional-arrow.is-interactive {
+    transform: none !important;
+  }
+
+  :root:dir(rtl) .directional-arrow.is-interactive {
+    transform: scaleX(-1) !important;
   }
 }

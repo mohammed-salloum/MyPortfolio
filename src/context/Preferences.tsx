@@ -5,6 +5,7 @@ import {
   useLayoutEffect,
   useMemo,
   useState,
+  useSyncExternalStore,
   type ReactNode,
 } from 'react'
 
@@ -24,7 +25,6 @@ export type { Locale } from '../constants/locales'
    Types
 ========================= */
 
-// Available appearance and accessibility preferences.
 export type Theme = 'dark' | 'light' | 'system'
 
 export type FontFamily =
@@ -33,7 +33,6 @@ export type FontFamily =
   | 'Cairo'
   | 'system'
 
-// Defines the complete set of user preferences.
 export interface Preferences {
   locale: Locale
   theme: Theme
@@ -44,18 +43,30 @@ export interface Preferences {
   highContrast: boolean
 }
 
+interface PreferencesSnapshot {
+  preferences: Preferences
+  isRestored: boolean
+}
+
+interface PreferencesStore {
+  subscribe: (listener: () => void) => () => void
+  getSnapshot: () => PreferencesSnapshot
+  getServerSnapshot: () => PreferencesSnapshot
+  restore: (preferences: Preferences) => void
+  updatePreferences: (
+    updater: (previous: Preferences) => Preferences,
+  ) => void
+}
+
 /* =========================
    Constants
 ========================= */
 
-// Key used to persist preferences in local storage.
 const STORAGE_KEY = 'portfolio-preferences'
 
-// Supported font size boundaries.
 const MIN_FONT_SIZE = 14
 const MAX_FONT_SIZE = 20
 
-// Allowed theme and font values.
 const SUPPORTED_THEMES: Theme[] = [
   'dark',
   'light',
@@ -73,7 +84,6 @@ const SUPPORTED_FONTS: FontFamily[] = [
    Validation Helpers
 ========================= */
 
-// Validate theme values loaded from external sources.
 function isTheme(value: unknown): value is Theme {
   return (
     typeof value === 'string' &&
@@ -81,7 +91,6 @@ function isTheme(value: unknown): value is Theme {
   )
 }
 
-// Validate font family values.
 function isFontFamily(value: unknown): value is FontFamily {
   return (
     typeof value === 'string' &&
@@ -89,7 +98,6 @@ function isFontFamily(value: unknown): value is FontFamily {
   )
 }
 
-// Accept only six-digit hexadecimal color values.
 function isValidAccentColor(value: unknown): value is string {
   return (
     typeof value === 'string' &&
@@ -97,7 +105,16 @@ function isValidAccentColor(value: unknown): value is string {
   )
 }
 
-// Ensure font size is an integer within the supported range.
+function getAccentColorRgb(color: string): string {
+  const hex = color.replace('#', '')
+
+  const red = Number.parseInt(hex.slice(0, 2), 16)
+  const green = Number.parseInt(hex.slice(2, 4), 16)
+  const blue = Number.parseInt(hex.slice(4, 6), 16)
+
+  return `${red}, ${green}, ${blue}`
+}
+
 function isValidFontSize(value: unknown): value is number {
   return (
     typeof value === 'number' &&
@@ -108,40 +125,9 @@ function isValidFontSize(value: unknown): value is number {
 }
 
 /* =========================
-   Locale Helpers
-========================= */
-
-// Resolve the initial locale using the URL and saved preference.
-function getInitialLocale(savedLocale: Locale): Locale {
-  if (typeof window === 'undefined') {
-    return savedLocale
-  }
-
-  const pathSegments = window.location.pathname
-    .split('/')
-    .filter(Boolean)
-
-  const localeFromPath = pathSegments[0]
-
-  // Use the saved locale when opening the root URL.
-  if (!localeFromPath) {
-    return savedLocale
-  }
-
-  // A valid URL locale always takes priority.
-  if (isLocale(localeFromPath)) {
-    return localeFromPath
-  }
-
-  // Unsupported routes use English, matching App.tsx.
-  return DEFAULT_PREFERENCES.locale
-}
-
-/* =========================
    Font Helpers
 ========================= */
 
-// Resolve the effective font family based on the selected preference and locale.
 function getUserFontFamily(
   fontFamily: FontFamily,
   locale: Locale,
@@ -163,12 +149,11 @@ function getUserFontFamily(
    Storage
 ========================= */
 
-// Load saved preferences, validate each value, and fall back to defaults.
-function loadPreferences(): Preferences {
+function loadPreferences(initialLocale: Locale): Preferences {
   let savedPreferences: Partial<Preferences> = {}
 
   try {
-    const saved = localStorage.getItem(STORAGE_KEY)
+    const saved = window.localStorage.getItem(STORAGE_KEY)
 
     if (saved) {
       const parsed: unknown = JSON.parse(saved)
@@ -182,18 +167,14 @@ function loadPreferences(): Preferences {
       }
     }
   } catch {
-    // Use default values if storage is unavailable or contains invalid data.
+    // Use defaults if storage is unavailable or invalid.
   }
 
-  const savedLocale = isLocale(savedPreferences.locale)
-    ? savedPreferences.locale
-    : DEFAULT_PREFERENCES.locale
-
-  // Resolve the locale consistently with the application routing.
-  const locale = getInitialLocale(savedLocale)
-
   return {
-    locale,
+    // The URL locale always takes priority.
+    locale: isLocale(initialLocale)
+      ? initialLocale
+      : DEFAULT_PREFERENCES.locale,
 
     theme: isTheme(savedPreferences.theme)
       ? savedPreferences.theme
@@ -224,26 +205,120 @@ function loadPreferences(): Preferences {
 }
 
 /* =========================
+   Preferences Store
+========================= */
+
+function createPreferencesStore(
+  initialLocale: Locale,
+): PreferencesStore {
+  const initialSnapshot: PreferencesSnapshot = {
+    preferences: {
+      ...DEFAULT_PREFERENCES,
+      locale: initialLocale,
+    },
+    isRestored: false,
+  }
+
+  let snapshot = initialSnapshot
+
+  const listeners = new Set<() => void>()
+
+  const notify = (): void => {
+    listeners.forEach((listener) => listener())
+  }
+
+  return {
+    subscribe(listener) {
+      listeners.add(listener)
+
+      return () => {
+        listeners.delete(listener)
+      }
+    },
+
+    getSnapshot() {
+      return snapshot
+    },
+
+    getServerSnapshot() {
+      return initialSnapshot
+    },
+
+    restore(preferences) {
+      snapshot = {
+        preferences,
+        isRestored: true,
+      }
+
+      notify()
+    },
+
+    updatePreferences(updater) {
+      const nextPreferences = updater(snapshot.preferences)
+
+      if (nextPreferences === snapshot.preferences) {
+        return
+      }
+
+      snapshot = {
+        ...snapshot,
+        preferences: nextPreferences,
+      }
+
+      notify()
+    },
+  }
+}
+
+/* =========================
    Provider
 ========================= */
 
 interface PreferencesProviderProps {
   children: ReactNode
+  initialLocale: Locale
 }
 
 export function PreferencesProvider({
   children,
+  initialLocale,
 }: PreferencesProviderProps): React.JSX.Element {
-  // Initialize preferences once using saved values or defaults.
-  const [preferences, setPreferences] =
-    useState<Preferences>(loadPreferences)
+  /*
+   * Create a provider-local store.
+   * Its initial snapshot is identical on the server
+   * and the client's first render.
+   */
+  const [store] = useState<PreferencesStore>(
+    () => createPreferencesStore(initialLocale),
+  )
+
+  const {
+    preferences,
+    isRestored,
+  } = useSyncExternalStore(
+    store.subscribe,
+    store.getSnapshot,
+    store.getServerSnapshot,
+  )
+
+  /* =========================
+     Restore Saved Preferences
+  ========================= */
+
+  useLayoutEffect(() => {
+    const savedPreferences = loadPreferences(initialLocale)
+
+    store.restore(savedPreferences)
+  }, [initialLocale, store])
 
   /* =========================
      Theme
   ========================= */
 
-  // Apply the selected theme and track system theme changes when needed.
-  useEffect(() => {
+  useLayoutEffect(() => {
+    // Preserve the preferences applied by the early script.
+    if (!isRestored) return
+
     const root = document.documentElement
 
     root.dataset.themePreference = preferences.theme
@@ -270,33 +345,23 @@ export function PreferencesProvider({
     return () => {
       mediaQuery.removeEventListener('change', applySystemTheme)
     }
-  }, [preferences.theme])
+  }, [
+    preferences.theme,
+    isRestored,
+  ])
 
   /* =========================
-     Locale & Direction
+     Locale, Direction & Font
   ========================= */
 
-  // Synchronize document language and text direction before browser paint.
   useLayoutEffect(() => {
+    if (!isRestored) return
+
     const root = document.documentElement
 
     root.lang = preferences.locale
     root.dir = preferences.locale === 'ar' ? 'rtl' : 'ltr'
     root.dataset.locale = preferences.locale
-  }, [preferences.locale])
-
-  /* =========================
-     Appearance
-  ========================= */
-
-  // Apply user-selected colors, typography, and font size through CSS variables.
-  useEffect(() => {
-    const root = document.documentElement
-
-    root.style.setProperty(
-      '--user-accent-color',
-      preferences.accentColor,
-    )
 
     root.style.setProperty(
       '--user-font-family',
@@ -305,6 +370,30 @@ export function PreferencesProvider({
         preferences.locale,
       ),
     )
+  }, [
+    preferences.locale,
+    preferences.fontFamily,
+    isRestored,
+  ])
+
+  /* =========================
+     Appearance
+  ========================= */
+
+  useLayoutEffect(() => {
+    if (!isRestored) return
+
+    const root = document.documentElement
+
+    root.style.setProperty(
+      '--user-accent-color',
+      preferences.accentColor,
+    )
+
+    root.style.setProperty(
+      '--user-accent-rgb',
+      getAccentColorRgb(preferences.accentColor),
+    )
 
     root.style.setProperty(
       '--user-font-size',
@@ -312,17 +401,17 @@ export function PreferencesProvider({
     )
   }, [
     preferences.accentColor,
-    preferences.fontFamily,
     preferences.fontSize,
-    preferences.locale,
+    isRestored,
   ])
 
   /* =========================
      Accessibility
   ========================= */
 
-  // Expose accessibility preferences as data attributes for CSS.
-  useEffect(() => {
+  useLayoutEffect(() => {
+    if (!isRestored) return
+
     const root = document.documentElement
 
     root.dataset.reducedMotion = String(
@@ -335,35 +424,39 @@ export function PreferencesProvider({
   }, [
     preferences.reducedMotion,
     preferences.highContrast,
+    isRestored,
   ])
 
   /* =========================
      Save Preferences
   ========================= */
 
-  // Persist preference changes so they are restored on the next visit.
   useEffect(() => {
+    // Do not overwrite saved preferences before restoration.
+    if (!isRestored) return
+
     try {
       localStorage.setItem(
         STORAGE_KEY,
         JSON.stringify(preferences),
       )
     } catch {
-      // Ignore storage errors without interrupting the application.
+      // Ignore storage errors.
     }
-  }, [preferences])
+  }, [
+    preferences,
+    isRestored,
+  ])
 
   /* =========================
      Update Preference
   ========================= */
 
-  // Update a single preference while preserving the remaining values.
   const updatePreference = useCallback(
     <K extends keyof Preferences>(
       key: K,
       value: Preferences[K],
     ) => {
-      // Clamp font size to the supported minimum and maximum values.
       if (key === 'fontSize') {
         const requestedSize = value as number
 
@@ -377,7 +470,7 @@ export function PreferencesProvider({
             )
           : DEFAULT_PREFERENCES.fontSize
 
-        setPreferences((previous) => ({
+        store.updatePreferences((previous) => ({
           ...previous,
           fontSize,
         }))
@@ -385,31 +478,29 @@ export function PreferencesProvider({
         return
       }
 
-      setPreferences((previous) => ({
+      store.updatePreferences((previous) => ({
         ...previous,
         [key]: value,
       }))
     },
-    [],
+    [store],
   )
 
   /* =========================
      Reset Preferences
   ========================= */
 
-  // Restore default preferences while preserving the current language.
   const resetPreferences = useCallback(() => {
-    setPreferences((previous) => ({
+    store.updatePreferences((previous) => ({
       ...DEFAULT_PREFERENCES,
       locale: previous.locale,
     }))
-  }, [])
+  }, [store])
 
   /* =========================
      Context Value
   ========================= */
 
-  // Memoize the context value to avoid unnecessary consumer updates.
   const contextValue = useMemo(
     () => ({
       preferences,

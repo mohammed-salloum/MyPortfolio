@@ -1,4 +1,3 @@
-
 /* =========================
    Search Trigger
 ========================= */
@@ -221,6 +220,10 @@
 }
 
 .search-clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
   flex: 0 0 auto;
 
   width: 30px;
@@ -367,23 +370,35 @@
   white-space: nowrap;
 }
 
-.search-result-meta > i {
-  color: var(--text-secondary);
+/* =========================
+   Search Result Arrow
+========================= */
 
+.search-result-meta > .directional-arrow {
+  flex: 0 0 auto;
+
+  color: var(--text-secondary);
   font-size: 13px;
 
   transition:
     color var(--transition-fast),
-    transform var(--transition-fast);
+    transform var(--transition-base);
 }
 
-.search-result:hover .search-result-meta > i,
-.search-result-active .search-result-meta > i {
+/* LTR - Hover / Active */
+
+:dir(ltr) .search-result:is(:hover, .search-result-active)
+  .search-result-meta > .directional-arrow {
   color: var(--user-accent-color, var(--color-primary));
+  transform: translate(2px, -2px);
 }
 
-.search-result:hover .search-result-meta > i {
-  transform: translate(-2px, -2px);
+/* RTL - Hover / Active */
+
+:dir(rtl) .search-result:is(:hover, .search-result-active)
+  .search-result-meta > .directional-arrow {
+  color: var(--user-accent-color, var(--color-primary));
+  transform: translate(-2px, -2px) scaleX(-1);
 }
 
 /* =========================
@@ -466,44 +481,10 @@
 
 .search-trigger:focus-visible,
 .search-close:focus-visible,
-.search-clear:focus-visible {
+.search-clear:focus-visible,
+.search-result:focus-visible {
   outline: 2px solid var(--user-accent-color, var(--color-primary));
   outline-offset: 3px;
-}
-
-/* =========================
-   RTL Support
-========================= */
-
-:dir(rtl) .search-result-meta > i {
-  transform: scaleX(-1);
-}
-
-:dir(rtl) .search-result:hover .search-result-meta > i {
-  transform: scaleX(-1) translate(-2px, -2px);
-}
-
-/* =========================
-   High Contrast
-========================= */
-
-[data-high-contrast='true'] .search-trigger,
-[data-high-contrast='true'] .search-dialog,
-[data-high-contrast='true'] .search-header,
-[data-high-contrast='true'] .search-input-wrapper,
-[data-high-contrast='true'] .search-footer {
-  border-color: var(--text-primary);
-}
-
-[data-high-contrast='true'] .search-result-category {
-  color: var(--text-primary);
-  border-color: var(--text-primary);
-}
-
-[data-high-contrast='true'] .search-empty-message,
-[data-high-contrast='true'] .search-result-description,
-[data-high-contrast='true'] .search-footer > span {
-  color: var(--text-primary);
 }
 
 /* =========================
@@ -617,7 +598,7 @@
     font-size: 10px;
   }
 
-  .search-result-meta > i {
+  .search-result-meta > .directional-arrow {
     display: none;
   }
 
@@ -650,20 +631,117 @@
 }
 
 /* =========================
+   High Contrast
+========================= */
+
+/* Dialog */
+
+:root[data-high-contrast='true'] .search-dialog {
+  border: 2px solid var(--text-primary);
+}
+
+/* Horizontal Separators */
+
+:root[data-high-contrast='true'] .search-header {
+  border-bottom: 2px solid var(--text-primary);
+}
+
+:root[data-high-contrast='true'] .search-input-wrapper {
+  border: 0;
+  border-bottom: 2px solid var(--text-primary);
+}
+
+:root[data-high-contrast='true'] .search-footer {
+  border-top: 2px solid var(--text-primary);
+}
+
+/* Search Input */
+
+:root[data-high-contrast='true'] .search-input,
+:root[data-high-contrast='true'] .search-input:focus,
+:root[data-high-contrast='true'] .search-input:focus-visible {
+  border: 0;
+  outline: none;
+  box-shadow: none;
+}
+
+/* Keyboard Focus */
+
+:root[data-high-contrast='true'] .search-input-wrapper:focus-within {
+  border-bottom-width: 3px;
+  border-bottom-color: var(--text-primary);
+}
+
+:root[data-high-contrast='true'] .search-trigger:focus-visible,
+:root[data-high-contrast='true'] .search-close:focus-visible,
+:root[data-high-contrast='true'] .search-clear:focus-visible {
+  outline: 3px solid var(--text-primary);
+  outline-offset: 3px;
+}
+
+/* Trigger and Close */
+
+:root[data-high-contrast='true'] .search-trigger,
+:root[data-high-contrast='true'] .search-close {
+  border-color: var(--text-primary);
+}
+
+/* Shortcut and Keyboard Keys */
+
+:root[data-high-contrast='true'] .search-trigger-shortcut,
+:root[data-high-contrast='true'] .search-footer kbd {
+  border-color: var(--text-primary);
+}
+
+/* Clear Button */
+
+:root[data-high-contrast='true'] .search-clear:focus-visible {
+  outline: 2px solid var(--text-primary);
+  outline-offset: 2px;
+}
+
+/* Search Results */
+
+:root[data-high-contrast='true'] .search-result:hover,
+:root[data-high-contrast='true'] .search-result-active {
+  border-color: var(--text-primary);
+}
+
+:root[data-high-contrast='true'] .search-result:focus-visible {
+  outline: 3px solid var(--text-primary);
+  outline-offset: -3px;
+}
+
+/* Result Category */
+
+:root[data-high-contrast='true'] .search-result-category {
+  color: var(--text-primary);
+  border-color: var(--text-primary);
+}
+
+/* Text Visibility */
+
+:root[data-high-contrast='true'] .search-empty-message,
+:root[data-high-contrast='true'] .search-status,
+:root[data-high-contrast='true'] .search-result-description,
+:root[data-high-contrast='true'] .search-footer > span {
+  color: var(--text-primary);
+}
+
+/* =========================
    Reduced Motion
 ========================= */
 
-[data-reduced-motion='true'] .search-overlay,
-[data-reduced-motion='true'] .search-dialog {
+:root[data-reduced-motion='true'] .search-overlay,
+:root[data-reduced-motion='true'] .search-dialog {
   animation: none;
 }
 
-[data-reduced-motion='true'] .search-trigger,
-[data-reduced-motion='true'] .search-close,
-[data-reduced-motion='true'] .search-clear,
-[data-reduced-motion='true'] .search-result,
-[data-reduced-motion='true'] .search-result-meta > i,
-[data-reduced-motion='true'] .search-input-wrapper {
+:root[data-reduced-motion='true'] .search-trigger,
+:root[data-reduced-motion='true'] .search-close,
+:root[data-reduced-motion='true'] .search-input-wrapper,
+:root[data-reduced-motion='true'] .search-result,
+:root[data-reduced-motion='true'] .search-result-meta > .directional-arrow {
   transition: none;
 }
 
@@ -675,10 +753,9 @@
 
   .search-trigger,
   .search-close,
-  .search-clear,
+  .search-input-wrapper,
   .search-result,
-  .search-result-meta > i,
-  .search-input-wrapper {
+  .search-result-meta > .directional-arrow {
     transition: none;
   }
 }

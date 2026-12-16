@@ -1,3 +1,4 @@
+
 import js from '@eslint/js'
 import globals from 'globals'
 import reactHooks from 'eslint-plugin-react-hooks'
@@ -6,7 +7,13 @@ import tseslint from 'typescript-eslint'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
-  globalIgnores(['dist']),
+  // Ignore generated and build files.
+  globalIgnores([
+    'dist',
+    'build',
+    '.react-router',
+  ]),
+
   {
     files: ['**/*.{ts,tsx}'],
     extends: [
@@ -18,6 +25,26 @@ export default defineConfig([
     languageOptions: {
       ecmaVersion: 2020,
       globals: globals.browser,
+    },
+  },
+
+  // Allow React Router Framework Mode route exports.
+  {
+    files: [
+      'src/root.tsx',
+      'src/routes/**/*.tsx',
+    ],
+    rules: {
+      'react-refresh/only-export-components': [
+        'error',
+        {
+          allowExportNames: [
+            'loader',
+            'clientLoader',
+            'meta',
+          ],
+        },
+      ],
     },
   },
 ])

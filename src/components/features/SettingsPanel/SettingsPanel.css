@@ -331,7 +331,8 @@
   color: var(--text-secondary);
   background: transparent;
 
-  border: 1px solid transparent;
+  border: 1px solid
+    color-mix(in srgb, var(--text-secondary) 35%, transparent);
   border-radius: var(--radius-sm);
 
   font-family: inherit;
@@ -406,31 +407,49 @@
 }
 
 /* =========================
-   Select
+   Font Family Dropdown
 ========================= */
 
-.settings-select {
+.settings-font-dropdown {
+  position: relative;
+  width: 100%;
+}
+
+/* Trigger */
+
+.settings-select-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
   width: 100%;
   min-height: 42px;
   padding: 0 12px;
 
   color: var(--text-primary);
-  background-color: var(--bg-surface);
+  background: var(--bg-surface);
 
   border: 1px solid var(--border-color);
   border-radius: var(--radius-sm);
 
   font-family: inherit;
   font-size: 0.75rem;
+  text-align: start;
 
   cursor: pointer;
 
   transition:
     border-color var(--transition-base),
-    box-shadow var(--transition-base);
+    box-shadow var(--transition-base),
+    background-color var(--transition-base);
 }
 
-.settings-select:focus {
+.settings-select-trigger:hover {
+  border-color: var(--user-accent-color);
+}
+
+.settings-select-trigger:focus-visible {
   outline: none;
   border-color: var(--user-accent-color);
 
@@ -442,9 +461,147 @@
     );
 }
 
-.settings-select option {
+/* Chevron */
+
+.settings-select-chevron {
+  flex-shrink: 0;
+
+  color: var(--text-secondary);
+  font-size: 10px;
+
+  transition:
+    transform var(--transition-base),
+    color var(--transition-base);
+}
+
+.settings-select-chevron.rotated {
+  color: var(--user-accent-color);
+  transform: rotate(180deg);
+}
+
+/* Dropdown List */
+
+.settings-font-options {
+  position: absolute;
+  top: calc(100% + 12px);
+  inset-inline-end: 0;
+  z-index: 1110;
+
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  width: 100%;
+  padding: 8px;
+
   color: var(--text-primary);
-  background: var(--bg-primary);
+  background: var(--bg-surface);
+
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+
+  box-shadow: var(--shadow-lg);
+
+  animation: settings-font-dropdown-enter 180ms ease both;
+}
+
+/* Dropdown Options */
+
+.settings-font-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  width: 100%;
+  min-height: 38px;
+  padding: 8px 10px;
+
+  color: var(--text-secondary);
+  background: transparent;
+
+  border: 1px solid
+    color-mix(in srgb, var(--text-secondary) 25%, transparent);
+  border-radius: var(--radius-sm);
+
+  font-family: inherit;
+  font-size: 0.75rem;
+  text-align: start;
+
+  cursor: pointer;
+
+  transition:
+    color var(--transition-base),
+    background-color var(--transition-base),
+    border-color var(--transition-base);
+}
+
+.settings-font-option:hover {
+  color: color-mix(
+    in srgb,
+    var(--user-accent-color) 55%,
+    var(--text-primary)
+  );
+
+  background-color: color-mix(
+    in srgb,
+    var(--user-accent-color) 8%,
+    var(--bg-surface)
+  );
+
+  border-color: var(--border-color);
+}
+
+.settings-font-option.selected {
+  color: color-mix(
+    in srgb,
+    var(--user-accent-color) 55%,
+    var(--text-primary)
+  );
+
+  background-color: color-mix(
+    in srgb,
+    var(--user-accent-color) 10%,
+    var(--bg-surface)
+  );
+
+  border-color: color-mix(
+    in srgb,
+    var(--user-accent-color) 35%,
+    var(--border-color)
+  );
+}
+
+.settings-font-option:focus-visible {
+  outline: 2px solid var(--user-accent-color);
+  outline-offset: 2px;
+}
+
+.settings-font-option-label {
+  min-width: 0;
+}
+
+.settings-font-check {
+  flex-shrink: 0;
+
+  color: var(--user-accent-color);
+  font-size: 0.75rem;
+}
+
+/* =========================
+   Font Dropdown Animation
+========================= */
+
+@keyframes settings-font-dropdown-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* =========================
@@ -634,6 +791,7 @@
   }
 }
 
+
 /* =========================
    High Contrast
 ========================= */
@@ -645,14 +803,30 @@
 }
 
 :root[data-high-contrast='true'] .settings-color.selected {
-  outline-color: var(--text-primary);
+  outline: 2px solid var(--text-primary);
+  outline-offset: 4px;
+  border-color: var(--text-primary);
 }
 
 :root[data-high-contrast='true'] .settings-toggle {
   border-color: var(--text-primary);
 }
 
-:root[data-high-contrast='true'] .settings-segmented button.selected,
+:root[data-high-contrast='true'] .settings-segmented button:focus-visible {
+  outline: 2px solid var(--text-primary);
+  outline-offset: 2px;
+}
+
+/* Keep Selected Theme Clearly Identifiable */
+
+:root[data-high-contrast='true'] .settings-segmented button.selected {
+  color: var(--user-accent-color);
+  background: var(--bg-primary);
+  border-color: var(--text-primary);
+}
+
+/* Other High Contrast Elements */
+
 :root[data-high-contrast='true'] .settings-section-title,
 :root[data-high-contrast='true'] .settings-heading-icon,
 :root[data-high-contrast='true'] .settings-range strong,
@@ -660,6 +834,39 @@
   color: var(--text-primary);
 }
 
+/* =========================
+   Font Dropdown - High Contrast
+========================= */
+
+:root[data-high-contrast='true'] .settings-select-trigger {
+  border-color: var(--text-primary);
+}
+
+:root[data-high-contrast='true'] .settings-font-option {
+  border-color: var(--border-color);
+}
+
+:root[data-high-contrast='true'] .settings-font-option.selected {
+  color: var(--user-accent-color);
+  background-color: color-mix(
+    in srgb,
+    var(--user-accent-color) 10%,
+    var(--bg-surface)
+  );
+  border-color: var(--text-primary);
+}
+
+:root[data-high-contrast='true'] .settings-select-trigger:focus-visible,
+:root[data-high-contrast='true'] .settings-font-option:focus-visible {
+  outline: 2px solid var(--text-primary);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+:root[data-high-contrast='true'] .settings-font-check,
+:root[data-high-contrast='true'] .settings-select-chevron.rotated {
+  color: var(--text-primary);
+}
 /* =========================
    Responsive
 ========================= */
@@ -686,6 +893,8 @@
    Reduced Motion
 ========================= */
 
+/* User Preference */
+
 :root[data-reduced-motion='true'] .settings-panel,
 :root[data-reduced-motion='true'] .settings-overlay,
 :root[data-reduced-motion='true'] .settings-trigger,
@@ -693,10 +902,51 @@
 :root[data-reduced-motion='true'] .settings-close,
 :root[data-reduced-motion='true'] .settings-segmented button,
 :root[data-reduced-motion='true'] .settings-color,
-:root[data-reduced-motion='true'] .settings-select,
+:root[data-reduced-motion='true'] .settings-select-trigger,
+:root[data-reduced-motion='true'] .settings-select-chevron,
+:root[data-reduced-motion='true'] .settings-font-options,
+:root[data-reduced-motion='true'] .settings-font-option,
 :root[data-reduced-motion='true'] .settings-toggle,
 :root[data-reduced-motion='true'] .settings-toggle::after,
 :root[data-reduced-motion='true'] .settings-reset {
   animation: none;
   transition: none;
+}
+
+/* System Preference */
+
+@media (prefers-reduced-motion: reduce) {
+  .settings-panel,
+  .settings-overlay,
+  .settings-trigger,
+  .settings-trigger i,
+  .settings-close,
+  .settings-segmented button,
+  .settings-color,
+  .settings-select-trigger,
+  .settings-select-chevron,
+  .settings-font-options,
+  .settings-font-option,
+  .settings-toggle,
+  .settings-toggle::after,
+  .settings-reset {
+    animation: none;
+    transition: none;
+  }
+
+  .settings-trigger:active,
+  .settings-close:active,
+  .settings-color:hover,
+  .settings-reset:active {
+    transform: none;
+  }
+}
+
+/* User Preference Interaction Overrides */
+
+:root[data-reduced-motion='true'] .settings-trigger:active,
+:root[data-reduced-motion='true'] .settings-close:active,
+:root[data-reduced-motion='true'] .settings-color:hover,
+:root[data-reduced-motion='true'] .settings-reset:active {
+  transform: none;
 }

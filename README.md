@@ -1,24 +1,79 @@
+
 # Mohammed Salloum | Frontend Developer Portfolio
 
-A modern, responsive, and multilingual personal portfolio built with **React 19**, **TypeScript**, and **Vite 8**.
+A modern, multilingual, and accessible personal portfolio built with **React 19**, **TypeScript**, **Vite 8**, and **React Router 7**.
 
-Designed to showcase my professional background, technical skills, services, and selected projects through a clean, accessible, and customizable user interface.
+The portfolio showcases my professional background, technical skills, services, and selected projects through a responsive interface with customizable appearance, multilingual navigation, accessibility features, and a fully functional contact form.
 
-## 🌐 Live Demo
+Designed with a focus on performance, usability, maintainability, and a consistent user experience across desktop, tablet, and mobile devices.
+
+## 🌐 Live Portfolio
 
 **[View My Portfolio](https://mohammedsalloum.web.app)**
 
+Available in:
+- English
+- العربية
+- Deutsch
+
 ## ✨ Features
 
-- **Multilingual Support:** English, Arabic, and German using i18next.
-- **Localized Routing:** Dedicated routes for `/en`, `/ar`, and `/de`.
-- **RTL / LTR Support:** Automatic layout direction based on the selected language.
-- **Theme Customization:** Dark, light, and system themes.
-- **Appearance Settings:** Customizable accent colors, fonts, and font sizes.
-- **Persistent Preferences:** Settings saved using localStorage.
-- **Accessibility:** Reduced motion, high contrast, and keyboard-friendly navigation.
-- **Responsive Design:** Optimized for desktop, tablet, and mobile.
-- **SEO:** Meta descriptions, Open Graph, and Twitter Card metadata.
+### 🌍 Internationalization & Routing
+- **Multilingual Support:** English, Arabic, and German powered by i18next and react-i18next.
+- **Localized Routing:** Dedicated language routes with automatic locale detection and navigation.
+- **RTL/LTR Support:** Automatic layout direction based on the active language.
+- **Localized Content:** Translated page content, navigation, interface labels, and metadata.
+- **Language-Aware Typography:** Automatic font selection based on the active language.
+
+### 🎨 Appearance & Personalization
+- **Theme Modes:** Dark, light, and system themes with operating system preference detection.
+- **Accent Color Customization:** Personalized interface accent colors.
+- **Font Customization:** Selectable font families.
+- **Font Size Controls:** Adjustable interface typography.
+- **Persistent Preferences:** Appearance and accessibility settings saved in localStorage.
+- **Early Preference Initialization:** Applies saved preferences before the application renders to minimize visual flashing during page load.
+
+### ♿ Accessibility
+- **Reduced Motion:** Option to minimize animations and motion effects.
+- **High Contrast:** Enhanced contrast mode for improved readability.
+- **Keyboard Navigation:** Keyboard-accessible navigation and interactive controls.
+- **Accessible Dialogs:** Improved dialog interaction and focus management.
+- **Responsive Typography:** Readable layouts across different screen sizes.
+
+### 🔎 Search & Navigation
+- **Smart Search:** Multilingual fuzzy search powered by Fuse.js.
+- **Keyboard Shortcuts:** Open search using `Ctrl + K` or `⌘ + K`.
+- **Interactive Navigation:** Active-section tracking and smooth section navigation.
+- **Scroll Management:** Handles navigation, hash links, and scroll restoration.
+- **Localized Navigation:** Preserves the active language across internal routes.
+
+### 📬 Contact Form
+- **Contact Fields:** Name, email, subject, and message.
+- **Client-Side Validation:** Required field checks, email format validation, and field-specific character limits.
+- **Input Sanitization:** Trims unnecessary whitespace before submission.
+- **Localized Error Feedback:** Field-specific validation messages in supported languages.
+- **EmailJS Integration:** Sends contact form submissions using EmailJS.
+- **Google reCAPTCHA v2:** Checkbox-based human verification to help prevent automated submissions.
+- **Honeypot Protection:** Hidden field used to detect and reject automated form submissions.
+- **Submission States:** Clear idle, sending, success, and error feedback.
+- **Duplicate Submission Prevention:** Prevents repeated submissions while a request is being processed.
+- **Form Accessibility:** Automatic focus on the first invalid field and clear validation feedback.
+- **Form Reset:** Resets form fields and CAPTCHA after submission.
+
+### 🔍 SEO & Metadata
+- **Localized SEO Metadata:** Language-specific page titles and descriptions.
+- **Canonical URLs:** Canonical metadata for localized pages.
+- **Hreflang Alternatives:** Language alternatives for English, Arabic, and German.
+- **Open Graph:** Social-sharing metadata and preview image.
+- **Twitter Cards:** Metadata for link previews on supported platforms.
+- **Structured Data:** Schema.org Person markup.
+- **Dynamic Page Titles:** Updates page titles during internal navigation.
+- **Early Metadata Initialization:** Initializes localized metadata before the application renders.
+
+### 📱 Responsive Design
+- Mobile-first responsive layouts.
+- Optimized navigation and interactive elements for smaller screens.
+- Consistent visual experience across desktop, tablet, and mobile devices.
 
 ## 📸 Screenshots
 
@@ -28,11 +83,12 @@ Designed to showcase my professional background, technical skills, services, and
 |---|---|
 | Home — Dark | ![Home — Dark](screenshots/desktop/01-home-dark.png) |
 | About — Dark | ![About — Dark](screenshots/desktop/02-about-dark.png) |
-| Projects — Dark | ![Projects — Dark](screenshots/desktop/03-projects-dark.png) |
-| Skills — Light | ![Skills — Light](screenshots/desktop/04-skills-light.png) |
-| Services — Light | ![Services — Light](screenshots/desktop/05-services-light.png) |
-| Contact — Light | ![Contact — Light](screenshots/desktop/06-contact-light.png) |
-| Footer — Dark | ![Footer — Dark](screenshots/desktop/07-footer-dark.png) |
+| Development Process — Dark | ![Development Process — Dark](screenshots/desktop/03-development-process-dark.png) |
+| Skills — Dark | ![Skills — Dark](screenshots/desktop/04-skills-dark.png) |
+| Services — Dark | ![Services — Dark](screenshots/desktop/05-services-dark.png) |
+| Projects — Dark | ![Projects — Dark](screenshots/desktop/06-projects-dark.png) |
+| Contact — Dark | ![Contact — Dark](screenshots/desktop/07-contact-dark.png) |
+| Footer — Dark | ![Footer — Dark](screenshots/desktop/08-footer-dark.png) |
 
 ### Mobile
 
@@ -40,66 +96,91 @@ Designed to showcase my professional background, technical skills, services, and
 |---|---|
 | Home — Dark | ![Home — Dark](screenshots/mobile/01-home-dark.png) |
 | Navigation — Dark | ![Navigation — Dark](screenshots/mobile/02-navigation-dark.png) |
-| Settings — Dark | ![Settings — Dark](screenshots/mobile/03-settings-dark.png) |
+| Search — Dark | ![Search — Dark](screenshots/mobile/03-search-dark.png) |
+| Settings — Dark | ![Settings — Dark](screenshots/mobile/04-settings-dark.png) |
 
 ## 🚀 Featured Projects
 
 ### DentFlow
 
-A dental clinic management application designed to streamline patient management, appointment booking, and daily clinic workflows.
+A dental clinic management system designed to simulate practical clinic workflows and streamline patient management.
 
-- **Live Demo:** [DentFlow](https://dent-flow-ae.web.app)
+- **Live Demo:** [DentFlow](https://dent-flow-ae.web.app/en)
 - **Repository:** [GitHub](https://github.com/mohammed-salloum/DentFlow)
-- **Technologies:** React, TypeScript, React Router, React Hook Form, Yup, i18next, Bootstrap 5, Context API, Google Fonts, React Datepicker, libphonenumber-js, and Firebase Hosting.
-- **CI/CD:** Automated deployment to Firebase Hosting using GitHub Actions.
+- **Technologies:** React, TypeScript, React Router, React Hook Form, Yup, i18next, Bootstrap 5, Context API, and Firebase Hosting.
+- **Features:** Patient management, workflow tracking, form validation, multilingual support, and responsive RTL/LTR layouts.
+- **CI/CD:** Automated Firebase deployment using GitHub Actions.
 
 ### TheFund
 
-A bilingual web platform featuring a customizable multi-theme system and a responsive user interface.
+A bilingual financial web platform featuring a responsive interface and customizable appearance settings.
 
-- **Live Demo:** [TheFund](https://the-fund-ae.web.app)
+- **Live Demo:** [TheFund](https://the-fund-ae.web.app/en)
 - **Repository:** [GitHub](https://github.com/mohammed-salloum/TheFund)
-- **Technologies:** React, TypeScript, i18next, React Router v6, Bootstrap 5, CSS Variables, React Context API, LocalStorage, and Firebase Hosting.
+- **Technologies:** React, TypeScript, React Router, React Context API, i18next, Bootstrap 5, CSS Variables, and localStorage.
+- **Features:** Arabic and English support, RTL/LTR layouts, dark and light themes, and persistent user preferences.
 
 ### MobiPlayStore
 
-An e-commerce application offering a modern shopping experience with user accounts, product reviews, and integrated payment functionality.
+An e-commerce application offering a modern shopping experience with product discovery and user-oriented features.
 
 - **Live Demo:** [MobiPlayStore](https://mobiplaystore-syr.web.app)
 - **Repository:** [GitHub](https://github.com/mohammed-salloum/MobiPlayStore)
-- **Technologies:** React, Redux Toolkit, React Router, Context API, React Select, i18next, Bootstrap 5, CSS3, Node.js, Express.js, Firebase Hosting, and Google Maps API.
+- **Technologies:** React, Redux Toolkit, React Router, Context API, React Select, i18next, Bootstrap 5, Node.js, Express.js, and Google Maps API.
 
 ## 🛠️ Tech Stack
 
-**Frontend**
+### Core
 - React 19
 - TypeScript
 - Vite 8
-- React Router
-- Bootstrap 5
-- React Bootstrap
+- React Router 7
 
-**Styling & UI**
+### UI & Styling
+- Bootstrap 5
 - CSS3
 - CSS Variables and Design Tokens
 - Bootstrap Icons
 - React Icons
-- React Simple Icons
-- Google Fonts: Inter and Cairo
+- Inter and Cairo fonts
 
-**Internationalization & State Management**
+### State Management & Internationalization
+- React Context API
 - i18next
 - react-i18next
-- React Context API
 - localStorage
 
-**Deployment**
+### Search & User Interaction
+- Fuse.js
+- cmdk
+- React Hooks
+
+### Forms & Security
+- EmailJS
+- React Google reCAPTCHA
+- Client-side form validation
+- Honeypot spam protection
+
+### Hosting & Deployment
 - Firebase Hosting
+- Firebase CLI
+
+## 🏗️ Application Architecture
+
+The application uses **React Router Framework Mode** with client-side rendering and prerendering.
+
+- **Client-Side Rendering:** Application rendering is handled on the client.
+- **Prerendering:** Configured routes are generated during the production build.
+- **Localized Route Structure:** Language-specific layouts and pages.
+- **Reusable Components:** Shared UI components and modular page sections.
+- **Custom Hooks:** Encapsulated logic for navigation, preferences, and interaction behavior.
+- **Context-Based State:** Shared application preferences and state management.
+- **Separation of Concerns:** Organized components, hooks, contexts, data, and styles.
 
 ## 📁 Project Structure
 
 ```text
-my-portfolio/
+MyPortfolio/
 ├── public/
 │   ├── documents/
 │   ├── icons/
@@ -115,14 +196,16 @@ my-portfolio/
 │   ├── context/
 │   ├── data/
 │   ├── hooks/
-│   ├── pages/
 │   ├── i18n/
+│   ├── routes/
 │   ├── styles/
+│   ├── root.tsx
 │   └── ...
 │
+├── react-router.config.ts
+├── vite.config.ts
 ├── firebase.json
 ├── .firebaserc
-├── index.html
 ├── package.json
 └── README.md
 ```
@@ -137,36 +220,38 @@ my-portfolio/
 
 ### Installation
 
-1. Clone the repository:
+```bash
+git clone https://github.com/mohammed-salloum/MyPortfolio.git
 
-   ```bash
-   git clone https://github.com/mohammed-salloum/MyPortfolio.git
-   ```
+cd MyPortfolio
 
-2. Navigate to the project directory:
+npm install
+```
 
-   ```bash
-   cd MyPortfolio
-   ```
+### Development
 
-3. Install dependencies:
+```bash
+npm run dev
+```
 
-   ```bash
-   npm install
-   ```
+Open the local URL displayed in your terminal.
 
-4. Start the development server:
+### Type Checking
 
-   ```bash
-   npm run dev
-   ```
-
-5. Open the local URL displayed in your terminal.
+```bash
+npm run typecheck
+```
 
 ### Production Build
 
 ```bash
 npm run build
+```
+
+The production build is generated in:
+
+```text
+build/client
 ```
 
 ### Preview Production Build
@@ -175,34 +260,49 @@ npm run build
 npm run preview
 ```
 
-The production build is generated in the `dist` directory.
-
 ## 🚀 Deployment
 
-This portfolio is deployed using Firebase Hosting.
+The portfolio is deployed using **Firebase Hosting**.
 
-To deploy, configure the Firebase CLI, authenticate with your account, and run:
+The Firebase Hosting configuration uses `build/client` as its public directory and includes a fallback rewrite for client-side routing.
+
+To deploy the portfolio:
 
 ```bash
 firebase deploy --only hosting:portfolio
 ```
 
-The Firebase Hosting target must be configured in your project.
+Make sure the Firebase CLI is installed and authenticated, and that the `portfolio` hosting target is configured.
+
+### Environment Variables
+
+The contact form and Google reCAPTCHA require the following Vite environment variables:
+
+```env
+VITE_EMAILJS_SERVICE_ID=
+VITE_EMAILJS_TEMPLATE_ID=
+VITE_EMAILJS_PUBLIC_KEY=
+VITE_RECAPTCHA_SITE_KEY=
+```
+
+Create a `.env` file in the project root and provide the corresponding configuration values.
+
+Do not commit private credentials or environment files to the repository.
 
 ## 👨‍💻 About Me
 
-I'm **Mohammed Salloum**, a Junior Frontend Developer focused on building modern, responsive, and user-friendly web applications.
+I'm **Mohammed Salloum**, a Frontend Developer interested in building modern, responsive, and accessible web applications.
 
-My main interests include React, TypeScript, JavaScript, responsive design, and creating accessible user experiences.
+My primary technologies include React, TypeScript, and JavaScript. I enjoy developing interactive user interfaces, implementing multilingual experiences, integrating APIs, and improving application usability.
 
-I'm continuously developing my skills and looking forward to contributing to a professional development team.
+I'm continuously developing my technical skills and looking forward to contributing to a professional development team.
 
 ## 📬 Contact
 
-- **Email:** [mohammed.e.salloum@gmail.com](mailto:mohammed.e.salloum@gmail.com)
+- **Portfolio:** [mohammedsalloum.web.app](https://mohammedsalloum.web.app)
 - **GitHub:** [mohammed-salloum](https://github.com/mohammed-salloum)
 - **LinkedIn:** [mohammed-salloum-dev](https://www.linkedin.com/in/mohammed-salloum-dev/)
-- **Portfolio:** [mohammedsalloum.web.app](https://mohammedsalloum.web.app)
+- **Email:** [mohammed.e.salloum@gmail.com](mailto:mohammed.e.salloum@gmail.com)
 
 ## 📄 License
 

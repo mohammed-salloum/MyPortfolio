@@ -1,7 +1,8 @@
-
+@import './styles/fonts.css';
 @import './styles/variables.css';
 @import './styles/themes.css';
 @import './styles/accessibility.css';
+@import './styles/layout.css';
 
 /* =========================
    Global Reset
@@ -23,6 +24,8 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: var(--header-height);
   font-size: var(--user-font-size);
+  text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
@@ -80,6 +83,53 @@ video,
 svg {
   display: block;
   max-width: 100%;
+}
+
+
+/* =========================
+   Directional Arrows
+========================= */
+
+/* Base */
+.directional-arrow {
+  display: inline-flex;
+
+  transition:
+    transform var(--transition-base),
+    opacity var(--transition-base);
+}
+
+/* RTL Direction */
+:dir(rtl) .directional-arrow {
+  transform: scaleX(-1);
+}
+
+/* Horizontal Arrow - LTR */
+:dir(ltr)
+  :is(a, button):is(:hover, :focus-visible, .active)
+  .directional-arrow.is-interactive:not(.directional-arrow-diagonal) {
+  transform: translateX(3px);
+}
+
+/* Horizontal Arrow - RTL */
+:dir(rtl)
+  :is(a, button):is(:hover, :focus-visible, .active)
+  .directional-arrow.is-interactive:not(.directional-arrow-diagonal) {
+  transform: translateX(-3px) scaleX(-1);
+}
+
+/* Diagonal Arrow - LTR */
+:dir(ltr)
+  :is(a, button):is(:hover, :focus-visible, .active)
+  .directional-arrow.is-interactive.directional-arrow-diagonal {
+  transform: translate(2px, -2px);
+}
+
+/* Diagonal Arrow - RTL */
+:dir(rtl)
+  :is(a, button):is(:hover, :focus-visible, .active)
+  .directional-arrow.is-interactive.directional-arrow-diagonal {
+  transform: translate(-2px, -2px) scaleX(-1);
 }
 
 /* =========================

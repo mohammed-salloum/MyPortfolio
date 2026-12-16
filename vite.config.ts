@@ -1,11 +1,42 @@
 
-import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
+import { reactRouter } from '@react-router/dev/vite'
+import { defineConfig, type Plugin } from 'vite'
 
-// https://vite.dev/config/
-export default defineConfig({
-  plugins: [react()],
-  server: {
-    open: true // Automatically open the browser when running npm run dev
+function previewLocaleIndex(): Plugin {
+  return {
+    name: 'preview-locale-index',
+    configurePreviewServer(server) {
+      server.middlewares.use((req, _res, next) => {
+        const url = req.url
+
+        if (!url || req.method !== 'GET') {
+          next()
+          return
+        }
+
+        const [pathname, search] = url.split('?')
+
+        const match = pathname.match(
+          /^\/(en|ar|de)(?:\/(about|contact))?$/
+        )
+
+        if (match) {
+          req.url = `${pathname}/index.html${search ? `?${search}` : ''}`
+        }
+
+        next()
+      })
+    },
   }
+}
+
+export default defineConfig({
+  plugins: [
+    reactRouter(),
+    previewLocaleIndex(),
+  ],
+
+  server: {
+    open: true,
+  },
 })

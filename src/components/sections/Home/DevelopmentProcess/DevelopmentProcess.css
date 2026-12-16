@@ -1,0 +1,464 @@
+
+/* =========================
+   Development Process
+========================= */
+
+.development-process {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0;
+  background-color: var(--bg-primary);
+}
+
+/* =========================
+   Section Heading
+========================= */
+
+.development-process-heading {
+  max-width: 700px;
+  margin: 0 auto clamp(44px, 6vw, 68px);
+  text-align: center;
+}
+
+.development-process-heading .section-subtitle {
+  display: inline-block;
+  margin-bottom: 14px;
+  color: var(--color-primary);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.development-process-heading h2 {
+  margin: 0 0 16px;
+  color: var(--text-primary);
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 750;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.development-process-title-accent {
+  color: var(--color-primary);
+}
+
+.development-process-heading p {
+  max-width: 620px;
+  margin: 0 auto;
+  color: var(--text-secondary);
+  font-size: 15px;
+  line-height: 1.85;
+}
+
+/* =========================
+   Timeline
+========================= */
+
+.development-process-timeline {
+  position: relative;
+  padding-top: 24px;
+}
+
+.development-process-track {
+  position: absolute;
+  z-index: 0;
+  top: 49px;
+  inset-inline: 10%;
+  height: 2px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--border-color);
+}
+
+.development-process-track-progress {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: var(--timeline-progress, 0%);
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-primary);
+  transition: width 0.65s ease;
+}
+
+.development-process-steps {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 40px);
+}
+
+.development-process-step {
+  min-width: 0;
+  text-align: center;
+}
+
+/* =========================
+   Step Marker
+========================= */
+
+.development-process-step-marker {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 25px;
+}
+
+.development-process-step-number {
+  position: absolute;
+  top: -23px;
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  transition: color var(--transition-base);
+}
+
+.development-process-step-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 1px solid var(--border-color);
+  border-radius: 50%;
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-size: 19px;
+  transition:
+    color var(--transition-base),
+    border-color var(--transition-base),
+    background-color var(--transition-base),
+    box-shadow var(--transition-base),
+    transform var(--transition-base);
+}
+
+/* =========================
+   Step Availability Pulse
+========================= */
+
+@keyframes development-process-availability-pulse {
+  0% {
+    box-shadow: 0 0 0 0
+      rgba(var(--user-accent-rgb), 0.65);
+  }
+
+  70% {
+    box-shadow: 0 0 0 24px
+      rgba(var(--user-accent-rgb), 0);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0
+      rgba(var(--user-accent-rgb), 0);
+  }
+}
+
+/* =========================
+   Active & Completed Steps
+========================= */
+
+.development-process-step.is-active
+.development-process-step-icon {
+  border-color: var(--color-primary);
+  background: color-mix(
+    in srgb,
+    var(--color-primary) 12%,
+    var(--bg-surface)
+  );
+  color: var(--color-primary);
+  box-shadow:
+    0 0 0 4px
+    color-mix(
+      in srgb,
+      var(--color-primary) 9%,
+      transparent
+    ),
+    0 0 18px
+    color-mix(
+      in srgb,
+      var(--color-primary) 18%,
+      transparent
+    );
+  transform: translateY(-2px);
+
+  animation:
+    development-process-availability-pulse
+    900ms
+    ease-out
+    3;
+}
+
+.development-process-step.is-completed
+.development-process-step-icon {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.development-process-step.is-active
+.development-process-step-number,
+.development-process-step.is-completed
+.development-process-step-number {
+  color: var(--color-primary);
+}
+
+/* =========================
+   Step Content
+========================= */
+
+.development-process-step-content h3 {
+  margin: 0 0 12px;
+  color: var(--text-primary);
+  font-size: clamp(14px, 1.5vw, 17px);
+  font-weight: 650;
+  line-height: 1.5;
+  transition: color var(--transition-base);
+}
+
+.development-process-step-content p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.development-process-step.is-active
+.development-process-step-content h3,
+.development-process-step.is-completed
+.development-process-step-content h3 {
+  color: var(--color-primary);
+}
+
+/* =========================
+   Heading Scroll Reveal
+========================= */
+
+.development-process.reveal-ready
+.development-process-heading [data-reveal] {
+  opacity: 0;
+  translate: 0 18px;
+
+  transition:
+    opacity 600ms ease,
+    translate 600ms cubic-bezier(0.2, 0.65, 0.3, 1);
+
+  transition-delay: 0ms;
+  will-change: opacity, translate;
+}
+
+.development-process.reveal-ready
+.development-process-heading [data-reveal].is-visible {
+  opacity: 1;
+  translate: 0 0;
+  will-change: auto;
+}
+
+/* Introduction Stagger */
+
+.development-process-heading [data-reveal='intro-subtitle'] {
+  transition-delay: 0ms;
+}
+
+.development-process-heading [data-reveal='intro-title'] {
+  transition-delay: 100ms;
+}
+
+.development-process-heading [data-reveal='intro-description'] {
+  transition-delay: 200ms;
+}
+
+/* =========================
+   Tablet
+========================= */
+
+@media (max-width: 900px) {
+  .development-process-steps {
+    gap: 16px;
+  }
+
+  .development-process-step-content p {
+    font-size: 12px;
+  }
+}
+
+/* =========================
+   Mobile
+========================= */
+
+@media (max-width: 650px) {
+  .development-process-heading {
+    margin-bottom: 42px;
+    text-align: center;
+  }
+
+  .development-process-heading .section-subtitle {
+    margin-bottom: 9px;
+    font-size: 0.75rem;
+  }
+
+  .development-process-heading h2 {
+    font-size: clamp(1.625rem, 5vw, 2rem);
+  }
+
+  .development-process-heading p {
+    margin-inline: auto;
+    font-size: 0.8125rem;
+  }
+
+  /* Vertical Timeline */
+
+  .development-process-timeline {
+    padding: 0;
+  }
+
+  .development-process-track {
+    top: 26px;
+    bottom: auto;
+    inset-inline-start: 25px;
+    inset-inline-end: auto;
+    width: 2px;
+    height: var(--mobile-track-height, 0px);
+  }
+
+  .development-process-track-progress {
+    inset-block-start: 0;
+    inset-block-end: auto;
+    inset-inline-start: 0;
+    width: 100%;
+    height: var(--timeline-progress, 0%);
+    transition: height 0.65s ease;
+  }
+
+  .development-process-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .development-process-step {
+    display: grid;
+    grid-template-columns: 52px minmax(0, 1fr);
+    align-items: start;
+    gap: 18px;
+    text-align: start;
+  }
+
+  .development-process-step-marker {
+    margin: 0;
+  }
+
+  .development-process-step-number {
+    display: none;
+  }
+
+  .development-process-step-content {
+    padding-top: 5px;
+  }
+
+  .development-process-step-content h3 {
+    margin-bottom: 6px;
+    font-size: 15px;
+  }
+
+  .development-process-step-content p {
+    font-size: 13px;
+  }
+}
+
+/* =========================
+   Small Mobile
+========================= */
+
+@media (max-width: 576px) {
+  .development-process-heading {
+    margin-bottom: 36px;
+  }
+
+  .development-process-heading h2 {
+    font-size: 1.875rem;
+  }
+
+  .development-process-heading p {
+    font-size: 0.8rem;
+  }
+
+  .development-process-steps {
+    gap: 28px;
+  }
+
+  .development-process-step {
+    gap: 16px;
+  }
+
+  .development-process-step-content h3 {
+    font-size: 0.9375rem;
+  }
+
+  .development-process-step-content p {
+    font-size: 0.8125rem;
+  }
+}
+
+/* =========================
+   Reduced Motion
+========================= */
+
+.development-process.is-reduced-motion
+.development-process-step-icon {
+  transform: none;
+  box-shadow: none;
+  animation: none;
+}
+
+.development-process.is-reduced-motion
+.development-process-track-progress {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .development-process *,
+  .development-process *::before,
+  .development-process *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+
+  .development-process.reveal-ready
+  .development-process-heading [data-reveal] {
+    opacity: 1;
+    translate: none;
+    transition: none;
+    will-change: auto;
+  }
+}
+
+/* =========================
+   Respect User Accessibility Settings
+========================= */
+
+:root[data-reduced-motion='true']
+.development-process.reveal-ready
+.development-process-heading [data-reveal] {
+  opacity: 1;
+  translate: none;
+  transition: none;
+  will-change: auto;
+}
+
+:root[data-reduced-motion='true']
+.development-process-step-icon {
+  transition: none;
+  animation: none;
+}
+
+:root[data-reduced-motion='true']
+.development-process-track-progress {
+  transition: none;
+}

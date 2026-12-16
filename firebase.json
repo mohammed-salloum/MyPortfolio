@@ -1,7 +1,8 @@
+
 {
   "hosting": {
     "target": "portfolio",
-    "public": "dist",
+    "public": "build/client",
     "ignore": [
       "firebase.json",
       "**/.*",
@@ -10,7 +11,7 @@
     "rewrites": [
       {
         "source": "**",
-        "destination": "/index.html"
+        "destination": "/__spa-fallback.html"
       }
     ]
   }

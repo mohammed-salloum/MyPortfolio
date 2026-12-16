@@ -32,6 +32,40 @@ interface ModalProps {
 }
 
 /* =========================
+   Focusable Elements
+========================= */
+
+const FOCUSABLE_SELECTOR = [
+  'a[href]',
+  'area[href]',
+  'button:not([disabled])',
+  'input:not([disabled]):not([type="hidden"])',
+  'select:not([disabled])',
+  'textarea:not([disabled])',
+  '[tabindex]:not([tabindex="-1"])',
+  '[contenteditable="true"]',
+].join(',')
+
+function getFocusableElements(
+  container: HTMLElement,
+): HTMLElement[] {
+  return Array.from(
+    container.querySelectorAll<HTMLElement>(
+      FOCUSABLE_SELECTOR,
+    ),
+  ).filter((element) => {
+    return (
+      element.getClientRects().length > 0 &&
+      !element.matches(':disabled') &&
+      !element.closest(
+        '[inert], [aria-hidden="true"], [hidden]',
+      ) &&
+      window.getComputedStyle(element).visibility !== 'hidden'
+    )
+  })
+}
+
+/* =========================
    Modal
 ========================= */
 
@@ -46,17 +80,14 @@ function Modal({
 }: ModalProps): React.JSX.Element | null {
   const { t } = useTranslation()
 
-  // References to the dialog and its initial close control.
   const modalRef = useRef<HTMLElement>(null)
 
   const closeButtonRef = useRef<
     HTMLButtonElement | HTMLAnchorElement
   >(null)
 
-  // Keeps the latest callback available to the keyboard handler.
   const onCloseRef = useRef(onClose)
 
-  // Unique IDs connect the dialog to its accessible labels.
   const titleId = useId()
   const descriptionId = useId()
 
@@ -79,7 +110,6 @@ function Modal({
 
     if (!modal) return
 
-    // Save the current focus and scroll state before opening.
     const previouslyFocusedElement =
       document.activeElement instanceof HTMLElement
         ? document.activeElement
@@ -87,9 +117,14 @@ function Modal({
 
     const previousOverflow = document.body.style.overflow
 
-    // Prevent background scrolling and focus the close button.
     document.body.style.overflow = 'hidden'
-    closeButtonRef.current?.focus()
+
+    const initialFocus =
+      closeButtonRef.current ??
+      getFocusableElements(modal)[0] ??
+      modal
+
+    initialFocus.focus()
 
     /* =========================
        Keyboard Support
@@ -98,7 +133,6 @@ function Modal({
     const handleKeyDown = (
       event: KeyboardEvent,
     ): void => {
-      // Close the dialog when Escape is pressed.
       if (event.key === 'Escape') {
         event.preventDefault()
         onCloseRef.current()
@@ -107,34 +141,12 @@ function Modal({
 
       if (event.key !== 'Tab') return
 
-      // Collect visible, enabled elements that can receive focus.
-      const focusableElements = Array.from(
-        modal.querySelectorAll<HTMLElement>(
-          [
-            'a[href]',
-            'area[href]',
-            'button:not([disabled])',
-            'input:not([disabled])',
-            'select:not([disabled])',
-            'textarea:not([disabled])',
-            '[tabindex]:not([tabindex="-1"])',
-            '[contenteditable="true"]',
-          ].join(','),
-        ),
-      ).filter((element) => {
-        return (
-          element.getClientRects().length > 0 &&
-          !element.matches(':disabled') &&
-          !element.closest('[inert], [aria-hidden="true"]')
-        )
-      })
+      const focusableElements = getFocusableElements(modal)
 
       const firstElement = focusableElements[0]
-
       const lastElement =
         focusableElements[focusableElements.length - 1]
 
-      // Keep focus on the dialog when no other element is available.
       if (!firstElement || !lastElement) {
         event.preventDefault()
         modal.focus()
@@ -143,7 +155,6 @@ function Modal({
 
       const activeElement = document.activeElement
 
-      // Return focus to the dialog if it moves outside.
       if (!modal.contains(activeElement)) {
         event.preventDefault()
 
@@ -156,17 +167,18 @@ function Modal({
         return
       }
 
-      // Wrap focus from the first element to the last.
       if (
         event.shiftKey &&
-        activeElement === firstElement
+        (
+          activeElement === firstElement ||
+          activeElement === modal
+        )
       ) {
         event.preventDefault()
         lastElement.focus()
         return
       }
 
-      // Wrap focus from the last element to the first.
       if (
         !event.shiftKey &&
         activeElement === lastElement
@@ -176,9 +188,27 @@ function Modal({
       }
     }
 
+    /* =========================
+       Focus Containment
+    ========================= */
+
+    const handleFocusIn = (event: FocusEvent): void => {
+      if (!modal.contains(event.target as Node)) {
+        const firstElement =
+          getFocusableElements(modal)[0]
+
+        ;(firstElement ?? modal).focus()
+      }
+    }
+
     document.addEventListener(
       'keydown',
       handleKeyDown,
+    )
+
+    document.addEventListener(
+      'focusin',
+      handleFocusIn,
     )
 
     /* =========================
@@ -186,7 +216,6 @@ function Modal({
     ========================= */
 
     return () => {
-      // Restore the previous page scroll state.
       document.body.style.overflow = previousOverflow
 
       document.removeEventListener(
@@ -194,7 +223,11 @@ function Modal({
         handleKeyDown,
       )
 
-      // Return focus to the element that opened the dialog.
+      document.removeEventListener(
+        'focusin',
+        handleFocusIn,
+      )
+
       if (previouslyFocusedElement?.isConnected) {
         previouslyFocusedElement.focus()
       }
@@ -205,7 +238,6 @@ function Modal({
      Close Modal
   ========================= */
 
-  // Close only when the overlay itself is clicked.
   const handleOverlayClick = (
     event: MouseEvent<HTMLDivElement>,
   ): void => {
@@ -236,8 +268,6 @@ function Modal({
         }
         tabIndex={-1}
       >
-        {/* Dialog Header */}
-
         <header className="app-modal-header">
           <div className="app-modal-heading">
             {eyebrow && (
@@ -274,13 +304,9 @@ function Modal({
           </Button>
         </header>
 
-        {/* Dialog Content */}
-
         <div className="app-modal-body">
           {children}
         </div>
-
-        {/* Optional Dialog Footer */}
 
         {footer && (
           <footer className="app-modal-footer">

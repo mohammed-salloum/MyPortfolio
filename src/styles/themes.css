@@ -25,6 +25,8 @@
 
   /* Status Colors */
   --color-success: var(--dark-color-success);
+  --color-success-rgb: var(--dark-color-success-rgb);
+  --color-danger: var(--dark-color-danger);
 
   /* Overlay */
   --modal-overlay: var(--dark-modal-overlay);
@@ -32,32 +34,34 @@
 
 /* =========================
    Light Theme
-   Soft Professional
+   Warm Muted Professional
 ========================= */
 
 [data-theme='light'] {
   color-scheme: light;
 
   /* Backgrounds */
-  --bg-primary: #f5f7f6;
-  --bg-surface: #fafcfb;
-  --bg-card: #ffffff;
+  --bg-primary: var(--light-bg-primary);
+  --bg-surface: var(--light-bg-surface);
+  --bg-card: var(--light-bg-card);
 
   /* Text */
-  --text-primary: #26332f;
-  --text-secondary: #68756f;
+  --text-primary: var(--light-text-primary);
+  --text-secondary: var(--light-text-secondary);
   --text-on-primary: #ffffff;
 
   /* Borders */
-  --border-color: #e3eae6;
+  --border-color: var(--light-border-color);
 
   /* Brand Colors */
   --color-primary: var(--user-accent-color);
   --color-primary-hover: var(--user-accent-color);
 
   /* Status Colors */
-  --color-success: #21865b;
+  --color-success: var(--light-color-success);
+  --color-success-rgb: var(--light-color-success-rgb);
+  --color-danger: var(--light-color-danger);
 
   /* Overlay */
-  --modal-overlay: rgba(25, 40, 34, 0.45);
+  --modal-overlay: var(--light-modal-overlay);
 }

@@ -66,6 +66,8 @@ function LanguageSwitcher(): React.JSX.Element {
   const containerRef = useRef<HTMLDivElement>(null)
   const triggerRef = useRef<HTMLButtonElement>(null)
 
+  const isChangingLocaleRef = useRef(false)
+
   const dropdownId = useId()
   const titleId = useId()
 
@@ -185,14 +187,21 @@ function LanguageSwitcher(): React.JSX.Element {
   ========================= */
 
   // Navigate to the equivalent route using the selected language.
-  const handleLanguageChange = (
+  const handleLanguageChange = async (
     newLocale: Locale,
-  ): void => {
+  ): Promise<void> => {
+    if (isChangingLocaleRef.current) return
+
     if (newLocale === currentLocale) {
       closeDropdown()
       triggerRef.current?.focus()
       return
     }
+
+    isChangingLocaleRef.current = true
+
+    // Capture the exact current scroll position.
+    const currentScrollY = window.scrollY
 
     // Remove the current locale prefix from the pathname.
     const pathWithoutLocale = location.pathname.replace(
@@ -206,12 +215,41 @@ function LanguageSwitcher(): React.JSX.Element {
     // Close the dropdown before navigating.
     closeDropdown()
 
-    // Preserve query parameters and the current URL hash.
-    navigate({
-      pathname: newPath,
-      search: location.search,
-      hash: location.hash,
-    })
+    try {
+      // Load Cairo before switching to Arabic when required.
+      const shouldLoadCairo =
+        newLocale === 'ar' &&
+        (
+          preferences.fontFamily === 'auto' ||
+          preferences.fontFamily === 'Cairo'
+        )
+
+      if (shouldLoadCairo) {
+        await document.fonts.load(
+          '400 16px "Cairo"',
+          'العربية',
+        )
+      }
+    } catch {
+      // Continue navigation if the font cannot be loaded.
+    }
+
+    // Preserve query parameters, URL hash, and scroll position.
+    navigate(
+      {
+        pathname: newPath,
+        search: location.search,
+        hash: location.hash,
+      },
+      {
+        state: {
+          preserveScroll: true,
+          scrollY: currentScrollY,
+        },
+      },
+    )
+
+    isChangingLocaleRef.current = false
   }
 
   /* =========================
@@ -289,7 +327,7 @@ function LanguageSwitcher(): React.JSX.Element {
                 }`}
                 aria-pressed={isSelected}
                 onClick={() => {
-                  handleLanguageChange(language.code)
+                  void handleLanguageChange(language.code)
                 }}
               >
                 <span className="language-option-code">

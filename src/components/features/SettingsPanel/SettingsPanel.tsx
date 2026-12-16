@@ -2,6 +2,7 @@
 import {
   useCallback,
   useEffect,
+  useId,
   useRef,
   useState,
   type CSSProperties,
@@ -66,11 +67,77 @@ const themeOptions: {
 ]
 
 /* =========================
+   Font Options
+========================= */
+
+const fontOptions: {
+  value: FontFamily
+  translationKey?: string
+  label?: string
+}[] = [
+  {
+    value: 'auto',
+    translationKey: 'font.auto',
+  },
+  {
+    value: 'Inter',
+    label: 'Inter',
+  },
+  {
+    value: 'Cairo',
+    label: 'Cairo',
+  },
+  {
+    value: 'system',
+    translationKey: 'font.system',
+  },
+]
+
+/* =========================
+   Focus Management
+========================= */
+
+const FOCUSABLE_SELECTOR = [
+  'button:not(:disabled)',
+  'a[href]',
+  'input:not(:disabled):not([type="hidden"])',
+  'select:not(:disabled)',
+  'textarea:not(:disabled)',
+  '[tabindex]:not([tabindex="-1"])',
+  '[contenteditable="true"]',
+].join(',')
+
+function getFocusableElements(
+  container: HTMLElement,
+): HTMLElement[] {
+  return Array.from(
+    container.querySelectorAll<HTMLElement>(
+      FOCUSABLE_SELECTOR,
+    ),
+  ).filter((element) => {
+    const style = window.getComputedStyle(element)
+
+    return (
+      element.getClientRects().length > 0 &&
+      style.visibility !== 'hidden' &&
+      style.display !== 'none' &&
+      !element.matches(':disabled') &&
+      !element.closest(
+        '[hidden], [inert], [aria-hidden="true"]',
+      )
+    )
+  })
+}
+
+/* =========================
    Settings Panel
 ========================= */
 
 function SettingsPanel(): React.JSX.Element {
   const [isOpen, setIsOpen] = useState(false)
+
+  const [isFontDropdownOpen, setIsFontDropdownOpen] =
+    useState(false)
 
   const { t } = useTranslation()
 
@@ -91,6 +158,18 @@ function SettingsPanel(): React.JSX.Element {
     HTMLButtonElement | HTMLAnchorElement
   >(null)
 
+  const fontDropdownRef = useRef<HTMLDivElement>(null)
+
+  const fontTriggerRef = useRef<
+    HTMLButtonElement | HTMLAnchorElement
+  >(null)
+
+  const fontOptionRefs = useRef<
+    Array<HTMLButtonElement | HTMLAnchorElement | null>
+  >([])
+
+  const fontDropdownId = useId()
+
   // Tracks whether the panel was opened to restore focus after closing.
   const wasOpenRef = useRef(false)
 
@@ -100,10 +179,23 @@ function SettingsPanel(): React.JSX.Element {
 
   const openPanel = useCallback(() => {
     setIsOpen(true)
+
+    window.dispatchEvent(
+      new CustomEvent('settings-panel-change', {
+        detail: true,
+      }),
+    )
   }, [])
 
   const closePanel = useCallback(() => {
+    setIsFontDropdownOpen(false)
     setIsOpen(false)
+
+    window.dispatchEvent(
+      new CustomEvent('settings-panel-change', {
+        detail: false,
+      }),
+    )
   }, [])
 
   /* =========================
@@ -116,9 +208,12 @@ function SettingsPanel(): React.JSX.Element {
       return
     }
 
-    // Return focus to the trigger after the dialog closes.
+    // Return focus to the trigger without changing page scroll.
     if (wasOpenRef.current) {
-      triggerRef.current?.focus()
+      triggerRef.current?.focus({
+        preventScroll: true,
+      })
+
       wasOpenRef.current = false
     }
   }, [isOpen])
@@ -130,15 +225,33 @@ function SettingsPanel(): React.JSX.Element {
   useEffect(() => {
     if (!isOpen) return
 
+    const panel = panelRef.current
+
+    if (!panel) return
+
     // Preserve the current body overflow before locking page scrolling.
     const previousOverflow = document.body.style.overflow
 
     document.body.style.overflow = 'hidden'
 
-    // Move focus into the dialog after it becomes visible.
+    // Move focus into the dialog after it has been rendered.
     const animationFrame = requestAnimationFrame(() => {
-      closeRef.current?.focus()
+      const focusableElements = getFocusableElements(panel)
+
+      const initialFocus =
+        closeRef.current &&
+        focusableElements.includes(closeRef.current)
+          ? closeRef.current
+          : focusableElements[0] ?? panel
+
+      initialFocus.focus({
+        preventScroll: true,
+      })
     })
+
+    /* =========================
+       Keyboard Navigation
+    ========================= */
 
     const handleKeyDown = (event: KeyboardEvent) => {
       // Close the dialog when Escape is pressed.
@@ -150,65 +263,92 @@ function SettingsPanel(): React.JSX.Element {
 
       if (event.key !== 'Tab') return
 
-      const panel = panelRef.current
+      const focusableElements = getFocusableElements(panel)
 
-      if (!panel) return
+      // Keep focus on the dialog if no focusable elements exist.
+      if (!focusableElements.length) {
+        event.preventDefault()
 
-      // Collect all potentially focusable elements inside the dialog.
-      const focusableElements =
-        panel.querySelectorAll<HTMLElement>(
-          [
-            'button:not(:disabled)',
-            'a[href]',
-            'input:not(:disabled)',
-            'select:not(:disabled)',
-            'textarea:not(:disabled)',
-            '[tabindex]:not([tabindex="-1"])',
-          ].join(','),
-        )
+        panel.focus({
+          preventScroll: true,
+        })
 
-      // Exclude hidden, disabled, or inaccessible elements.
-      const visibleElements = Array.from(
-        focusableElements,
-      ).filter(
-        (element) =>
-          element.getClientRects().length > 0 &&
-          !element.matches(':disabled') &&
-          !element.closest('[inert], [aria-hidden="true"]'),
-      )
+        return
+      }
 
-      if (!visibleElements.length) return
-
-      const firstElement = visibleElements[0]
+      const firstElement = focusableElements[0]
 
       const lastElement =
-        visibleElements[visibleElements.length - 1]
+        focusableElements[focusableElements.length - 1]
 
       const activeElement =
         document.activeElement as HTMLElement | null
 
       const activeIndex = activeElement
-        ? visibleElements.indexOf(activeElement)
+        ? focusableElements.indexOf(activeElement)
         : -1
 
-      // Keep keyboard focus inside the dialog.
-      if (event.shiftKey && activeIndex <= 0) {
-        event.preventDefault()
-        lastElement.focus()
-      } else if (
-        !event.shiftKey &&
-        activeIndex === visibleElements.length - 1
+      // Wrap focus to the last element when navigating backwards.
+      if (
+        event.shiftKey &&
+        (activeIndex <= 0 || !panel.contains(activeElement))
       ) {
         event.preventDefault()
-        firstElement.focus()
-      } else if (!event.shiftKey && activeIndex === -1) {
-        // Return focus to the first element if it moves outside the dialog.
+
+        lastElement.focus({
+          preventScroll: true,
+        })
+
+        return
+      }
+
+      // Wrap focus to the first element when navigating forwards.
+      if (
+        !event.shiftKey &&
+        (
+          activeIndex === focusableElements.length - 1 ||
+          activeIndex === -1
+        )
+      ) {
         event.preventDefault()
-        firstElement.focus()
+
+        firstElement.focus({
+          preventScroll: true,
+        })
       }
     }
 
+    /* =========================
+       Focus Containment
+    ========================= */
+
+    const handleFocusIn = (event: FocusEvent) => {
+      const target = event.target
+
+      // Allow focus to move freely inside the dialog.
+      if (
+        target instanceof Node &&
+        panel.contains(target)
+      ) {
+        return
+      }
+
+      // Redirect focus back inside if it moves outside the dialog.
+      const focusableElements = getFocusableElements(panel)
+
+      const focusTarget =
+        closeRef.current &&
+        focusableElements.includes(closeRef.current)
+          ? closeRef.current
+          : focusableElements[0] ?? panel
+
+      focusTarget.focus({
+        preventScroll: true,
+      })
+    }
+
     document.addEventListener('keydown', handleKeyDown)
+    document.addEventListener('focusin', handleFocusIn)
 
     return () => {
       // Cancel pending focus and restore the previous page scroll state.
@@ -220,8 +360,129 @@ function SettingsPanel(): React.JSX.Element {
         'keydown',
         handleKeyDown,
       )
+
+      document.removeEventListener(
+        'focusin',
+        handleFocusIn,
+      )
     }
   }, [isOpen, closePanel])
+
+  /* =========================
+     Font Dropdown
+  ========================= */
+
+  const closeFontDropdown = useCallback(
+    (restoreFocus = false) => {
+      setIsFontDropdownOpen(false)
+
+      if (restoreFocus) {
+        fontTriggerRef.current?.focus({
+          preventScroll: true,
+        })
+      }
+    },
+    [],
+  )
+
+  // Close the font dropdown when clicking outside it.
+  useEffect(() => {
+    if (!isFontDropdownOpen) return
+
+    const handleOutsideClick = (
+      event: PointerEvent,
+    ) => {
+      const target = event.target
+
+      if (
+        target instanceof Node &&
+        fontDropdownRef.current &&
+        !fontDropdownRef.current.contains(target)
+      ) {
+        closeFontDropdown()
+      }
+    }
+
+    document.addEventListener(
+      'pointerdown',
+      handleOutsideClick,
+    )
+
+    return () => {
+      document.removeEventListener(
+        'pointerdown',
+        handleOutsideClick,
+      )
+    }
+  }, [isFontDropdownOpen, closeFontDropdown])
+
+  const handleFontDropdownKeyDown = (
+    event: React.KeyboardEvent<HTMLDivElement>,
+  ) => {
+    const currentIndex = fontOptionRefs.current.findIndex(
+      (option) => option === document.activeElement,
+    )
+
+    let nextIndex = currentIndex
+
+    switch (event.key) {
+      case 'ArrowDown':
+        event.preventDefault()
+        nextIndex =
+          currentIndex < 0
+            ? 0
+            : (currentIndex + 1) % fontOptions.length
+        break
+
+      case 'ArrowUp':
+        event.preventDefault()
+        nextIndex =
+          currentIndex < 0
+            ? fontOptions.length - 1
+            : (currentIndex - 1 + fontOptions.length) %
+              fontOptions.length
+        break
+
+      case 'Home':
+        event.preventDefault()
+        nextIndex = 0
+        break
+
+      case 'End':
+        event.preventDefault()
+        nextIndex = fontOptions.length - 1
+        break
+
+      case 'Escape':
+        event.preventDefault()
+        event.stopPropagation()
+        closeFontDropdown(true)
+        return
+
+      default:
+        return
+    }
+
+    fontOptionRefs.current[nextIndex]?.focus({
+      preventScroll: true,
+    })
+  }
+
+  const handleFontFamilyChange = (
+    fontFamily: FontFamily,
+  ) => {
+    updatePreference('fontFamily', fontFamily)
+    closeFontDropdown(true)
+  }
+
+  const selectedFont =
+    fontOptions.find(
+      (option) => option.value === preferences.fontFamily,
+    ) ?? fontOptions[0]
+
+  const selectedFontLabel = selectedFont.translationKey
+    ? t(selectedFont.translationKey)
+    : selectedFont.label
 
   /* =========================
      Font Size
@@ -241,18 +502,6 @@ function SettingsPanel(): React.JSX.Element {
     )
 
     updatePreference('fontSize', fontSize)
-  }
-
-  /* =========================
-     Font Family
-  ========================= */
-
-  const handleFontFamilyChange = (
-    event: React.ChangeEvent<HTMLSelectElement>,
-  ) => {
-    const fontFamily = event.target.value as FontFamily
-
-    updatePreference('fontFamily', fontFamily)
   }
 
   /* =========================
@@ -293,6 +542,7 @@ function SettingsPanel(): React.JSX.Element {
       <aside
         ref={panelRef}
         id="settings-panel"
+        tabIndex={-1}
         className={`settings-panel ${isOpen ? 'open' : ''}`}
         role="dialog"
         aria-modal={isOpen ? true : undefined}
@@ -478,23 +728,86 @@ function SettingsPanel(): React.JSX.Element {
                 </small>
               </div>
 
-              <select
-                className="settings-select"
-                value={preferences.fontFamily}
-                onChange={handleFontFamilyChange}
-                aria-label={t('settings.fontFamily')}
+              <div
+                ref={fontDropdownRef}
+                className="settings-font-dropdown"
+                onKeyDown={handleFontDropdownKeyDown}
               >
-                <option value="auto">
-                  {t('font.auto')}
-                </option>
+                <Button
+                  ref={fontTriggerRef}
+                  type="button"
+                  variant="custom"
+                  size="custom"
+                  className={`settings-select-trigger ${
+                    isFontDropdownOpen ? 'active' : ''
+                  }`}
+                  onClick={() =>
+                    setIsFontDropdownOpen((previous) => !previous)
+                  }
+                  aria-label={t('settings.fontFamily')}
+                  aria-haspopup="listbox"
+                  aria-expanded={isFontDropdownOpen}
+                  aria-controls={fontDropdownId}
+                >
+                  <span>{selectedFontLabel}</span>
 
-                <option value="Inter">Inter</option>
-                <option value="Cairo">Cairo</option>
+                  <i
+                    className={`bi bi-chevron-down settings-select-chevron ${
+                      isFontDropdownOpen ? 'rotated' : ''
+                    }`}
+                    aria-hidden="true"
+                  />
+                </Button>
 
-                <option value="system">
-                  {t('font.system')}
-                </option>
-              </select>
+                {isFontDropdownOpen && (
+                  <div
+                    id={fontDropdownId}
+                    className="settings-font-options"
+                    role="listbox"
+                    aria-label={t('settings.fontFamily')}
+                  >
+                    {fontOptions.map((option, index) => {
+                      const isSelected =
+                        preferences.fontFamily === option.value
+
+                      const optionLabel = option.translationKey
+                        ? t(option.translationKey)
+                        : option.label
+
+                      return (
+                        <Button
+                          key={option.value}
+                          ref={(element) => {
+                            fontOptionRefs.current[index] = element
+                          }}
+                          type="button"
+                          variant="custom"
+                          size="custom"
+                          className={`settings-font-option ${
+                            isSelected ? 'selected' : ''
+                          }`}
+                          role="option"
+                          aria-selected={isSelected}
+                          onClick={() =>
+                            handleFontFamilyChange(option.value)
+                          }
+                        >
+                          <span className="settings-font-option-label">
+                            {optionLabel}
+                          </span>
+
+                          {isSelected && (
+                            <i
+                              className="bi bi-check2 settings-font-check"
+                              aria-hidden="true"
+                            />
+                          )}
+                        </Button>
+                      )
+                    })}
+                  </div>
+                )}
+              </div>
             </div>
 
             {/* Font Size Selection */}

@@ -1,18 +1,15 @@
 
-import { useEffect, useRef } from 'react'
+import { useLayoutEffect, useRef } from 'react'
+
 import {
   useLocation,
   useNavigationType,
-} from 'react-router-dom'
+} from 'react-router'
 
 /* =========================
    Scroll Helpers
 ========================= */
 
-/**
- * Decodes a URL hash safely.
- * Returns the original value if decoding fails.
- */
 function getSectionId(hash: string): string {
   const sectionId = hash.slice(1)
 
@@ -23,9 +20,6 @@ function getSectionId(hash: string): string {
   }
 }
 
-/**
- * Checks whether smooth scrolling is allowed.
- */
 function canUseSmoothScroll(): boolean {
   const prefersReducedMotion = window.matchMedia(
     '(prefers-reduced-motion: reduce)',
@@ -37,62 +31,104 @@ function canUseSmoothScroll(): boolean {
   return !prefersReducedMotion && !userReducedMotion
 }
 
-/**
- * Scrolls to the requested target using the selected behavior.
- */
 function scrollToTarget(
   hash: string,
   behavior: ScrollBehavior,
-): void {
-  if (hash) {
-    const sectionId = getSectionId(hash)
+): boolean {
+  if (!hash || getSectionId(hash) === 'home') {
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: 'instant',
+    })
 
-    // The home section represents the top of the page.
-    if (sectionId === 'home') {
-      window.scrollTo({
-        top: 0,
-        left: 0,
-        behavior: 'instant',
-      })
-
-      return
-    }
-
-    const section = document.getElementById(sectionId)
-
-    if (section) {
-      section.scrollIntoView({
-        behavior,
-        block: 'start',
-      })
-
-      return
-    }
+    return true
   }
 
-  // Start at the top when no valid section target exists.
-  window.scrollTo({
-    top: 0,
-    left: 0,
-    behavior: 'instant',
+  const section = document.getElementById(
+    getSectionId(hash),
+  )
+
+  if (!section) return false
+
+  section.scrollIntoView({
+    behavior,
+    block: 'start',
   })
+
+  return true
 }
 
 /* =========================
-   Scroll Manager Hook
+   Scroll Manager
 ========================= */
 
 function useScrollManager(): void {
-  const { pathname, hash, key } = useLocation()
+  const {
+    pathname,
+    hash,
+    key,
+    state,
+  } = useLocation()
+
   const navigationType = useNavigationType()
+
+  const initialLocationRef = useRef({
+    pathname,
+    hash,
+    key,
+  })
 
   const previousLocationRef = useRef({
     pathname,
     hash,
   })
 
-  useEffect(() => {
+  useLayoutEffect(() => {
+    const initialLocation = initialLocationRef.current
+
+    // Let the browser handle the initial document hash navigation.
+    // This prevents React from scrolling after the page has appeared.
+    if (
+      initialLocation.pathname === pathname &&
+      initialLocation.hash === hash &&
+      initialLocation.key === key
+    ) {
+      return
+    }
+
     const previousLocation = previousLocationRef.current
+
+    previousLocationRef.current = {
+      pathname,
+      hash,
+    }
+
+    // Restore the exact scroll position when switching languages.
+    if (
+      state &&
+      typeof state === 'object' &&
+      'preserveScroll' in state &&
+      state.preserveScroll === true
+    ) {
+      if (
+        'scrollY' in state &&
+        typeof state.scrollY === 'number'
+      ) {
+        window.scrollTo({
+          top: state.scrollY,
+          left: 0,
+          behavior: 'instant',
+        })
+      }
+
+      return
+    }
+
+    // Preserve the browser's native scroll restoration on Back/Forward.
+    if (navigationType === 'POP') {
+      return
+    }
 
     const isSamePageHashNavigation =
       previousLocation.pathname === pathname &&
@@ -106,25 +142,37 @@ function useScrollManager(): void {
         ? 'smooth'
         : 'instant'
 
-    previousLocationRef.current = {
-      pathname,
-      hash,
+    let animationFrameId = 0
+    let attempts = 0
+
+    const maxAttempts = 120
+
+    const restoreScroll = (): void => {
+      const restored = scrollToTarget(hash, behavior)
+
+      if (restored) return
+
+      attempts += 1
+
+      if (attempts >= maxAttempts) return
+
+      animationFrameId = requestAnimationFrame(restoreScroll)
     }
 
-    let firstFrame = 0
-    let secondFrame = 0
-
-    firstFrame = requestAnimationFrame(() => {
-      secondFrame = requestAnimationFrame(() => {
-        scrollToTarget(hash, behavior)
-      })
-    })
+    restoreScroll()
 
     return () => {
-      cancelAnimationFrame(firstFrame)
-      cancelAnimationFrame(secondFrame)
+      if (animationFrameId) {
+        cancelAnimationFrame(animationFrameId)
+      }
     }
-  }, [pathname, hash, key, navigationType])
+  }, [
+    pathname,
+    hash,
+    key,
+    navigationType,
+    state,
+  ])
 }
 
 export default useScrollManager

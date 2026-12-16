@@ -18,12 +18,18 @@ export type ProjectCategory =
 // Supported project statuses.
 export type ProjectStatus = 'live'
 
+// Available project types.
+export type ProjectType =
+  | 'personal'
+  | 'companyTask'
+
 // Project data structure.
 export interface Project {
   id: ProjectId
   image: string
   category: ProjectCategory
   status: ProjectStatus
+  type: ProjectType
   technologies: readonly string[]
   highlightsCount: number
   liveUrl: string
@@ -41,6 +47,7 @@ export const projects = [
     image: '/projects/dentflow.png',
     category: 'clinic',
     status: 'live',
+    type: 'companyTask',
     technologies: [
       'React',
       'TypeScript',
@@ -61,6 +68,7 @@ export const projects = [
     image: '/projects/thefund.png',
     category: 'platform',
     status: 'live',
+    type: 'companyTask',
     technologies: [
       'React',
       'TypeScript',
@@ -81,6 +89,7 @@ export const projects = [
     image: '/projects/mobiplaystore.png',
     category: 'ecommerce',
     status: 'live',
+    type: 'personal',
     technologies: [
       'React',
       'TypeScript',

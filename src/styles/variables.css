@@ -4,6 +4,7 @@
   ========================= */
 
   --user-accent-color: #16dcd2;
+  --user-accent-rgb: 22, 220, 210;
 
   /* =========================
      Dark Theme
@@ -20,31 +21,37 @@
 
   /* =========================
      Light Theme
-     Soft Professional
+     Warm Muted Professional
   ========================= */
 
-  --light-bg-primary: #f5f7f6;
-  --light-bg-surface: #fafcfb;
-  --light-bg-card: #ffffff;
+  --light-bg-primary: #eae9e3;
+  --light-bg-surface: #f1f0eb;
+  --light-bg-card: #f8f7f2;
 
-  --light-text-primary: #26332f;
-  --light-text-secondary: #68756f;
+  --light-text-primary: #303a35;
+  --light-text-secondary: #68736d;
 
-  --light-border-color: #e3eae6;
+  --light-border-color: #deded5;
 
   /* =========================
      Status Colors
   ========================= */
 
   --dark-color-success: #4ade80;
-  --light-color-success: #21865b;
+  --light-color-success: #247a55;
+
+  --dark-color-success-rgb: 74, 222, 128;
+  --light-color-success-rgb: 36, 122, 85;
+
+  --dark-color-danger: #f87171;
+  --light-color-danger: #c24141;
 
   /* =========================
      Overlay
   ========================= */
 
   --dark-modal-overlay: rgb(2 6 23 / 75%);
-  --light-modal-overlay: rgb(25 40 34 / 45%);
+  --light-modal-overlay: rgb(32 39 35 / 48%);
 
   /* =========================
      Typography

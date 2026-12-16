@@ -1,9 +1,11 @@
-import Hero from '../../components/sections/Hero/Hero'
-import AboutPreview from '../../components/sections/AboutPreview/AboutPreview'
-import Skills from '../../components/sections/Skills/Skills'
-import Services from '../../components/sections/Services/Services'
-import Projects from '../../components/sections/Projects/Projects'
-import ContactCTA from '../../components/sections/ContactCTA/ContactCTA'
+import Hero from '../../components/sections/Home/Hero/Hero'
+import AboutPreview from '../../components/sections/Home/AboutPreview/AboutPreview'
+import DevelopmentProcess from '../../components/sections/Home/DevelopmentProcess/DevelopmentProcess'
+import Skills from '../../components/sections/Home/Skills/Skills'
+import Services from '../../components/sections/Home/Services/Services'
+import Projects from '../../components/sections/Home/Projects/Projects'
+import ByTheNumbers from '../../components/sections/Home/ByTheNumbers/ByTheNumbers'
+import ContactCTA from '../../components/sections/Home/ContactCTA/ContactCTA'
 
 import './Home.css'
 
@@ -12,9 +14,11 @@ function Home(): React.JSX.Element {
     <main className="home" id="home">
       <Hero />
       <AboutPreview />
+      <DevelopmentProcess />
       <Skills />
       <Services />
       <Projects />
+      <ByTheNumbers />
       <ContactCTA />
     </main>
   )

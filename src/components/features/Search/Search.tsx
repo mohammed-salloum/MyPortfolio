@@ -43,6 +43,50 @@ const categoryLabels: Record<SearchCategory, string> = {
 }
 
 /* =========================
+   Focus Management
+========================= */
+
+const FOCUSABLE_SELECTOR = [
+  'a[href]',
+  'area[href]',
+  'input:not([type="hidden"]):not([disabled])',
+  'select:not([disabled])',
+  'textarea:not([disabled])',
+  'button:not([disabled])',
+  'iframe',
+  'object',
+  'embed',
+  '[contenteditable="true"]',
+  '[tabindex]:not([tabindex="-1"])',
+].join(', ')
+
+/**
+ * Returns visible, enabled, and accessible focusable elements.
+ */
+function getFocusableElements(
+  container: HTMLElement,
+): HTMLElement[] {
+  return Array.from(
+    container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR),
+  ).filter((element) => {
+    const isHidden =
+      element.hidden ||
+      element.getAttribute('aria-hidden') === 'true' ||
+      element.closest('[inert], [aria-hidden="true"]') !== null
+
+    const isDisabled =
+      element.matches(':disabled') ||
+      element.getAttribute('aria-disabled') === 'true'
+
+    const isInvisible =
+      element.getClientRects().length === 0 ||
+      window.getComputedStyle(element).visibility === 'hidden'
+
+    return !isHidden && !isDisabled && !isInvisible
+  })
+}
+
+/* =========================
    Component
 ========================= */
 
@@ -80,6 +124,7 @@ function Search(): React.JSX.Element {
 
   const inputRef = useRef<HTMLInputElement>(null)
   const dialogRef = useRef<HTMLElement>(null)
+  const resultsContainerRef = useRef<HTMLDivElement>(null)
 
   // Tracks whether the dialog was previously open.
   const wasOpenRef = useRef(false)
@@ -184,12 +229,14 @@ function Search(): React.JSX.Element {
   useEffect(() => {
     if (isOpen) {
       wasOpenRef.current = true
-      inputRef.current?.focus()
+
+      inputRef.current?.focus({ preventScroll: true })
+
       return
     }
 
     if (wasOpenRef.current) {
-      triggerRef.current?.focus()
+      triggerRef.current?.focus({ preventScroll: true })
       wasOpenRef.current = false
     }
   }, [isOpen])
@@ -214,78 +261,96 @@ function Search(): React.JSX.Element {
      Focus Trap
   ========================= */
 
-  const handleDialogKeyDown = (
-    event: React.KeyboardEvent<HTMLElement>,
-  ): void => {
-    if (event.key !== 'Tab') return
+  useEffect(() => {
+    if (!isOpen) return
 
-    const focusableElements =
-      dialogRef.current?.querySelectorAll<HTMLElement>(
-        [
-          'a[href]',
-          'area[href]',
-          'input:not([disabled])',
-          'select:not([disabled])',
-          'textarea:not([disabled])',
-          'button:not([disabled])',
-          'iframe',
-          'object',
-          'embed',
-          '[tabindex]:not([tabindex="-1"])',
-        ].join(', '),
-      )
+    const dialog = dialogRef.current
 
-    const visibleFocusableElements = Array.from(
-      focusableElements ?? [],
-    ).filter(
-      (element) =>
-        element.getAttribute('aria-hidden') !== 'true' &&
-        element.getClientRects().length > 0,
-    )
+    if (!dialog) return
 
-    if (visibleFocusableElements.length === 0) {
-      event.preventDefault()
-      return
+    const focusInitialElement = (): void => {
+      const focusableElements = getFocusableElements(dialog)
+
+      const initialElement =
+        inputRef.current && focusableElements.includes(inputRef.current)
+          ? inputRef.current
+          : focusableElements[0]
+
+      if (initialElement) {
+        initialElement.focus({ preventScroll: true })
+      } else {
+        dialog.focus({ preventScroll: true })
+      }
     }
 
-    const firstElement = visibleFocusableElements[0]
-    const lastElement =
-      visibleFocusableElements[visibleFocusableElements.length - 1]
+    const handleKeyDown = (event: KeyboardEvent): void => {
+      if (event.key !== 'Tab') return
 
-    const activeElement = document.activeElement
+      const focusableElements = getFocusableElements(dialog)
 
-    const focusIsInsideDialog =
-      dialogRef.current?.contains(activeElement)
-
-    if (!focusIsInsideDialog) {
-      event.preventDefault()
-
-      if (event.shiftKey) {
-        lastElement.focus()
-      } else {
-        firstElement.focus()
+      if (focusableElements.length === 0) {
+        event.preventDefault()
+        dialog.focus({ preventScroll: true })
+        return
       }
 
-      return
+      const firstElement = focusableElements[0]
+      const lastElement =
+        focusableElements[focusableElements.length - 1]
+
+      const activeElement = document.activeElement
+
+      const focusIsInsideDialog =
+        activeElement instanceof Node &&
+        dialog.contains(activeElement)
+
+      if (!focusIsInsideDialog) {
+        event.preventDefault()
+
+        if (event.shiftKey) {
+          lastElement.focus({ preventScroll: true })
+        } else {
+          firstElement.focus({ preventScroll: true })
+        }
+
+        return
+      }
+
+      if (
+        event.shiftKey &&
+        (activeElement === firstElement || activeElement === dialog)
+      ) {
+        event.preventDefault()
+        lastElement.focus({ preventScroll: true })
+        return
+      }
+
+      if (
+        !event.shiftKey &&
+        activeElement === lastElement
+      ) {
+        event.preventDefault()
+        firstElement.focus({ preventScroll: true })
+      }
     }
 
-    if (
-      event.shiftKey &&
-      activeElement === firstElement
-    ) {
-      event.preventDefault()
-      lastElement.focus()
-      return
+    const handleFocusIn = (event: FocusEvent): void => {
+      const target = event.target
+
+      if (!(target instanceof Node)) return
+      if (dialog.contains(target)) return
+
+      focusInitialElement()
     }
 
-    if (
-      !event.shiftKey &&
-      activeElement === lastElement
-    ) {
-      event.preventDefault()
-      firstElement.focus()
+    document.addEventListener('keydown', handleKeyDown, true)
+    document.addEventListener('focusin', handleFocusIn)
+
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown, true)
+      document.removeEventListener('focusin', handleFocusIn)
     }
-  }
+  }, [isOpen])
 
   /* =========================
      Keyboard Shortcuts
@@ -335,13 +400,23 @@ function Search(): React.JSX.Element {
 
     if (!activeItem) return
 
+    const container = resultsContainerRef.current
+
     const activeElement = document.getElementById(
       `${listboxId}-${activeItem.item.id}`,
     )
 
-    activeElement?.scrollIntoView({
-      block: 'nearest',
-    })
+    if (!container || !activeElement) return
+
+    // Scroll only the results container without moving the page.
+    const containerRect = container.getBoundingClientRect()
+    const activeRect = activeElement.getBoundingClientRect()
+
+    if (activeRect.top < containerRect.top) {
+      container.scrollTop -= containerRect.top - activeRect.top
+    } else if (activeRect.bottom > containerRect.bottom) {
+      container.scrollTop += activeRect.bottom - containerRect.bottom
+    }
   }, [activeIndex, listboxId, results, showResults])
 
   /* =========================
@@ -488,7 +563,7 @@ function Search(): React.JSX.Element {
           </span>
 
           <i
-            className="bi bi-arrow-up-left"
+            className="bi bi-arrow-up-left directional-arrow directional-arrow-diagonal is-interactive"
             aria-hidden="true"
           />
         </span>
@@ -537,8 +612,8 @@ function Search(): React.JSX.Element {
             role="dialog"
             aria-modal="true"
             aria-labelledby={`${searchId}-title`}
+            tabIndex={-1}
             onClick={(event) => event.stopPropagation()}
-            onKeyDown={handleDialogKeyDown}
           >
             {/* Header */}
 
@@ -616,7 +691,7 @@ function Search(): React.JSX.Element {
                   })}
                   onClick={() => {
                     setQuery('')
-                    inputRef.current?.focus()
+                    inputRef.current?.focus({ preventScroll: true })
                   }}
                 >
                   <i className="bi bi-x-circle" aria-hidden="true" />
@@ -626,7 +701,10 @@ function Search(): React.JSX.Element {
 
             {/* Results */}
 
-            <div className="search-results-container">
+            <div
+              ref={resultsContainerRef}
+              className="search-results-container"
+            >
               {isDebouncing && hasQuery && (
                 <p className="search-status" role="status">
                   {t('search.searching', {

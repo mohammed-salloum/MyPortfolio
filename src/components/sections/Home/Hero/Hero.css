@@ -1,0 +1,1018 @@
+/* =========================
+   Hero Section
+========================= */
+
+.hero {
+  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: clamp(2.5rem, 6vw, 5rem);
+
+  min-height: auto;
+  padding: 0;
+}
+
+/* =========================
+   Hero Content
+========================= */
+
+.hero-content {
+  flex: 1.4 1 0;
+
+  max-width: 40.625rem;
+  min-width: 0;
+}
+
+/* =========================
+   Entrance Animations
+========================= */
+
+@keyframes hero-greeting-enter {
+  from {
+    translate: var(--greeting-start-x, -24px) 0;
+    opacity: 0;
+  }
+
+  to {
+    translate: 0 0;
+    opacity: 1;
+  }
+}
+
+@keyframes hero-title-enter {
+  from {
+    clip-path: inset(0 0 100% 0);
+    translate: 0 24px;
+    opacity: 0;
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+    translate: 0 0;
+    opacity: 1;
+  }
+}
+
+@keyframes hero-subtitle-enter {
+  from {
+    translate: 0 16px;
+    opacity: 0;
+  }
+
+  to {
+    translate: 0 0;
+    opacity: 1;
+  }
+}
+
+@keyframes hero-description-enter {
+  from {
+    translate: 0 14px;
+    opacity: 0;
+  }
+
+  to {
+    translate: 0 0;
+    opacity: 1;
+  }
+}
+
+@keyframes hero-button-enter {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes hero-image-enter {
+  from {
+    translate: 0 10px;
+    scale: 0.98;
+    opacity: 0;
+  }
+
+  to {
+    translate: 0 0;
+    scale: 1;
+    opacity: 1;
+  }
+}
+
+/* =========================
+   Availability Pulse
+========================= */
+
+@keyframes availability-pulse {
+  0% {
+    box-shadow: 0 0 0 0
+      rgba(var(--color-success-rgb), 0.7);
+  }
+
+  70% {
+    box-shadow: 0 0 0 9px
+      rgba(var(--color-success-rgb), 0);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0
+      rgba(var(--color-success-rgb), 0);
+  }
+}
+
+/* =========================
+   Greeting
+========================= */
+
+.hero-greeting {
+  --greeting-start-x: -24px;
+
+  display: inline-block;
+
+  color: var(--color-primary);
+
+  font-size: 1.125rem;
+  font-weight: 600;
+
+  margin-bottom: 0.9375rem;
+
+  animation:
+    hero-greeting-enter
+    1s
+    cubic-bezier(0.22, 1, 0.36, 1)
+    0.08s
+    both;
+}
+
+.hero-greeting:dir(rtl) {
+  --greeting-start-x: 24px;
+}
+
+/* =========================
+   Main Title
+========================= */
+
+.hero-title {
+  color: var(--text-primary);
+
+  font-size: clamp(2.5rem, 6vw, 4.75rem);
+  font-weight: 800;
+  line-height: 1.15;
+
+  margin-bottom: 1.25rem;
+
+  animation:
+    hero-title-enter
+    1.2s
+    cubic-bezier(0.22, 1, 0.36, 1)
+    0.14s
+    both;
+}
+
+/* =========================
+   Subtitle
+========================= */
+
+.hero-subtitle {
+  color: var(--color-primary);
+
+  font-size: clamp(1.125rem, 2.5vw, 1.5625rem);
+  font-weight: 600;
+  line-height: 1.5;
+
+  margin-bottom: 0.875rem;
+
+  animation:
+    hero-subtitle-enter
+    1.05s
+    cubic-bezier(0.22, 1, 0.36, 1)
+    0.28s
+    both;
+}
+
+/* =========================
+   Availability Status
+========================= */
+
+.hero-availability {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 7px;
+
+  width: fit-content;
+
+  padding: 5px 12px;
+  margin-bottom: 1.25rem;
+
+  color: var(--color-success);
+
+  background: color-mix(
+    in srgb,
+    var(--color-success) 9%,
+    transparent
+  );
+
+  border: 1px solid color-mix(
+    in srgb,
+    var(--color-success) 18%,
+    var(--border-color)
+  );
+
+  border-radius: 50px;
+
+  font-size: 0.78rem;
+  font-weight: 650;
+  line-height: 1.4;
+
+  animation:
+    hero-subtitle-enter
+    1s
+    cubic-bezier(0.22, 1, 0.36, 1)
+    0.38s
+    both;
+}
+
+/* =========================
+   Availability Dot
+========================= */
+
+.hero-availability-dot {
+  display: inline-block;
+
+  width: 7px;
+  height: 7px;
+
+  flex: 0 0 7px;
+
+  background: var(--color-success);
+  border-radius: 50%;
+
+  animation: availability-pulse 2s ease-out infinite;
+}
+
+/* =========================
+   Description
+========================= */
+
+.hero-description {
+  max-width: 37.5rem;
+
+  color: var(--text-secondary);
+
+  font-size: 1.0625rem;
+  line-height: 1.8;
+
+  margin-bottom: 2rem;
+
+  animation:
+    hero-description-enter
+    1.1s
+    cubic-bezier(0.22, 1, 0.36, 1)
+    0.48s
+    both;
+}
+
+/* =========================
+   Hero Actions
+========================= */
+
+.hero-actions {
+  --hero-button-width: 12.5rem;
+  --hero-button-height: 4.25rem;
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+
+  flex-direction: row;
+  flex-wrap: nowrap;
+
+  gap: 0.75rem;
+
+  width: 100%;
+  min-width: 0;
+}
+
+/* =========================
+   Shared Button Styles
+========================= */
+
+.hero-btn,
+.hero-btn-outline {
+  appearance: none;
+  -webkit-appearance: none;
+
+  box-sizing: border-box;
+
+  display: inline-flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 0.3rem;
+
+  flex: 0 0 var(--hero-button-width);
+
+  width: var(--hero-button-width);
+  min-width: var(--hero-button-width);
+  max-width: var(--hero-button-width);
+
+  height: var(--hero-button-height);
+  min-height: var(--hero-button-height);
+  max-height: var(--hero-button-height);
+
+  padding: 0.4rem 0.5rem;
+
+  color: var(--color-primary);
+  background-color: transparent;
+
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-sm);
+
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.2;
+
+  text-align: center;
+  white-space: nowrap;
+
+  animation:
+    hero-button-enter
+    1s
+    cubic-bezier(0.22, 1, 0.36, 1)
+    both;
+
+  transition:
+    background-color var(--transition-base),
+    color var(--transition-base),
+    border-color var(--transition-base),
+    transform var(--transition-base),
+    box-shadow var(--transition-base);
+}
+
+/* =========================
+   Button Icon
+========================= */
+
+.hero-btn .ui-button-icon,
+.hero-btn-outline .ui-button-icon {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  flex: 0 0 auto;
+
+  width: 1.35rem;
+  height: 1.35rem;
+
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+/* =========================
+   Staggered Entrance
+========================= */
+
+.hero-actions > :nth-child(1) {
+  animation-delay: 0.58s;
+}
+
+.hero-actions > :nth-child(2) {
+  animation-delay: 0.7s;
+}
+
+.hero-actions > .hero-cv-dropdown .hero-cv-trigger {
+  animation-delay: 0.82s;
+}
+
+/* =========================
+   Hover States
+========================= */
+
+.hero-btn:hover,
+.hero-btn-outline:hover {
+  color: #ffffff;
+  background-color: var(--color-primary);
+
+  transform: translateY(-2px);
+}
+
+.hero-btn:hover {
+  box-shadow:
+    0 4px 14px
+    color-mix(
+      in srgb,
+      var(--color-primary) 20%,
+      transparent
+    );
+}
+
+/* =========================
+   Active & Focus States
+========================= */
+
+.hero-btn:active,
+.hero-btn-outline:active {
+  transform: scale(0.98);
+}
+
+.hero-btn:focus-visible,
+.hero-btn-outline:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
+}
+
+/* =========================
+   CV Dropdown
+========================= */
+
+.hero-cv-dropdown {
+  position: relative;
+
+  flex: 0 0 var(--hero-button-width);
+
+  width: var(--hero-button-width);
+  min-width: var(--hero-button-width);
+  max-width: var(--hero-button-width);
+
+  height: var(--hero-button-height);
+  min-height: var(--hero-button-height);
+
+  z-index: 2;
+}
+
+/* =========================
+   CV Trigger
+========================= */
+
+.hero-cv-trigger {
+  box-sizing: border-box;
+
+  position: relative;
+
+  display: inline-flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 0.3rem;
+
+  flex: none;
+
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+
+  height: 100%;
+  min-height: 100%;
+  max-height: 100%;
+
+  padding: 0.4rem 1.75rem;
+
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.2;
+
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* CV Icon */
+
+.hero-cv-trigger .ui-button-icon {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  flex: 0 0 auto;
+
+  width: 1.35rem;
+  height: 1.35rem;
+
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+/* =========================
+   CV Chevron
+========================= */
+
+.hero-cv-chevron {
+  position: absolute;
+
+  inset-inline-end: 0.65rem;
+  top: 50%;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  font-size: 0.7rem;
+  line-height: 1;
+
+  transform: translateY(-50%);
+
+  transition: transform var(--transition-base);
+}
+
+.hero-cv-chevron.rotated {
+  transform: translateY(-50%) rotate(180deg);
+}
+
+/* =========================
+   CV Dropdown Menu
+========================= */
+
+.hero-cv-menu {
+  position: absolute;
+
+  top: calc(100% + 0.5rem);
+  inset-inline-end: 0;
+
+  z-index: 1100;
+  gap: 4px;
+
+  display: flex;
+  flex-direction: column;
+
+  width: min(220px, calc(100vw - 24px));
+  max-width: calc(100vw - 24px);
+
+  padding: 8px;
+
+  color: var(--text-primary);
+  background-color: var(--bg-surface);
+
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+
+  box-shadow: var(--shadow-lg);
+
+  transform-origin: top center;
+
+  animation: hero-cv-menu-enter 180ms ease both;
+
+  transition:
+    color var(--transition-base),
+    background-color var(--transition-base),
+    border-color var(--transition-base);
+}
+
+/* =========================
+   CV Dropdown Options
+========================= */
+
+.hero-cv-option {
+  display: flex;
+  align-items: center;
+
+  gap: 11px;
+
+  width: 100%;
+  min-height: 44px;
+
+  padding: 9px 10px;
+
+  color: var(--text-secondary);
+  background-color: transparent;
+
+  border: 1px solid
+    color-mix(in srgb, var(--text-secondary) 35%, transparent);
+
+  border-radius: var(--radius-sm);
+
+  font-family: inherit;
+  font-size: 0.8125rem;
+  font-weight: 500;
+
+  text-align: start;
+  text-decoration: none;
+
+  white-space: nowrap;
+
+  transition:
+    color var(--transition-base),
+    background-color var(--transition-base),
+    border-color var(--transition-base);
+}
+
+.hero-cv-option > span {
+  flex: 1;
+}
+
+.hero-cv-option > i:first-child {
+  flex-shrink: 0;
+  font-size: 1rem;
+}
+
+.hero-cv-option-icon {
+  flex-shrink: 0;
+  font-size: 0.8125rem;
+}
+
+.hero-cv-option:hover {
+  color: color-mix(
+    in srgb,
+    var(--color-primary) 55%,
+    var(--text-primary)
+  );
+
+  background-color: color-mix(
+    in srgb,
+    var(--color-primary) 8%,
+    var(--bg-surface)
+  );
+}
+
+.hero-cv-option:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -2px;
+}
+
+/* =========================
+   Dropdown Entrance
+========================= */
+
+@keyframes hero-cv-menu-enter {
+  from {
+    opacity: 0;
+    translate: 0 -6px;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* =========================
+   High Contrast
+========================= */
+
+:root[data-high-contrast='true'] .hero-btn,
+:root[data-high-contrast='true'] .hero-btn-outline,
+:root[data-high-contrast='true'] .hero-cv-trigger,
+:root[data-high-contrast='true'] .hero-cv-option {
+  border-color: var(--text-primary);
+}
+
+:root[data-high-contrast='true'] .hero-cv-menu {
+  gap: 4px;
+}
+
+:root[data-high-contrast='true'] .hero-cv-option:focus-visible {
+  outline-color: var(--text-primary);
+}
+
+/* =========================
+   Profile Image
+========================= */
+
+.hero-image-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 0.85 1 0;
+  min-width: 0;
+
+  animation:
+    hero-image-enter
+    1.25s
+    cubic-bezier(0.22, 1, 0.36, 1)
+    0.2s
+    both;
+}
+
+.hero-image {
+  box-sizing: border-box;
+
+  width: min(100%, 23.75rem);
+  aspect-ratio: 1;
+
+  padding: 0.5rem;
+
+  border: 3px solid var(--color-primary);
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 2rem
+    color-mix(
+      in srgb,
+      var(--color-primary) 12%,
+      transparent
+    );
+
+  overflow: hidden;
+
+  transition:
+    box-shadow 0.4s ease,
+    border-color 0.4s ease;
+}
+
+.hero-image img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  border-radius: 50%;
+
+  transition:
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* =========================
+   Image Interaction
+========================= */
+
+@media (hover: hover) and (pointer: fine) {
+  .hero-image:hover {
+    box-shadow:
+      0 0 2.3rem
+      color-mix(
+        in srgb,
+        var(--color-primary) 16%,
+        transparent
+      );
+  }
+
+  .hero-image:hover img {
+    transform: scale(1.025);
+  }
+}
+
+/* =========================
+   Tablet & Narrow Desktop
+========================= */
+
+@media (max-width: 900px) {
+  .hero {
+    gap: clamp(2rem, 5vw, 3rem);
+  }
+
+  .hero-content {
+    flex: 1.4 1 0;
+  }
+
+  .hero-image-wrapper {
+    flex: 0.8 1 0;
+  }
+
+  .hero-title {
+    font-size: clamp(2.375rem, 5vw, 3.625rem);
+  }
+
+  .hero-image {
+    width: min(100%, 20rem);
+  }
+
+  /* Full-width Vertical Buttons */
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+
+    flex-wrap: nowrap;
+    gap: 0.65rem;
+
+    width: 100%;
+  }
+
+  .hero-btn,
+  .hero-btn-outline {
+    flex: 0 0 var(--hero-button-height);
+
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .hero-cv-dropdown {
+    flex: 0 0 var(--hero-button-height);
+
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+
+    height: var(--hero-button-height);
+  }
+
+  .hero-cv-trigger {
+    width: 100%;
+  }
+}
+
+/* =========================
+   Tablet & Mobile
+========================= */
+
+@media (max-width: 768px) {
+  .hero {
+    flex-direction: column;
+    align-items: center;
+
+    text-align: center;
+
+    gap: 1rem;
+  }
+
+  .hero-content {
+    width: 100%;
+    max-width: 40.625rem;
+
+    flex: none;
+  }
+
+  .hero-availability {
+    margin-inline: auto;
+  }
+
+  .hero-description {
+    margin-inline: auto;
+    margin-bottom: 1.25rem;
+  }
+
+  /* Vertical Full-width Actions */
+
+  .hero-actions {
+    flex-direction: column;
+
+    align-items: stretch;
+    justify-content: center;
+
+    width: 100%;
+    margin-inline: auto;
+
+    gap: 0.65rem;
+  }
+
+  .hero-btn,
+  .hero-btn-outline {
+    flex: 0 0 var(--hero-button-height);
+
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+
+    height: var(--hero-button-height);
+    min-height: var(--hero-button-height);
+    max-height: var(--hero-button-height);
+  }
+
+  /* CV Dropdown */
+
+  .hero-cv-dropdown {
+    flex: 0 0 var(--hero-button-height);
+
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+
+    height: var(--hero-button-height);
+  }
+
+  .hero-cv-trigger {
+    width: 100%;
+    height: 100%;
+  }
+
+  .hero-cv-menu {
+    width: min(220px, calc(100vw - 24px));
+  }
+
+  /* Profile Image */
+
+  .hero-image-wrapper {
+    width: 100%;
+    flex: none;
+  }
+
+  .hero-image {
+    width: min(75vw, 18.75rem);
+  }
+}
+
+/* =========================
+   Small Mobile
+========================= */
+
+@media (max-width: 480px) {
+  .hero {
+    gap: 0.75rem;
+  }
+
+  .hero-title {
+    font-size: clamp(2rem, 8vw, 2.5rem);
+  }
+
+  .hero-subtitle {
+    font-size: 1.125rem;
+  }
+
+  .hero-description {
+    font-size: 0.9375rem;
+    margin-bottom: 1rem;
+  }
+}
+
+/* =========================
+   Reduced Motion
+========================= */
+
+/* System Preference */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero,
+  .hero *,
+  .hero *::before,
+  .hero *::after {
+    animation-play-state: paused !important;
+    transition: none !important;
+  }
+
+  .hero-greeting,
+  .hero-title,
+  .hero-subtitle,
+  .hero-availability,
+  .hero-description,
+  .hero-image-wrapper,
+  .hero-btn,
+  .hero-btn-outline,
+  .hero-cv-trigger {
+    opacity: 1 !important;
+    transform: none !important;
+    translate: none !important;
+    scale: none !important;
+    clip-path: none !important;
+  }
+
+  .hero-cv-menu {
+    animation: none !important;
+  }
+
+  .hero-btn:hover,
+  .hero-btn-outline:hover,
+  .hero-btn:active,
+  .hero-btn-outline:active,
+  .hero-image:hover img {
+    transform: none !important;
+  }
+}
+
+/* Manual Preference */
+
+:root[data-reduced-motion='true'] .hero,
+:root[data-reduced-motion='true'] .hero *,
+:root[data-reduced-motion='true'] .hero *::before,
+:root[data-reduced-motion='true'] .hero *::after {
+  animation-play-state: paused !important;
+  transition: none !important;
+}
+
+:root[data-reduced-motion='true'] .hero-greeting,
+:root[data-reduced-motion='true'] .hero-title,
+:root[data-reduced-motion='true'] .hero-subtitle,
+:root[data-reduced-motion='true'] .hero-availability,
+:root[data-reduced-motion='true'] .hero-description,
+:root[data-reduced-motion='true'] .hero-image-wrapper,
+:root[data-reduced-motion='true'] .hero-btn,
+:root[data-reduced-motion='true'] .hero-btn-outline,
+:root[data-reduced-motion='true'] .hero-cv-trigger {
+  opacity: 1 !important;
+  transform: none !important;
+  translate: none !important;
+  scale: none !important;
+  clip-path: none !important;
+}
+
+:root[data-reduced-motion='true'] .hero-cv-menu {
+  animation: none !important;
+}
+
+:root[data-reduced-motion='true'] .hero-btn:hover,
+:root[data-reduced-motion='true'] .hero-btn-outline:hover,
+:root[data-reduced-motion='true'] .hero-btn:active,
+:root[data-reduced-motion='true'] .hero-btn-outline:active,
+:root[data-reduced-motion='true'] .hero-image:hover img {
+  transform: none !important;
+}

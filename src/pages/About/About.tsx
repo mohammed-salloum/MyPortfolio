@@ -1,4 +1,4 @@
-
+import { useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import Brand from '../../components/branding/Brand/Brand'
@@ -28,8 +28,6 @@ const softSkills = [
   { key: 'adaptability', icon: 'bi-arrow-repeat' },
   { key: 'attentionToDetail', icon: 'bi-bullseye' },
   { key: 'initiative', icon: 'bi-rocket-takeoff' },
-  { key: 'creativeThinking', icon: 'bi-palette' },
-  { key: 'organization', icon: 'bi-list-check' },
 ] as const
 
 /* =========================
@@ -49,35 +47,243 @@ const languages = [
 function About(): React.JSX.Element {
   const { t } = useTranslation()
 
+  const pageRef = useRef<HTMLElement>(null)
+
+  /* =========================
+     Scroll Reveal
+  ========================= */
+
+  useEffect(() => {
+    const page = pageRef.current
+    const root = document.documentElement
+
+    if (!page) return
+
+    const motionQuery = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    )
+
+    let observer: IntersectionObserver | null = null
+
+    const revealElements = Array.from(
+      page.querySelectorAll<HTMLElement>(
+        '[data-reveal]:not([data-reveal="intro"]):not([data-reveal="profile"])',
+      ),
+    )
+
+    const introElements = Array.from(
+      page.querySelectorAll<HTMLElement>(
+        '[data-reveal="intro"], [data-reveal="profile"]',
+      ),
+    )
+
+    const prefersReducedMotion = (): boolean => {
+      return (
+        motionQuery.matches ||
+        root.dataset.reducedMotion === 'true'
+      )
+    }
+
+    const stopObserver = (): void => {
+      observer?.disconnect()
+      observer = null
+    }
+
+    // Prevent intro animations from replaying after Reduced Motion is disabled.
+    const disableIntroAnimations = (): void => {
+      introElements.forEach((element) => {
+        element.style.animation = 'none'
+      })
+    }
+
+    // Remember elements that have already entered the viewport.
+    const markPreviouslyReachedElements = (): void => {
+      revealElements.forEach((element) => {
+        if (
+          element.getBoundingClientRect().top <
+          window.innerHeight
+        ) {
+          element.classList.add('is-visible')
+        }
+      })
+    }
+
+    // Track elements while Reduced Motion is enabled.
+    // They remain visible without running reveal animations.
+    const trackElementsWithoutAnimation = (): void => {
+      if (!('IntersectionObserver' in window)) {
+        revealElements.forEach((element) => {
+          element.classList.add('is-visible')
+        })
+
+        return
+      }
+
+      const hiddenElements = revealElements.filter(
+        (element) => !element.classList.contains('is-visible'),
+      )
+
+      if (!hiddenElements.length) return
+
+      observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return
+
+            const element = entry.target as HTMLElement
+
+            element.classList.add('is-visible')
+            observer?.unobserve(element)
+          })
+        },
+        {
+          threshold: 0.01,
+        },
+      )
+
+      hiddenElements.forEach((element) => {
+        observer?.observe(element)
+      })
+    }
+
+    const startObserver = (): void => {
+      if (
+        !('IntersectionObserver' in window) ||
+        !revealElements.length
+      ) {
+        page.classList.remove('reveal-ready')
+        return
+      }
+
+      stopObserver()
+
+      // Preserve elements that have already entered the viewport.
+      markPreviouslyReachedElements()
+
+      // Previously revealed elements remain visible.
+      const hiddenElements = revealElements.filter(
+        (element) => !element.classList.contains('is-visible'),
+      )
+
+      if (!hiddenElements.length) {
+        page.classList.add('reveal-ready')
+        return
+      }
+
+      observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return
+
+            const element = entry.target as HTMLElement
+
+            element.classList.add('is-visible')
+            observer?.unobserve(element)
+          })
+        },
+        {
+          threshold: 0.12,
+          rootMargin: '0px 0px -30px 0px',
+        },
+      )
+
+      page.classList.add('reveal-ready')
+
+      hiddenElements.forEach((element) => {
+        observer?.observe(element)
+      })
+    }
+
+    const updateMotionPreference = (): void => {
+      stopObserver()
+
+      if (prefersReducedMotion()) {
+        // Show all elements without animation.
+        page.classList.remove('reveal-ready')
+
+        // Intro and profile animations must not replay later.
+        disableIntroAnimations()
+
+        // Preserve elements already reached before Reduced Motion was enabled.
+        markPreviouslyReachedElements()
+
+        // Track elements reached while Reduced Motion remains enabled.
+        trackElementsWithoutAnimation()
+
+        return
+      }
+
+      // Resume reveal only for elements not reached before.
+      startObserver()
+    }
+
+    // Initial setup.
+    updateMotionPreference()
+
+    // Listen to changes in the operating system preference.
+    motionQuery.addEventListener(
+      'change',
+      updateMotionPreference,
+    )
+
+    // Listen to changes in the website preference.
+    const preferenceObserver = new MutationObserver(() => {
+      updateMotionPreference()
+    })
+
+    preferenceObserver.observe(root, {
+      attributes: true,
+      attributeFilter: ['data-reduced-motion'],
+    })
+
+    return () => {
+      stopObserver()
+      preferenceObserver.disconnect()
+
+      motionQuery.removeEventListener(
+        'change',
+        updateMotionPreference,
+      )
+
+      page.classList.remove('reveal-ready')
+    }
+  }, [])
+
   return (
-    <main className="about-page">
+    <main ref={pageRef} className="about-page">
       {/* Introduction */}
 
       <section className="about-intro">
-        <div className="about-container about-intro-container">
+        <div className="container-custom about-intro-container">
           <div className="about-intro-content">
-            <span className="about-section-label">
+            <span
+              className="about-section-label"
+              data-reveal="intro"
+            >
               {t('about.pageLabel')}
             </span>
 
-            <h1>
+            <h1 data-reveal="intro">
               {t('about.title')}
               <span>{t('about.titleHighlight')}</span>
             </h1>
 
-            <h2 className="about-role">
+            <h2 className="about-role" data-reveal="intro">
               <span className="about-role-icon">
                 <i className="bi bi-code-slash" aria-hidden="true" />
               </span>
               {t('about.role')}
             </h2>
 
-            <p className="about-intro-description">
+            <p
+              className="about-intro-description"
+              data-reveal="intro"
+            >
               {t('about.summary')}
             </p>
           </div>
 
-          <div className="about-profile">
+          <div className="about-profile" data-reveal="profile">
             <div className="about-profile-decoration" aria-hidden="true">
               <span />
               <span />
@@ -110,8 +316,8 @@ function About(): React.JSX.Element {
         className="about-section"
         aria-labelledby="about-education-title"
       >
-        <div className="about-container">
-          <div className="about-section-heading">
+        <div className="container-custom">
+          <div className="about-section-heading" data-reveal="heading">
             <span className="about-section-label">
               {t('about.education.label')}
             </span>
@@ -127,7 +333,10 @@ function About(): React.JSX.Element {
             </div>
           </div>
 
-          <article className="about-education-card">
+          <article
+            className="about-education-card"
+            data-reveal="card"
+          >
             <div className="about-education-header">
               <div className="about-education-icon">
                 <i className="bi bi-mortarboard" aria-hidden="true" />
@@ -161,8 +370,11 @@ function About(): React.JSX.Element {
                 rel="noopener noreferrer"
                 className="about-university-link"
               >
-                <i className="bi bi-box-arrow-up-right" aria-hidden="true" />
                 {t('about.education.visitUniversity')}
+                <i
+                  className="bi bi-box-arrow-up-right directional-arrow directional-arrow-diagonal is-interactive"
+                  aria-hidden="true"
+                />
               </a>
             </div>
 
@@ -195,7 +407,7 @@ function About(): React.JSX.Element {
                   </span>
 
                   <i
-                    className="bi bi-arrow-up-right about-certificate-arrow"
+                    className="bi bi-box-arrow-up-right about-certificate-arrow directional-arrow directional-arrow-diagonal is-interactive"
                     aria-hidden="true"
                   />
                 </a>
@@ -222,7 +434,7 @@ function About(): React.JSX.Element {
                   </span>
 
                   <i
-                    className="bi bi-arrow-up-right about-certificate-arrow"
+                    className="bi bi-box-arrow-up-right about-certificate-arrow directional-arrow directional-arrow-diagonal is-interactive"
                     aria-hidden="true"
                   />
                 </a>
@@ -238,8 +450,8 @@ function About(): React.JSX.Element {
         className="about-section about-experience-section"
         aria-labelledby="about-experience-title"
       >
-        <div className="about-container">
-          <div className="about-section-heading">
+        <div className="container-custom">
+          <div className="about-section-heading" data-reveal="heading">
             <span className="about-section-label">
               {t('about.experience.label')}
             </span>
@@ -260,6 +472,7 @@ function About(): React.JSX.Element {
               <article
                 className="about-timeline-item"
                 key={experience.key}
+                data-reveal="timeline"
               >
                 <div className="about-timeline-side">
                   <span
@@ -317,10 +530,13 @@ function About(): React.JSX.Element {
       {/* Languages and Soft Skills */}
 
       <section className="about-section">
-        <div className="about-container about-details-grid">
+        <div className="container-custom about-details-grid">
           {/* Languages */}
 
-          <article className="about-details-card about-details-card--languages">
+          <article
+            className="about-details-card about-details-card--languages"
+            data-reveal="details-card"
+          >
             <div className="about-section-heading">
               <span className="about-section-label">
                 {t('about.languages.label')}
@@ -340,6 +556,7 @@ function About(): React.JSX.Element {
                 <div
                   className="about-language"
                   key={language.key}
+                  data-reveal="detail-item"
                 >
                   <span className="about-language-code">
                     {language.code}
@@ -375,7 +592,10 @@ function About(): React.JSX.Element {
 
           {/* Soft Skills */}
 
-          <article className="about-details-card about-details-card--soft-skills">
+          <article
+            className="about-details-card about-details-card--soft-skills"
+            data-reveal="details-card"
+          >
             <div className="about-section-heading">
               <span className="about-section-label">
                 {t('about.softSkills.label')}
@@ -395,6 +615,7 @@ function About(): React.JSX.Element {
                 <div
                   className="about-soft-skill"
                   key={skill.key}
+                  data-reveal="detail-item"
                 >
                   <span className="about-soft-skill-icon">
                     <i

@@ -3,7 +3,6 @@ import { Link, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 
 import Brand from '../../branding/Brand/Brand'
-import Button from '../../ui/Button/Button'
 
 import { usePreferences } from '../../../context/PreferencesContext'
 
@@ -33,8 +32,8 @@ function Footer(): React.JSX.Element {
     ? locale
     : preferences.locale
 
-  // Build the localized home route for internal navigation.
-  const homePath = `/${currentLocale}`
+  // Build the localized home route with a trailing slash.
+  const homePath = `/${currentLocale}/`
 
   /* =========================
      Footer Data
@@ -46,25 +45,6 @@ function Footer(): React.JSX.Element {
   // External map link for the displayed location.
   const mapUrl =
     'https://www.openstreetmap.org/?mlat=34.82068&mlon=36.11773#map=14/34.82068/36.11773'
-
-  /* =========================
-     Back To Top
-  ========================= */
-
-  // Scroll to the top while respecting motion preferences.
-  const handleBackToTop = (): void => {
-    const prefersReducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)',
-    ).matches
-
-    const shouldReduceMotion =
-      preferences.reducedMotion || prefersReducedMotion
-
-    window.scrollTo({
-      top: 0,
-      behavior: shouldReduceMotion ? 'auto' : 'smooth',
-    })
-  }
 
   /* =========================
      Render
@@ -93,7 +73,7 @@ function Footer(): React.JSX.Element {
                 {t('navigation.home')}
               </Link>
 
-              <Link to={`${homePath}/about`}>
+              <Link to={`${homePath}about`}>
                 {t('navigation.about')}
               </Link>
 
@@ -109,7 +89,7 @@ function Footer(): React.JSX.Element {
                 {t('navigation.projects')}
               </Link>
 
-              <Link to={`${homePath}/contact`}>
+              <Link to={`${homePath}contact`}>
                 {t('navigation.contact')}
               </Link>
             </nav>
@@ -131,7 +111,7 @@ function Footer(): React.JSX.Element {
               <span>{t('footer.location.viewMap')}</span>
 
               <i
-                className="bi bi-arrow-up-right"
+                className="bi bi-box-arrow-up-right directional-arrow directional-arrow-diagonal is-interactive"
                 aria-hidden="true"
               />
             </a>
@@ -175,7 +155,7 @@ function Footer(): React.JSX.Element {
 
         </div>
 
-        {/* Copyright and Back-to-Top Action */}
+        {/* Copyright and Developer Credit */}
 
         <div className="footer-bottom">
           <p>
@@ -184,18 +164,9 @@ function Footer(): React.JSX.Element {
             })}
           </p>
 
-          <Button
-            type="button"
-            className="footer-back-to-top"
-            onClick={handleBackToTop}
-          >
-            {t('footer.backToTop')}
-
-            <i
-              className="bi bi-arrow-up"
-              aria-hidden="true"
-            />
-          </Button>
+          <p className="footer-credit">
+            {t('footer.credit')}
+          </p>
         </div>
       </div>
     </footer>

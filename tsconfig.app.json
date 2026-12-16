@@ -17,6 +17,12 @@
     "noEmit": true,
     "jsx": "react-jsx",
 
+    /* React Router generated types */
+    "rootDirs": [
+      ".",
+      "./.react-router/types"
+    ],
+
     /* Linting */
     "strict": true,
     "noUnusedLocals": true,
@@ -26,5 +32,8 @@
     "noUncheckedSideEffectImports": true,
     "forceConsistentCasingInFileNames": true
   },
-  "include": ["src"]
+  "include": [
+    "src",
+    ".react-router/types/**/*"
+  ]
 }

@@ -1,3 +1,4 @@
+
 /* =========================
    Footer
 ========================= */
@@ -210,10 +211,23 @@
 
 .footer-social-links a:focus-visible,
 .footer-links nav a:focus-visible,
-.footer-location-link:focus-visible,
-.footer-back-to-top:focus-visible {
+.footer-location-link:focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 4px;
+}
+
+/* =========================
+   High Contrast
+========================= */
+
+:root[data-high-contrast='true'] .footer-social-links a {
+  border-width: 2px;
+}
+
+:root[data-high-contrast='true'] .footer-links nav a:focus-visible,
+:root[data-high-contrast='true'] .footer-location-link:focus-visible,
+:root[data-high-contrast='true'] .footer-social-links a:focus-visible {
+  outline-color: var(--text-primary);
 }
 
 /* =========================
@@ -237,38 +251,6 @@
   color: var(--text-secondary);
   font-size: 0.8125rem;
   line-height: 1.7;
-}
-
-/* =========================
-   Back To Top
-========================= */
-
-.footer-back-to-top {
-  padding: 0;
-
-  color: var(--text-secondary);
-  background: none;
-  border: none;
-
-  font-size: 0.8125rem;
-  font-weight: 600;
-
-  transition: color var(--transition-base);
-}
-
-.footer-back-to-top:hover {
-  color: var(--color-primary);
-}
-
-.footer-back-to-top i {
-  color: var(--color-primary);
-  font-size: 1.125rem;
-
-  transition: transform var(--transition-base);
-}
-
-.footer-back-to-top:hover i {
-  transform: translateY(-3px);
 }
 
 /* =========================
@@ -432,15 +414,12 @@
 @media (prefers-reduced-motion: reduce) {
   .footer-links nav a,
   .footer-location-link,
-  .footer-social-links a,
-  .footer-back-to-top,
-  .footer-back-to-top i {
+  .footer-social-links a {
     transition: none;
   }
 
   .footer-links nav a:hover,
-  .footer-social-links a:hover,
-  .footer-back-to-top:hover i {
+  .footer-social-links a:hover {
     transform: none;
   }
 }
@@ -451,14 +430,11 @@
 
 :root[data-reduced-motion='true'] .footer-links nav a,
 :root[data-reduced-motion='true'] .footer-location-link,
-:root[data-reduced-motion='true'] .footer-social-links a,
-:root[data-reduced-motion='true'] .footer-back-to-top,
-:root[data-reduced-motion='true'] .footer-back-to-top i {
+:root[data-reduced-motion='true'] .footer-social-links a {
   transition: none;
 }
 
 :root[data-reduced-motion='true'] .footer-links nav a:hover,
-:root[data-reduced-motion='true'] .footer-social-links a:hover,
-:root[data-reduced-motion='true'] .footer-back-to-top:hover i {
+:root[data-reduced-motion='true'] .footer-social-links a:hover {
   transform: none;
 }

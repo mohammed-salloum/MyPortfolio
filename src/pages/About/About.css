@@ -1,3 +1,4 @@
+
 /* =========================
    About Page - Professional
 ========================= */
@@ -17,12 +18,6 @@
 .about-page *::before,
 .about-page *::after {
   box-sizing: border-box;
-}
-
-.about-container {
-  width: min(100% - 2.5rem, var(--container-width));
-  min-width: 0;
-  margin-inline: auto;
 }
 
 .about-page p {
@@ -150,7 +145,7 @@
 }
 
 /* =========================
-   Profile Image
+   Profile Section
 ========================= */
 
 .about-profile {
@@ -162,6 +157,10 @@
   min-width: 0;
   isolation: isolate;
 }
+
+/* =========================
+   Profile Decoration
+========================= */
 
 .about-profile-decoration {
   position: absolute;
@@ -191,11 +190,16 @@
   opacity: 0.2;
 }
 
+/* =========================
+   Profile Image Frame
+========================= */
+
 .about-profile-image {
   position: relative;
   width: min(100%, 13rem);
   aspect-ratio: 4 / 5;
   padding: 0.35rem;
+  overflow: hidden;
   background: var(--bg-card);
   border: 1px solid color-mix(
     in srgb,
@@ -208,10 +212,12 @@
     var(--user-accent-color) 9%,
     transparent
   );
-  transition:
-    transform var(--transition-base),
-    box-shadow var(--transition-base);
+  transition: box-shadow var(--transition-base);
 }
+
+/* =========================
+   Profile Image Content
+========================= */
 
 .about-profile-image img {
   display: block;
@@ -219,6 +225,7 @@
   height: 100%;
   object-fit: cover;
   border-radius: 0.85rem;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* Profile Brand */
@@ -409,13 +416,13 @@
   flex-wrap: wrap;
   gap: 0.4rem;
   max-width: 100%;
+
   color: var(--user-accent-color);
   font-size: 0.75rem;
   font-weight: 750;
   text-decoration: none;
-  transition:
-    opacity var(--transition-base),
-    gap var(--transition-base);
+
+  transition: color var(--transition-base);
 }
 
 /* =========================
@@ -522,9 +529,7 @@
   flex-shrink: 0;
   color: var(--text-secondary);
   font-size: 0.78rem;
-  transition:
-    color var(--transition-base),
-    transform var(--transition-base);
+  transition: color var(--transition-base);
 }
 
 /* =========================
@@ -730,10 +735,12 @@
   gap: 0.8rem;
   min-width: 0;
   padding: 0.85rem;
+  color: var(--text-secondary);
   background: var(--bg-primary);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-sm);
   transition:
+    color var(--transition-base),
     border-color var(--transition-base),
     background-color var(--transition-base);
 }
@@ -805,7 +812,7 @@
 
 .about-soft-skills {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: stretch;
   gap: 0.7rem;
   min-width: 0;
@@ -828,8 +835,8 @@
   font-size: 0.76rem;
   line-height: 1.5;
   transition:
-    border-color var(--transition-base),
     color var(--transition-base),
+    border-color var(--transition-base),
     background-color var(--transition-base);
 }
 
@@ -875,12 +882,15 @@
 
 @media (hover: hover) and (pointer: fine) {
   .about-profile-image:hover {
-    transform: translateY(-3px);
     box-shadow: 0 20px 40px color-mix(
       in srgb,
       var(--user-accent-color) 14%,
       transparent
     );
+  }
+
+  .about-profile-image:hover img {
+    transform: scale(1.025);
   }
 
   .about-education-card:hover {
@@ -897,8 +907,7 @@
   }
 
   .about-university-link:hover {
-    opacity: 0.75;
-    gap: 0.55rem;
+    color: var(--text-primary);
   }
 
   .about-certificate-item:hover {
@@ -912,7 +921,6 @@
 
   .about-certificate-item:hover .about-certificate-arrow {
     color: var(--user-accent-color);
-    transform: translateY(-2px);
   }
 
   .about-timeline-item:hover .about-timeline-marker {
@@ -947,14 +955,7 @@
     );
   }
 
-  .about-language:hover {
-    border-color: color-mix(
-      in srgb,
-      var(--user-accent-color) 35%,
-      var(--border-color)
-    );
-  }
-
+  .about-language:hover,
   .about-soft-skill:hover {
     color: var(--text-primary);
     border-color: color-mix(
@@ -1007,14 +1008,7 @@
   }
 
   .about-language-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .about-language:last-child:nth-child(odd) {
-    grid-column: 1 / -1;
-    justify-self: center;
-    width: 100%;
-    max-width: calc((100% - 0.75rem) / 2);
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .about-soft-skills {
@@ -1093,15 +1087,7 @@
   }
 
   .about-language-list {
-    grid-template-columns: minmax(0, 1fr);
     gap: 0.65rem;
-  }
-
-  .about-language:last-child:nth-child(odd) {
-    grid-column: auto;
-    justify-self: stretch;
-    width: 100%;
-    max-width: none;
   }
 
   .about-soft-skills {
@@ -1114,9 +1100,6 @@
 ========================= */
 
 @media (max-width: 480px) {
-  .about-container {
-    width: min(100% - 2rem, var(--container-width));
-  }
 
   .about-intro-content h1 {
     font-size: clamp(1.9rem, 8vw, 2.2rem);
@@ -1219,9 +1202,6 @@
 ========================= */
 
 @media (max-width: 360px) {
-  .about-container {
-    width: calc(100% - 1.5rem);
-  }
 
   .about-intro-content h1 {
     font-size: 1.85rem;
@@ -1276,23 +1256,301 @@
 }
 
 /* =========================
+   Scroll Reveal
+========================= */
+
+/*
+  Content stays visible by default.
+  Reveal is enabled only after
+  IntersectionObserver is initialized.
+
+  Intro and profile use independent
+  entrance animations, not Scroll Reveal.
+*/
+
+.about-page.reveal-ready
+[data-reveal]:not([data-reveal='intro']):not([data-reveal='profile']) {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 500ms ease,
+    transform 500ms cubic-bezier(0.2, 0.65, 0.3, 1);
+}
+
+.about-page.reveal-ready
+[data-reveal]:not([data-reveal='intro']):not([data-reveal='profile']).is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================
+   Introduction Entrance Animations
+========================= */
+
+@keyframes about-greeting-enter {
+  from {
+    transform: translateX(var(--about-greeting-start-x, -24px));
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes about-title-enter {
+  from {
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(24px);
+    opacity: 0;
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes about-subtitle-enter {
+  from {
+    transform: translateY(16px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes about-description-enter {
+  from {
+    transform: translateY(14px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes about-profile-enter {
+  from {
+    transform: translateY(10px) scale(0.98);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+/* Greeting */
+
+.about-intro-content > .about-section-label {
+  --about-greeting-start-x: -24px;
+
+  animation:
+    about-greeting-enter
+    0.8s
+    cubic-bezier(0.16, 1, 0.3, 1)
+    0.05s
+    both;
+}
+
+:root[dir='rtl'] .about-intro-content > .about-section-label {
+  --about-greeting-start-x: 24px;
+}
+
+/* Main Title */
+
+.about-intro-content > h1 {
+  animation:
+    about-title-enter
+    0.95s
+    cubic-bezier(0.16, 1, 0.3, 1)
+    0.1s
+    both;
+}
+
+/* Role */
+
+.about-intro-content > .about-role {
+  animation:
+    about-subtitle-enter
+    0.85s
+    cubic-bezier(0.16, 1, 0.3, 1)
+    0.2s
+    both;
+}
+
+/* Description */
+
+.about-intro-content > .about-intro-description {
+  animation:
+    about-description-enter
+    0.85s
+    cubic-bezier(0.16, 1, 0.3, 1)
+    0.32s
+    both;
+}
+
+/* Profile Image */
+
+.about-profile {
+  animation:
+    about-profile-enter
+    1s
+    cubic-bezier(0.16, 1, 0.3, 1)
+    0.15s
+    both;
+}
+
+/* =========================
+   Section Headings
+========================= */
+
+.about-page.reveal-ready .about-section-heading[data-reveal] {
+  transition-delay: 0ms;
+}
+
+/* =========================
+   Education
+========================= */
+
+.about-page.reveal-ready .about-education-card[data-reveal] {
+  transition-delay: 100ms;
+}
+
+/* =========================
+   Experience Timeline Stagger
+========================= */
+
+.about-page.reveal-ready .about-timeline-item:nth-child(1) {
+  transition-delay: 0ms;
+}
+
+.about-page.reveal-ready .about-timeline-item:nth-child(2) {
+  transition-delay: 80ms;
+}
+
+.about-page.reveal-ready .about-timeline-item:nth-child(3) {
+  transition-delay: 160ms;
+}
+
+.about-page.reveal-ready .about-timeline-item:nth-child(4) {
+  transition-delay: 240ms;
+}
+
+.about-page.reveal-ready .about-timeline-item:nth-child(5) {
+  transition-delay: 320ms;
+}
+
+/* =========================
+   Languages and Soft Skills
+========================= */
+
+.about-page.reveal-ready .about-details-card--languages[data-reveal] {
+  transition-delay: 0ms;
+}
+
+.about-page.reveal-ready .about-details-card--soft-skills[data-reveal] {
+  transition-delay: 100ms;
+}
+
+/* Detail Items Stagger */
+
+.about-page.reveal-ready .about-language:nth-child(1),
+.about-page.reveal-ready .about-soft-skill:nth-child(1) {
+  transition-delay: 0ms;
+}
+
+.about-page.reveal-ready .about-language:nth-child(2),
+.about-page.reveal-ready .about-soft-skill:nth-child(2) {
+  transition-delay: 60ms;
+}
+
+.about-page.reveal-ready .about-language:nth-child(3),
+.about-page.reveal-ready .about-soft-skill:nth-child(3) {
+  transition-delay: 120ms;
+}
+
+.about-page.reveal-ready .about-soft-skill:nth-child(4) {
+  transition-delay: 180ms;
+}
+
+.about-page.reveal-ready .about-soft-skill:nth-child(5) {
+  transition-delay: 240ms;
+}
+
+.about-page.reveal-ready .about-soft-skill:nth-child(6) {
+  transition-delay: 300ms;
+}
+
+/* =========================
    Reduced Motion
 ========================= */
+
+/* System Preference */
 
 @media (prefers-reduced-motion: reduce) {
   .about-page *,
   .about-page *::before,
   .about-page *::after {
     scroll-behavior: auto !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .about-page [data-reveal],
+  .about-page [data-reveal].is-visible {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .about-page .about-intro-content > .about-section-label,
+  .about-page .about-intro-content > h1,
+  .about-page .about-intro-content > .about-role,
+  .about-page .about-intro-content > .about-intro-description,
+  .about-page .about-profile {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
   }
 }
+
+/* Manual Preference */
 
 :root[data-reduced-motion='true'] .about-page *,
 :root[data-reduced-motion='true'] .about-page *::before,
 :root[data-reduced-motion='true'] .about-page *::after {
   animation: none !important;
   transition: none !important;
+}
+
+:root[data-reduced-motion='true'] .about-page [data-reveal],
+:root[data-reduced-motion='true'] .about-page [data-reveal].is-visible {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+:root[data-reduced-motion='true']
+.about-page .about-intro-content > .about-section-label,
+:root[data-reduced-motion='true']
+.about-page .about-intro-content > h1,
+:root[data-reduced-motion='true']
+.about-page .about-intro-content > .about-role,
+:root[data-reduced-motion='true']
+.about-page .about-intro-content > .about-intro-description,
+:root[data-reduced-motion='true']
+.about-page .about-profile {
+  opacity: 1 !important;
+  transform: none !important;
+  clip-path: none !important;
 }
