@@ -169,6 +169,8 @@
 }
 
 .footer-social-links a {
+  position: relative;
+
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -203,6 +205,70 @@
 
   box-shadow: 0 4px 12px
     color-mix(in srgb, var(--color-primary) 12%, transparent);
+}
+
+/* =========================
+   Social Tooltips
+========================= */
+
+.footer-social-links a::after {
+  content: attr(data-tooltip);
+
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 10px);
+  z-index: 5;
+
+  width: max-content;
+  max-width: min(220px, calc(100vw - 40px));
+
+  padding: 7px 11px;
+
+  color: var(--text-primary);
+  background-color: var(--bg-card);
+
+  border: 1px solid color-mix(
+    in srgb,
+    var(--user-accent-color, var(--color-primary)) 35%,
+    var(--border-color)
+  );
+
+  border-radius: var(--radius-sm);
+
+  box-shadow: 0 5px 18px
+    rgb(var(--user-accent-rgb, 22, 220, 210) / 12%);
+
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: center;
+  white-space: normal;
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  transform: translate(-50%, 4px);
+
+  transition:
+    opacity var(--transition-fast),
+    transform var(--transition-fast),
+    visibility var(--transition-fast);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .footer-social-links a:hover::after {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+  }
+}
+
+.footer-social-links a:focus-visible::after {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
 }
 
 /* =========================
@@ -414,13 +480,18 @@
 @media (prefers-reduced-motion: reduce) {
   .footer-links nav a,
   .footer-location-link,
-  .footer-social-links a {
+  .footer-social-links a,
+  .footer-social-links a::after {
     transition: none;
   }
 
   .footer-links nav a:hover,
   .footer-social-links a:hover {
     transform: none;
+  }
+
+  .footer-social-links a::after {
+    transform: translate(-50%, 0);
   }
 }
 
@@ -430,11 +501,16 @@
 
 :root[data-reduced-motion='true'] .footer-links nav a,
 :root[data-reduced-motion='true'] .footer-location-link,
-:root[data-reduced-motion='true'] .footer-social-links a {
+:root[data-reduced-motion='true'] .footer-social-links a,
+:root[data-reduced-motion='true'] .footer-social-links a::after {
   transition: none;
 }
 
 :root[data-reduced-motion='true'] .footer-links nav a:hover,
 :root[data-reduced-motion='true'] .footer-social-links a:hover {
   transform: none;
+}
+
+:root[data-reduced-motion='true'] .footer-social-links a::after {
+  transform: translate(-50%, 0);
 }

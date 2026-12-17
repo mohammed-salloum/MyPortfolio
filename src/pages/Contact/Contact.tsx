@@ -1,5 +1,5 @@
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { contactEmail, contactMethods } from '../../data/contactData'
@@ -13,12 +13,53 @@ function Contact(): React.JSX.Element {
 
   const pageRef = useRef<HTMLElement>(null)
 
+  const [emailCopied, setEmailCopied] = useState(false)
+
+  const copyTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(
+    null,
+  )
+
   // Exclude email and Facebook from the social links section.
   const socialMethods = contactMethods.filter(
     (method) =>
       method.key !== 'email' &&
       method.key !== 'facebook',
   )
+
+  /* =========================
+     Copy Email
+  ========================= */
+
+  const handleCopyEmail = async (): Promise<void> => {
+    try {
+      await navigator.clipboard.writeText(contactEmail.address)
+
+      setEmailCopied(true)
+
+      if (copyTimeoutRef.current) {
+        clearTimeout(copyTimeoutRef.current)
+      }
+
+      copyTimeoutRef.current = setTimeout(() => {
+        setEmailCopied(false)
+        copyTimeoutRef.current = null
+      }, 2000)
+    } catch {
+      setEmailCopied(false)
+    }
+  }
+
+  /* =========================
+     Clear Copy Timeout
+  ========================= */
+
+  useEffect(() => {
+    return () => {
+      if (copyTimeoutRef.current) {
+        clearTimeout(copyTimeoutRef.current)
+      }
+    }
+  }, [])
 
   /* =========================
      Scroll Reveal
@@ -196,24 +237,72 @@ function Contact(): React.JSX.Element {
             <p>{t('contact.infoDescription')}</p>
           </div>
 
-          <a
-            href={contactEmail.href}
-            className="contact-email-link"
-            aria-label={`${t('contact.emailAction')}: ${contactEmail.address}`}
-          >
-            <span className="contact-email-address">
-              {contactEmail.address}
-            </span>
+          <div className="contact-email-link">
 
-            <span className="contact-email-action">
+            {/* Copy Email Address */}
+
+            <button
+              type="button"
+              className="contact-email-address"
+              onClick={handleCopyEmail}
+              aria-label={
+                emailCopied
+                  ? t('contact.emailCopied')
+                  : t('contact.copyEmail')
+              }
+            >
+              <span className="contact-email-text">
+                {contactEmail.address}
+              </span>
+
+              <span
+                className="contact-email-copy-wrapper"
+                data-tooltip={t('contact.copyEmail')}
+              >
+                <span
+                  className={`contact-email-copy-icon ${
+                    emailCopied ? 'is-copied' : ''
+                  }`}
+                  aria-hidden="true"
+                >
+                  <i
+                    className={`bi ${
+                      emailCopied ? 'bi-check2' : 'bi-copy'
+                    }`}
+                  />
+                </span>
+              </span>
+            </button>
+
+            {/* Open Gmail */}
+
+            <a
+              href={contactEmail.gmailHref}
+              className="contact-email-action"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <span>{t('contact.emailAction')}</span>
 
               <i
                 className="bi bi-box-arrow-up-right directional-arrow directional-arrow-diagonal is-interactive"
                 aria-hidden="true"
               />
+            </a>
+
+            {/* Visible Copy Feedback */}
+
+            <span
+              className={`contact-email-feedback ${
+                emailCopied ? 'is-visible' : ''
+              }`}
+              aria-live="polite"
+              role="status"
+            >
+              {emailCopied ? t('contact.emailCopied') : ''}
             </span>
-          </a>
+
+          </div>
         </section>
 
         {/* Contact Form */}
@@ -256,7 +345,6 @@ function Contact(): React.JSX.Element {
                       : undefined
                   }
                   aria-label={methodTitle}
-                  title={methodTitle}
                 >
                   <span className="contact-social-icon">
                     <i

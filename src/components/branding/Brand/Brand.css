@@ -161,11 +161,11 @@
         transparent
       );
 
-    transform: rotate(-6deg);
+    transform: rotate(-4deg);
   }
 
   .brand:not(.brand-decorative):hover .brand-ms {
-    transform: rotate(6deg) scale(1.05);
+    transform: rotate(4deg) scale(1.05);
   }
 
   .brand:not(.brand-decorative):hover .brand-divider {

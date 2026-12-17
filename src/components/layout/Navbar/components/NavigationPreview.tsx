@@ -1,4 +1,5 @@
 
+import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import Brand from '../../../branding/Brand/Brand'
@@ -9,6 +10,8 @@ import {
   contactEmail,
   contactMethods,
 } from '../../../../data/contactData'
+
+import './NavigationPreview.css'
 
 /* =========================
    Types
@@ -61,6 +64,26 @@ function NavigationPreview({
   activePreview,
 }: NavigationPreviewProps): React.JSX.Element {
   const { t } = useTranslation()
+  const [emailCopied, setEmailCopied] = useState(false)
+
+  useEffect(() => {
+    if (!emailCopied) return
+
+    const timeoutId = window.setTimeout(() => {
+      setEmailCopied(false)
+    }, 1800)
+
+    return () => window.clearTimeout(timeoutId)
+  }, [emailCopied])
+
+  const handleCopyEmail = async (): Promise<void> => {
+    try {
+      await navigator.clipboard.writeText(contactEmail.address)
+      setEmailCopied(true)
+    } catch {
+      setEmailCopied(false)
+    }
+  }
 
   const renderPreviewContent = (): React.JSX.Element | null => {
     switch (activePreview) {
@@ -98,7 +121,9 @@ function NavigationPreview({
                 {t('navigation.skills')}
               </span>
 
-              <h3 aria-label={`${t('home.skills.titleStart')} ${t('home.skills.titleHighlight')}`}>
+              <h3
+                aria-label={`${t('home.skills.titleStart')} ${t('home.skills.titleHighlight')}`}
+              >
                 {t('home.skills.titleStart')}{' '}
                 <span>{t('home.skills.titleHighlight')}</span>
               </h3>
@@ -132,7 +157,9 @@ function NavigationPreview({
                 {t('navigation.services')}
               </span>
 
-              <h3 aria-label={`${t('home.services.titleStart')} ${t('home.services.titleHighlight')}`}>
+              <h3
+                aria-label={`${t('home.services.titleStart')} ${t('home.services.titleHighlight')}`}
+              >
                 {t('home.services.titleStart')}{' '}
                 <span>{t('home.services.titleHighlight')}</span>
               </h3>
@@ -294,39 +321,77 @@ function NavigationPreview({
 
             <div className="navbar-preview-contact-details">
               <div className="navbar-preview-contact-actions">
-                <a
-                  href={contactEmail.href}
-                  className="navbar-preview-email"
-                >
+                <div className="navbar-preview-email-group">
                   <i
-                    className="bi bi-envelope"
+                    className="bi bi-envelope navbar-preview-email-icon"
                     aria-hidden="true"
                   />
 
-                  <span>{contactEmail.address}</span>
+                  <a
+                    href={contactEmail.gmailHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="navbar-preview-email"
+                  >
+                    <span>{contactEmail.address}</span>
+                  </a>
 
-                  <i
-                    className="bi bi-box-arrow-up-right navbar-preview-email-arrow directional-arrow directional-arrow-diagonal is-interactive"
-                    aria-hidden="true"
-                  />
-                </a>
+                  <button
+                    type="button"
+                    className={`navbar-preview-email-copy ${emailCopied ? 'is-copied' : ''}`}
+                    onClick={handleCopyEmail}
+                    aria-label={
+                      emailCopied
+                        ? t('contact.emailCopied')
+                        : t('contact.copyEmail')
+                    }
+                    aria-live="polite"
+                    data-tooltip={t('contact.copyEmail')}
+                  >
+                    <i
+                      className={`bi ${emailCopied ? 'bi-check2' : 'bi-copy'}`}
+                      aria-hidden="true"
+                    />
+                  </button>
+
+                  <a
+                    href={contactEmail.gmailHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="navbar-preview-email-arrow-link"
+                    aria-label={t('contact.email')}
+                  >
+                    <i
+                      className="bi bi-box-arrow-up-right navbar-preview-email-arrow directional-arrow directional-arrow-diagonal is-interactive"
+                      aria-hidden="true"
+                    />
+                  </a>
+                </div>
 
                 <div className="navbar-preview-socials">
-                  {contactMethods.map((method) => (
-                    <a
-                      key={method.key}
-                      href={method.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={t(`footer.social.${method.key}`)}
-                      title={t(`footer.social.${method.key}`)}
-                    >
-                      <i
-                        className={`bi ${method.icon}`}
-                        aria-hidden="true"
-                      />
-                    </a>
-                  ))}
+                  {contactMethods.map((method) => {
+                    const methodTitle = t(`footer.social.${method.key}`)
+
+                    return (
+                      <a
+                        key={method.key}
+                        href={method.href}
+                        target={method.external ? '_blank' : undefined}
+                        rel={
+                          method.external
+                            ? 'noopener noreferrer'
+                            : undefined
+                        }
+                        aria-label={methodTitle}
+                        data-tooltip={methodTitle}
+                      >
+                        <i
+                          className={`bi ${method.icon}`}
+                          aria-hidden="true"
+                        />
+                      </a>
+                    )
+                  })}
                 </div>
               </div>
             </div>

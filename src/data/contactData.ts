@@ -27,7 +27,13 @@ export interface ContactMethod {
 // Primary email contact information.
 export const contactEmail = {
   address: 'mohammed.e.salloum@gmail.com',
+
+  // Default email application.
   href: 'mailto:mohammed.e.salloum@gmail.com',
+
+  // Open Gmail compose directly.
+  gmailHref:
+    'https://mail.google.com/mail/?view=cm&fs=1&to=mohammed.salloum%40gmail.com',
 }
 
 /* =========================
@@ -39,8 +45,8 @@ export const contactMethods = [
   {
     key: 'email',
     icon: 'bi-envelope-at-fill',
-    href: contactEmail.href,
-    external: false,
+    href: contactEmail.gmailHref,
+    external: true,
   },
   {
     key: 'github',

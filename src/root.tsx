@@ -21,6 +21,8 @@ import { PreferencesProvider } from './context/Preferences'
 
 import ScrollToTop from './components/ui/ScrollToTop/ScrollToTop'
 
+import ConnectivityFavicon from './components/features/Connectivity/ConnectivityFavicon'
+
 import usePageTitle from './hooks/usePageTitle'
 
 import i18n from './i18n'
@@ -584,26 +586,39 @@ export function Layout({
 
         {/* Favicons */}
 
-        <link rel="icon" href="/icons/favicon.ico" sizes="any" />
+        <link
+          rel="icon"
+          href="/icons/online/favicon-online.ico"
+          sizes="any"
+          data-connectivity-icon
+          data-online-href="/icons/online/favicon-online.ico"
+          data-offline-href="/icons/offline/favicon-offline.ico"
+        />
 
         <link
           rel="icon"
           type="image/png"
           sizes="16x16"
-          href="/icons/favicon-16.png"
+          href="/icons/online/favicon-online-16.png"
+          data-connectivity-icon
+          data-online-href="/icons/online/favicon-online-16.png"
+          data-offline-href="/icons/offline/favicon-offline-16.png"
         />
 
         <link
           rel="icon"
           type="image/png"
           sizes="32x32"
-          href="/icons/favicon-32.png"
+          href="/icons/online/favicon-online-32.png"
+          data-connectivity-icon
+          data-online-href="/icons/online/favicon-online-32.png"
+          data-offline-href="/icons/offline/favicon-offline-32.png"
         />
 
         <link
           rel="apple-touch-icon"
           sizes="180x180"
-          href="/icons/apple-touch-icon.png"
+          href="/icons/online/favicon-online-180.png"
         />
 
         <link rel="manifest" href="/site.webmanifest" />
@@ -644,6 +659,7 @@ function Root(): React.JSX.Element {
       <>
         <Outlet />
         <ScrollToTop />
+        <ConnectivityFavicon />
       </>
     </PreferencesProvider>
   )

@@ -141,7 +141,7 @@ function Footer(): React.JSX.Element {
                         : undefined
                     }
                     aria-label={methodTitle}
-                    title={methodTitle}
+                    data-tooltip={methodTitle}
                   >
                     <i
                       className={`bi ${method.icon}`}

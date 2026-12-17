@@ -588,6 +588,9 @@ function Search(): React.JSX.Element {
         aria-label={t('search.open', {
           defaultValue: 'Open search',
         })}
+        data-tooltip={t('search.open', {
+          defaultValue: 'Open search',
+        })}
         aria-haspopup="dialog"
         aria-expanded={isOpen}
         onClick={openSearch}

@@ -23,6 +23,9 @@
 ========================= */
 
 .language-trigger {
+  position: relative;
+  isolation: isolate;
+
   min-height: 40px;
   padding: 8px 11px;
 
@@ -53,6 +56,72 @@
 .language-trigger:focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 3px;
+}
+
+/* =========================
+   Language Trigger Tooltip
+========================= */
+
+.language-trigger::after {
+  content: attr(data-tooltip);
+
+  position: absolute;
+  top: calc(100% + 10px);
+  inset-inline-end: 0;
+  z-index: 1200;
+
+  width: max-content;
+  max-width: min(220px, calc(100vw - 56px));
+  padding: 7px 11px;
+
+  color: var(--text-primary);
+  background-color: var(--bg-card);
+
+  border: 1px solid
+    color-mix(
+      in srgb,
+      var(--user-accent-color, var(--color-primary)) 35%,
+      var(--border-color)
+    );
+
+  border-radius: var(--radius-sm);
+
+  box-shadow: 0 5px 18px
+    rgb(var(--user-accent-rgb, 22, 220, 210) / 12%);
+
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: center;
+  white-space: normal;
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  transform: translateY(-4px);
+
+  transition:
+    opacity var(--transition-fast),
+    transform var(--transition-fast),
+    visibility var(--transition-fast);
+}
+
+/* Tooltip Visibility */
+
+@media (hover: hover) and (pointer: fine) {
+  .language-trigger:hover::after {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+}
+
+.language-trigger:focus-visible::after {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
 }
 
 /* =========================
@@ -161,6 +230,7 @@
     background-color var(--transition-base),
     border-color var(--transition-base);
 }
+
 .language-option:hover {
   color: var(--language-accent-text);
 
@@ -295,7 +365,8 @@
 /* User Preference */
 
 :root[data-reduced-motion='true'] .language-dropdown,
-:root[data-reduced-motion='true'] .language-chevron {
+:root[data-reduced-motion='true'] .language-chevron,
+:root[data-reduced-motion='true'] .language-trigger::after {
   animation: none;
   transition: none;
 }
@@ -304,7 +375,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .language-dropdown,
-  .language-chevron {
+  .language-chevron,
+  .language-trigger::after {
     animation: none;
     transition: none;
   }

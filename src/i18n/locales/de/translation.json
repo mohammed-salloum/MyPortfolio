@@ -428,6 +428,8 @@
     "socialSectionLabel": "SOZIALE MEDIEN",
     "infoDescription": "Bei Fragen oder wenn Sie Ihr Projekt näher besprechen möchten, können Sie mir gerne direkt eine E-Mail schreiben.",
     "emailAction": "E-Mail senden",
+    "copyEmail": "E-Mail-Adresse kopieren",
+    "emailCopied": "E-Mail kopiert!",
     "socialTitle": "Sie finden mich auch auf",
     "form": {
       "sectionLabel": "NACHRICHT SENDEN",

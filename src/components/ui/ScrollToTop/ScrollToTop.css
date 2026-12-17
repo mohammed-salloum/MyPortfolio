@@ -138,6 +138,79 @@
 }
 
 /* =========================
+   Tooltip
+========================= */
+
+.ui-button.scroll-to-top::after {
+  content: attr(data-tooltip);
+
+  position: absolute;
+  inset-inline-end: 0;
+  bottom: calc(100% + 10px);
+
+  z-index: 1001;
+
+  width: max-content;
+  max-width: min(220px, calc(100vw - 40px));
+
+  padding: 7px 11px;
+
+  color: var(--text-primary);
+  background-color: var(--bg-card);
+
+  border: 1px solid
+    color-mix(
+      in srgb,
+      var(--user-accent-color, var(--color-primary)) 35%,
+      var(--border-color)
+    );
+
+  border-radius: var(--radius-sm);
+
+  box-shadow: 0 5px 18px
+    rgb(var(--user-accent-rgb, 22, 220, 210) / 12%);
+
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.5;
+
+  text-align: center;
+  white-space: normal;
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  transform: translateY(4px);
+
+  transition:
+    opacity var(--transition-fast),
+    transform var(--transition-fast),
+    visibility var(--transition-fast);
+}
+
+/* =========================
+   Tooltip Visibility
+========================= */
+
+@media (hover: hover) and (pointer: fine) {
+  .ui-button.scroll-to-top.is-visible:hover::after {
+    opacity: 1;
+    visibility: visible;
+
+    transform: translateY(0);
+  }
+}
+
+.ui-button.scroll-to-top.is-visible:focus-visible::after {
+  opacity: 1;
+  visibility: visible;
+
+  transform: translateY(0);
+}
+
+/* =========================
    Focus Visible
 ========================= */
 
@@ -145,17 +218,23 @@
   outline: 2px solid var(--user-accent-color);
   outline-offset: 3px;
 }
+
 /* =========================
    Reduced Motion
 ========================= */
 
 @media (prefers-reduced-motion: reduce) {
-  .ui-button.scroll-to-top {
+  .ui-button.scroll-to-top,
+  .ui-button.scroll-to-top::after {
     transition: none;
   }
 
   .ui-button.scroll-to-top:hover {
     transform: none;
+  }
+
+  .ui-button.scroll-to-top::after {
+    transform: translateY(0);
   }
 }
 
@@ -163,10 +242,15 @@
    User Reduced Motion
 ========================= */
 
-:root[data-reduced-motion='true'] .ui-button.scroll-to-top {
+:root[data-reduced-motion='true'] .ui-button.scroll-to-top,
+:root[data-reduced-motion='true'] .ui-button.scroll-to-top::after {
   transition: none;
 }
 
 :root[data-reduced-motion='true'] .ui-button.scroll-to-top:hover {
   transform: none;
+}
+
+:root[data-reduced-motion='true'] .ui-button.scroll-to-top::after {
+  transform: translateY(0);
 }

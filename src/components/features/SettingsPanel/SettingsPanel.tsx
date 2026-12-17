@@ -520,6 +520,7 @@ function SettingsPanel(): React.JSX.Element {
         className={`settings-trigger ${isOpen ? 'active' : ''}`}
         onClick={openPanel}
         aria-label={t('settings.open')}
+        data-tooltip={t('settings.open')}
         aria-haspopup="dialog"
         aria-expanded={isOpen}
         aria-controls="settings-panel"

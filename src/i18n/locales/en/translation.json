@@ -429,6 +429,8 @@
     "infoDescription": "For inquiries, project discussions, or collaboration opportunities, feel free to reach out to me directly via email.",
     "emailLabel": "Let's Start a Conversation",
     "emailAction": "Send an Email",
+    "copyEmail": "Copy email address",
+    "emailCopied": "Email copied!",
     "socialTitle": "You Can Also Find Me On",
     "form": {
       "sectionLabel": "SEND A MESSAGE",

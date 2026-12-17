@@ -198,7 +198,7 @@ function ScrollToTop(): React.JSX.Element {
       aria-label={t('footer.backToTop')}
       aria-hidden={!shouldShowButton}
       tabIndex={shouldShowButton ? 0 : -1}
-      title={t('footer.backToTop')}
+      data-tooltip={t('footer.backToTop')}
     >
       <svg
         className="scroll-to-top-progress"

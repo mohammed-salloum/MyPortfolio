@@ -39,6 +39,17 @@ Available in:
 - **Accessible Dialogs:** Improved dialog interaction and focus management.
 - **Responsive Typography:** Readable layouts across different screen sizes.
 
+### 🌐 Offline Support & Connectivity
+- **Offline Fallback Page:** Dedicated page displayed when the website cannot be reached.
+- **Multilingual Offline Experience:** English, Arabic, and German support.
+- **Preference-Aware Offline Page:** Respects saved theme, accent color, font family, font size, and accessibility preferences.
+- **Local Font Caching:** Uses locally cached Inter and Cairo fonts for offline rendering.
+- **Service Worker:** Handles offline navigation fallback and essential asset caching.
+- **Cache Versioning:** Updates cached resources and removes outdated application caches.
+- **Connectivity Detection:** Monitors website availability and responds to connectivity changes.
+- **Dynamic Favicon:** Automatically switches between online and offline favicon variants.
+- **Offline Reload:** Allows visitors to retry loading the website when connectivity is restored.
+
 ### 🔎 Search & Navigation
 - **Smart Search:** Multilingual fuzzy search powered by Fuse.js.
 - **Keyboard Shortcuts:** Open search using `Ctrl + K` or `⌘ + K`.
@@ -160,6 +171,13 @@ An e-commerce application offering a modern shopping experience with product dis
 - Client-side form validation
 - Honeypot spam protection
 
+### Offline & Connectivity
+- Service Workers
+- Cache Storage API
+- Connectivity Detection
+- Offline Fallback
+- Dynamic Favicon
+
 ### Hosting & Deployment
 - Firebase Hosting
 - Firebase CLI
@@ -175,6 +193,8 @@ The application uses **React Router Framework Mode** with client-side rendering 
 - **Custom Hooks:** Encapsulated logic for navigation, preferences, and interaction behavior.
 - **Context-Based State:** Shared application preferences and state management.
 - **Separation of Concerns:** Organized components, hooks, contexts, data, and styles.
+- **Offline Architecture:** Service Worker-based caching and offline navigation fallback.
+- **Connectivity Awareness:** Separate online and offline favicon assets reflect the website's connectivity status.
 
 ## 📁 Project Structure
 
@@ -183,9 +203,16 @@ MyPortfolio/
 ├── public/
 │   ├── documents/
 │   ├── fonts/
+│   │   ├── cairo/
+│   │   └── inter/
 │   ├── icons/
+│   │   ├── offline/
+│   │   └── online/
 │   ├── images/
-│   └── projects/
+│   ├── projects/
+│   ├── connectivity.txt
+│   ├── offline.html
+│   └── service-worker.js
 │
 ├── screenshots/
 │   ├── desktop/

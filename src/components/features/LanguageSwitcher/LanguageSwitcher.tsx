@@ -278,6 +278,7 @@ function LanguageSwitcher(): React.JSX.Element {
           })
         }}
         aria-label={t('language.select')}
+        data-tooltip={t('language.select')}
         aria-expanded={isDropdownVisible}
         aria-controls={dropdownId}
         icon={
