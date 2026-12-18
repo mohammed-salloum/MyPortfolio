@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <circle cx="512" cy="512" r="476" fill="#0b1120"/>
   <circle cx="512" cy="512" r="492" fill="none" stroke="#16DCD2" stroke-width="32"/>
   <text x="512" y="660" text-anchor="middle" fill="#F1F5F9" font-family="Inter, Arial, sans-serif" font-size="430" font-weight="900" letter-spacing="-10">MS</text>
 </svg>
