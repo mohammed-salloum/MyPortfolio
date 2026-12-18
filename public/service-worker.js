@@ -1,5 +1,5 @@
 
-const CACHE_NAME = 'ms-portfolio-offline-v1'
+const CACHE_NAME = 'ms-portfolio-offline-v2'
 const OFFLINE_URL = '/offline.html'
 
 const OFFLINE_ASSETS = [
@@ -7,6 +7,7 @@ const OFFLINE_ASSETS = [
   OFFLINE_URL,
 
   // Offline favicons
+  '/icons/offline/favicon-offline.svg',
   '/icons/offline/favicon-offline.ico',
   '/icons/offline/favicon-offline-16.png',
   '/icons/offline/favicon-offline-32.png',
