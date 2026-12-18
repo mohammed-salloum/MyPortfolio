@@ -5,8 +5,8 @@
   "description": "Mohammed Salloum - Frontend Developer",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#101827",
-  "theme_color": "#101827",
+  "background_color": "#0b1120",
+  "theme_color": "#0b1120",
   "icons": [
     {
       "src": "/icons/online/favicon-online-192.png",
