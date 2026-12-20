@@ -6,11 +6,12 @@ The portfolio showcases my professional background, technical skills, services, 
 
 Designed with a focus on performance, usability, maintainability, and a consistent user experience across desktop, tablet, and mobile devices.
 
-## 🌐 Live Portfolio
+## 🚀 Live Portfolio
 
-**[View My Portfolio](https://mohammedsalloum.web.app)**
+🌐 [**View My Portfolio**](https://mohammedsalloum.web.app/)
 
 Available in:
+
 - English
 - العربية
 - Deutsch
@@ -18,6 +19,7 @@ Available in:
 ## ✨ Features
 
 ### 🌍 Internationalization & Routing
+
 - **Multilingual Support:** English, Arabic, and German powered by i18next and react-i18next.
 - **Localized Routing:** Dedicated language routes with automatic locale detection and navigation.
 - **RTL/LTR Support:** Automatic layout direction based on the active language.
@@ -25,6 +27,7 @@ Available in:
 - **Language-Aware Typography:** Automatic font selection based on the active language.
 
 ### 🎨 Appearance & Personalization
+
 - **Theme Modes:** Dark, light, and system themes with operating system preference detection.
 - **Accent Color Customization:** Personalized interface accent colors.
 - **Font Customization:** Selectable font families.
@@ -33,6 +36,7 @@ Available in:
 - **Early Preference Initialization:** Applies saved preferences before the application renders to minimize visual flashing during page load.
 
 ### ♿ Accessibility
+
 - **Reduced Motion:** Option to minimize animations and motion effects.
 - **High Contrast:** Enhanced contrast mode for improved readability.
 - **Keyboard Navigation:** Keyboard-accessible navigation and interactive controls.
@@ -40,7 +44,8 @@ Available in:
 - **Responsive Typography:** Readable layouts across different screen sizes.
 
 ### 🌐 Offline Support & Connectivity
-- **Offline Fallback Page:** Dedicated page displayed when the website cannot be reached.
+
+- **Offline Fallback Page:** Dedicated page displayed when the visitor is offline.
 - **Multilingual Offline Experience:** English, Arabic, and German support.
 - **Preference-Aware Offline Page:** Respects saved theme, accent color, font family, font size, and accessibility preferences.
 - **Local Font Caching:** Uses locally cached Inter and Cairo fonts for offline rendering.
@@ -51,6 +56,7 @@ Available in:
 - **Offline Reload:** Allows visitors to retry loading the website when connectivity is restored.
 
 ### 🔎 Search & Navigation
+
 - **Smart Search:** Multilingual fuzzy search powered by Fuse.js.
 - **Keyboard Shortcuts:** Open search using `Ctrl + K` or `⌘ + K`.
 - **Interactive Navigation:** Active-section tracking and smooth section navigation.
@@ -58,6 +64,7 @@ Available in:
 - **Localized Navigation:** Preserves the active language across internal routes.
 
 ### 📬 Contact Form
+
 - **Contact Fields:** Name, email, subject, and message.
 - **Client-Side Validation:** Required field checks, email format validation, and field-specific character limits.
 - **Input Sanitization:** Trims unnecessary whitespace before submission.
@@ -71,6 +78,7 @@ Available in:
 - **Form Reset:** Resets form fields and CAPTCHA after submission.
 
 ### 🔍 SEO & Metadata
+
 - **Localized SEO Metadata:** Language-specific page titles and descriptions.
 - **Canonical URLs:** Canonical metadata for localized pages.
 - **Hreflang Alternatives:** Language alternatives for English, Arabic, and German.
@@ -81,6 +89,7 @@ Available in:
 - **Early Metadata Initialization:** Initializes localized metadata before the application renders.
 
 ### 📱 Responsive Design
+
 - Mobile-first responsive layouts.
 - Optimized navigation and interactive elements for smaller screens.
 - Consistent visual experience across desktop, tablet, and mobile devices.
@@ -115,7 +124,7 @@ Available in:
 
 A dental clinic management system designed to simulate practical clinic workflows and streamline patient management.
 
-- **Live Demo:** [DentFlow](https://dent-flow-ae.web.app/en)
+- **Live Demo:** [DentFlow](https://dent-flow-ae.web.app/)
 - **Repository:** [GitHub](https://github.com/mohammed-salloum/DentFlow)
 - **Technologies:** React, TypeScript, React Router, React Hook Form, Yup, i18next, Bootstrap 5, Context API, and Firebase Hosting.
 - **Features:** Patient management, workflow tracking, form validation, multilingual support, and responsive RTL/LTR layouts.
@@ -125,7 +134,7 @@ A dental clinic management system designed to simulate practical clinic workflow
 
 A bilingual financial web platform featuring a responsive interface and customizable appearance settings.
 
-- **Live Demo:** [TheFund](https://the-fund-ae.web.app/en)
+- **Live Demo:** [TheFund](https://the-fund-ae.web.app/)
 - **Repository:** [GitHub](https://github.com/mohammed-salloum/TheFund)
 - **Technologies:** React, TypeScript, React Router, React Context API, i18next, Bootstrap 5, CSS Variables, and localStorage.
 - **Features:** Arabic and English support, RTL/LTR layouts, dark and light themes, and persistent user preferences.
@@ -134,19 +143,21 @@ A bilingual financial web platform featuring a responsive interface and customiz
 
 An e-commerce application offering a modern shopping experience with product discovery and user-oriented features.
 
-- **Live Demo:** [MobiPlayStore](https://mobiplaystore-syr.web.app)
+- **Live Demo:** [MobiPlayStore](https://mobiplaystore-syr.web.app/)
 - **Repository:** [GitHub](https://github.com/mohammed-salloum/MobiPlayStore)
 - **Technologies:** React, Redux Toolkit, React Router, Context API, React Select, i18next, Bootstrap 5, Node.js, Express.js, and Google Maps API.
 
 ## 🛠️ Tech Stack
 
 ### Core
+
 - React 19
 - TypeScript
 - Vite 8
 - React Router 7
 
 ### UI & Styling
+
 - Bootstrap 5
 - CSS3
 - CSS Variables and Design Tokens
@@ -155,23 +166,27 @@ An e-commerce application offering a modern shopping experience with product dis
 - Inter and Cairo fonts
 
 ### State Management & Internationalization
+
 - React Context API
 - i18next
 - react-i18next
 - localStorage
 
 ### Search & User Interaction
+
 - Fuse.js
 - cmdk
 - React Hooks
 
 ### Forms & Security
+
 - EmailJS
 - React Google reCAPTCHA
 - Client-side form validation
 - Honeypot spam protection
 
 ### Offline & Connectivity
+
 - Service Workers
 - Cache Storage API
 - Connectivity Detection
@@ -179,6 +194,7 @@ An e-commerce application offering a modern shopping experience with product dis
 - Dynamic Favicon
 
 ### Hosting & Deployment
+
 - Firebase Hosting
 - Firebase CLI
 
@@ -348,7 +364,7 @@ firebase deploy --only hosting:portfolio
 
 Make sure the Firebase CLI is installed and authenticated, and that the `portfolio` hosting target is configured.
 
-**Live Website:** [https://mohammedsalloum.web.app](https://mohammedsalloum.web.app)
+**Live Website:** [mohammedsalloum.web.app](https://mohammedsalloum.web.app/)
 
 ## 👨‍💻 About Me
 
@@ -360,7 +376,7 @@ I'm continuously developing my technical skills and looking forward to contribut
 
 ## 📬 Contact
 
-- **Portfolio:** [mohammedsalloum.web.app](https://mohammedsalloum.web.app)
+- **Portfolio:** [mohammedsalloum.web.app](https://mohammedsalloum.web.app/)
 - **GitHub:** [mohammed-salloum](https://github.com/mohammed-salloum)
 - **LinkedIn:** [mohammed-salloum-dev](https://www.linkedin.com/in/mohammed-salloum-dev/)
 - **Email:** [mohammed.e.salloum@gmail.com](mailto:mohammed.e.salloum@gmail.com)
