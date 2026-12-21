@@ -15,7 +15,6 @@ import {
   SiBootstrap,
   SiNodedotjs,
   SiExpress,
-  SiDjango,
   SiMysql,
   SiSqlite,
   SiGit,
@@ -112,7 +111,6 @@ const skillCategories: SkillCategory[] = [
     skills: [
       { name: 'Node.js', icon: SiNodedotjs },
       { name: 'Express.js', icon: SiExpress },
-      { name: 'Django', icon: SiDjango },
       { name: 'RESTful APIs', icon: FiServer },
     ],
   },
