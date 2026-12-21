@@ -25,10 +25,16 @@ export default function ConnectivityFavicon(): null {
     }
 
     async function checkConnection() {
-      if (disposed) return
+      if (
+        disposed ||
+        document.visibilityState !== 'visible'
+      ) {
+        return
+      }
 
       if (!navigator.onLine) {
         controller?.abort()
+        controller = null
         setOffline(true)
         return
       }
@@ -38,10 +44,12 @@ export default function ConnectivityFavicon(): null {
       const currentController = new AbortController()
       controller = currentController
 
-      const timeoutId = window.setTimeout(
-        () => currentController.abort(),
-        4000,
-      )
+      let timedOut = false
+
+      const timeoutId = window.setTimeout(() => {
+        timedOut = true
+        currentController.abort()
+      }, 4000)
 
       try {
         const response = await fetch(
@@ -58,6 +66,7 @@ export default function ConnectivityFavicon(): null {
 
         if (
           !disposed &&
+          document.visibilityState === 'visible' &&
           controller === currentController
         ) {
           setOffline(!response.ok || result.trim() !== 'ok')
@@ -65,7 +74,9 @@ export default function ConnectivityFavicon(): null {
       } catch {
         if (
           !disposed &&
-          controller === currentController
+          document.visibilityState === 'visible' &&
+          controller === currentController &&
+          (timedOut || !currentController.signal.aborted)
         ) {
           setOffline(true)
         }
@@ -80,6 +91,7 @@ export default function ConnectivityFavicon(): null {
 
     function handleOffline() {
       controller?.abort()
+      controller = null
       setOffline(true)
     }
 
@@ -90,6 +102,9 @@ export default function ConnectivityFavicon(): null {
     function handleVisibilityChange() {
       if (document.visibilityState === 'visible') {
         void checkConnection()
+      } else {
+        controller?.abort()
+        controller = null
       }
     }
 
@@ -104,9 +119,7 @@ export default function ConnectivityFavicon(): null {
     void checkConnection()
 
     const interval = window.setInterval(() => {
-      if (document.visibilityState === 'visible') {
-        void checkConnection()
-      }
+      void checkConnection()
     }, 30_000)
 
     return () => {
@@ -114,6 +127,7 @@ export default function ConnectivityFavicon(): null {
       window.clearInterval(interval)
 
       controller?.abort()
+      controller = null
 
       window.removeEventListener('online', handleOnline)
       window.removeEventListener('offline', handleOffline)
