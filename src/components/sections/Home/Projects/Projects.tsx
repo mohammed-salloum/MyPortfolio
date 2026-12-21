@@ -309,9 +309,15 @@ function Projects(): React.JSX.Element {
                       <h3>{projectTitle}</h3>
                     </div>
 
+                    {/* Project Metadata */}
+
                     <div className="project-meta">
                       <span className="project-type">
                         {projectType}
+                      </span>
+
+                      <span className="project-year">
+                        {project.year}
                       </span>
                     </div>
                   </div>

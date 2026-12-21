@@ -1,5 +1,7 @@
 # Mohammed Salloum | Frontend Developer Portfolio
 
+💼 **Personal Project | December 2026**
+
 A modern, multilingual, and accessible personal portfolio built with **React 19**, **TypeScript**, **Vite 8**, and **React Router 7**.
 
 The portfolio showcases my professional background, technical skills, services, and selected projects through a responsive interface with customizable appearance, multilingual navigation, accessibility features, and a fully functional contact form.

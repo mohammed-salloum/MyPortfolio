@@ -231,9 +231,10 @@
   max-width: 100%;
 
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 6px;
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 /* =========================
@@ -250,6 +251,35 @@
 
   text-align: start;
   overflow-wrap: anywhere;
+}
+
+/* =========================
+   Project Year
+========================= */
+
+.project-year {
+  flex: 0 0 auto;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  color: var(--text-secondary);
+  font-size: 0.76rem;
+  font-weight: 750;
+  line-height: 1.6;
+  font-variant-numeric: tabular-nums;
+}
+
+.project-year::before {
+  content: '';
+
+  width: 1px;
+  height: 12px;
+  flex: 0 0 auto;
+
+  background: var(--text-secondary);
+  opacity: 0.65;
 }
 
 /* =========================
@@ -707,4 +737,8 @@
 :root[data-reduced-motion='true'] .projects [data-reveal] {
   opacity: 1;
   translate: none;
+}
+
+:root[data-high-contrast='true'] .project-year::before {
+  opacity: 1;
 }

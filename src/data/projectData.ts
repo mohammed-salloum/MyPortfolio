@@ -27,6 +27,7 @@ export type ProjectType =
 export interface Project {
   id: ProjectId
   image: string
+  year: number
   category: ProjectCategory
   status: ProjectStatus
   type: ProjectType
@@ -45,6 +46,7 @@ export const projects = [
   {
     id: 'dentflow',
     image: '/projects/dentflow.png',
+    year: 2026,
     category: 'clinic',
     status: 'live',
     type: 'companyTask',
@@ -66,6 +68,7 @@ export const projects = [
   {
     id: 'theFund',
     image: '/projects/thefund.png',
+    year: 2025,
     category: 'platform',
     status: 'live',
     type: 'companyTask',
@@ -87,6 +90,7 @@ export const projects = [
   {
     id: 'mobiPlayStore',
     image: '/projects/mobiplaystore.png',
+    year: 2025,
     category: 'ecommerce',
     status: 'live',
     type: 'personal',
